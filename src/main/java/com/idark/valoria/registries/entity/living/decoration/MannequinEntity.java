@@ -1,6 +1,5 @@
 package com.idark.valoria.registries.entity.living.decoration;
 
-import com.idark.valoria.core.interfaces.*;
 import com.idark.valoria.registries.*;
 import net.minecraft.core.particles.*;
 import net.minecraft.tags.*;
@@ -63,7 +62,6 @@ public class MannequinEntity extends AbstractDecorationMob implements IForgeEnti
      */
     @Override
     public boolean hurt(@NotNull DamageSource source, float amount){
-        if (!(this instanceof ILivingEntityData data)) return false;
         if(source == this.damageSources().fellOutOfWorld()){
             this.remove(RemovalReason.KILLED);
             return false;
@@ -76,12 +74,6 @@ public class MannequinEntity extends AbstractDecorationMob implements IForgeEnti
             BlockState state = Blocks.HAY_BLOCK.defaultBlockState();
             for(int i = 0; i < 3; i++){
                 this.level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), this.getX(), this.getY() + 0.7D, this.getZ(), 0d, 0.02d, 0d);
-            }
-
-            // Reset of LAST_DAMAGE value to prevent visual bugs
-            data.valoria$setLastDamage(0);
-            if(hurtTime == 0){
-                data.valoria$setLastDamageWithSource(source, amount);
             }
 
             this.markHurt();

@@ -22,6 +22,7 @@ public class DevilRenderer extends MobRenderer<Devil, DevilModel<Devil>>{
                 .setTexture(Valoria.loc("textures/entity/devil_eyes.png"))
                 .setColor(Pal.diamond.toJava())
                 .setAlpha(0.8f)
+                .setBloom(1.25f)
                 .build());
     }
 

@@ -19,7 +19,7 @@ public class RiverGolemRenderer extends MobRenderer<RiverGolem, RiverGolemModel<
     public RiverGolemRenderer(EntityRendererProvider.Context context){
         super(context, new RiverGolemModel<>(RiverGolemModel.createBodyLayer().bakeRoot()), 0.6F);
         this.addLayer(new LuminescentLayer.Builder<>(this).setTexture(Valoria.loc("textures/entity/river_golem_glow.png"))
-        .setAlpha(0.5f).setColor(Color.WHITE).build());
+        .setAlpha(0.5f).setBloom(1.25f).setColor(Color.WHITE).build());
     }
 
     @Override

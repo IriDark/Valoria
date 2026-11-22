@@ -15,7 +15,7 @@ public class WickedScorpionRenderer extends MobRenderer<WickedScorpion, WickedSc
     public WickedScorpionRenderer(EntityRendererProvider.Context context){
         super(context, new WickedScorpionModel<>(WickedScorpionModel.createBodyLayer().bakeRoot()), 0.75F);
         this.addLayer(new LuminescentLayer.Builder<>(this)
-                .setTexture(Valoria.loc("textures/entity/wicked_scorpion_eyes.png"))
+                .setTexture(Valoria.loc("textures/entity/wicked_scorpion_eyes.png")).setBloom(3)
                 .build());
     }
 

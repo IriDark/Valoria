@@ -17,7 +17,7 @@ public class MagmaticGolemRenderer extends MobRenderer<MagmaticGolem, MagmaticGo
     public MagmaticGolemRenderer(EntityRendererProvider.Context context){
         super(context, new MagmaticGolemModel<>(MagmaticGolemModel.createBodyLayer().bakeRoot()), 0.6F);
         this.addLayer(new LuminescentLayer.Builder<>(this).setTexture(Valoria.loc("textures/entity/magmatic_golem_glow.png"))
-        .setAlpha(0.5f).build());
+        .setAlpha(0.5f).setBloom(2).build());
     }
 
     @Override

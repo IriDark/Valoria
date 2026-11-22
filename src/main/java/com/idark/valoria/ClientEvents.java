@@ -2,12 +2,8 @@ package com.idark.valoria;
 
 
 import com.idark.valoria.client.ui.screen.*;
-import com.idark.valoria.core.*;
 import com.idark.valoria.core.capability.*;
 import com.idark.valoria.core.config.*;
-import com.idark.valoria.core.interfaces.*;
-import com.idark.valoria.registries.*;
-import com.idark.valoria.registries.entity.living.decoration.*;
 import com.idark.valoria.registries.item.types.*;
 import com.idark.valoria.registries.item.types.BossSummonableItem.*;
 import com.idark.valoria.registries.item.types.curio.hands.*;
@@ -36,14 +32,9 @@ import net.minecraftforge.eventbus.api.*;
 import net.minecraftforge.fml.*;
 import pro.komaru.tridot.client.gfx.text.*;
 import pro.komaru.tridot.client.render.*;
-import pro.komaru.tridot.util.*;
 import top.theillusivec4.curios.api.*;
 
-import java.text.*;
-import java.util.*;
-
 public class ClientEvents{
-    public static final DecimalFormat FORMAT = new DecimalFormat("###.##", new DecimalFormatSymbols(Locale.ENGLISH));
     private static final ResourceLocation FLAME_ICON = Valoria.loc("textures/gui/flame_icon.png");
     private static SpawnResult cachedSpawnResult = null;
     private static BlockPos cachedTargetPos = null;
@@ -302,38 +293,6 @@ public class ClientEvents{
                 gui.blit(FLAME_ICON, x, y, 0, 0, 9, 9, 9, 9);
             }
         });
-    }
-
-    @SubscribeEvent
-    public static void onEntityRender(RenderLivingEvent.Post<LivingEntity, ?> event) {
-        LivingEntity entity = event.getEntity();
-        if (!(entity instanceof ILivingEntityData data)) return;
-        float lastDamage = data.valoria$getLastDamage();
-        
-        if(!entity.getType().is(TagsRegistry.DAMAGE_INDICATOR_IGNORED)){
-            if(ClientConfig.DAMAGE_INDICATOR.get() || entity instanceof MannequinEntity){
-                if(!(lastDamage > 0 && entity.hurtTime > 0)) return;
-
-                Col textColor = Col.red;
-                Component component = Component.literal(FORMAT.format(lastDamage));
-                for(DamageData damageData : DamageData.dataTypes){
-                    if(data.valoria$getLastDamageSource() != null && damageData.predicate().test(data.valoria$getLastDamageSource())){
-                        if(damageData.getText() != null) component = damageData.getText();
-                        textColor = damageData.getColor();
-                    }
-                }
-
-                ValoriaUtils.renderText(entity, textColor, component, event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), entity.hurtTime);
-            }
-        }
-
-        if(data.valoria$getMissTime() > 0) {
-            ValoriaUtils.renderText(entity, Col.lightGray, Component.translatable("popup.valoria.miss"), event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), data.valoria$getMissTime());
-        }
-
-        if(data.valoria$getDodgeTime() > 0) {
-            ValoriaUtils.renderText(entity, Col.lightGray, Component.translatable("popup.valoria.dodge"), event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), data.valoria$getDodgeTime());
-        }
     }
 
     @SubscribeEvent

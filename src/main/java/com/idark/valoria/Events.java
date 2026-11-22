@@ -444,7 +444,6 @@ public class Events{
         var source = event.getSource();
         Entity attackerEntity = source.getEntity();
         LivingEntity target = event.getEntity();
-        if (!(target instanceof ILivingEntityData data)) return;
         if (source.getDirectEntity() instanceof Player player) {
             if (target instanceof IEffectiveWeaponEntity eff) {
                 if(eff.getEffective() == null) {
@@ -456,7 +455,6 @@ public class Events{
                     float currentDamage = event.getAmount();
                     float newDamage = currentDamage * eff.scaleFactor();
                     event.setAmount(newDamage);
-                    data.valoria$setLastDamageWithSource(event.getSource(), event.getAmount());
                 }
             }
         }
@@ -482,7 +480,7 @@ public class Events{
                     float totalMultiplier = Math.max(0.0f, 1.0f - protectionPercent);
                     float reducedDamage = incomingDamage * totalMultiplier;
 
-                    castHurtEvent(event, reducedDamage, source, data);
+                    castHurtEvent(event, reducedDamage, source);
                     plr.getCapability(INihilityLevel.INSTANCE).ifPresent(nihilityLevel -> {
                         if (!plr.getAbilities().instabuild && !plr.isSpectator()) {
                             nihilityLevel.modifyAmount(plr, incomingDamage - reducedDamage * 1.5f);
@@ -495,13 +493,11 @@ public class Events{
             }
         }
 
-        castHurtEvent(event, event.getAmount() + totalBonus, source, data);
+        castHurtEvent(event, event.getAmount() + totalBonus, source);
     }
 
-    private void castHurtEvent(LivingHurtEvent event, float reducedDamage, DamageSource source, ILivingEntityData data){
+    private void castHurtEvent(LivingHurtEvent event, float reducedDamage, DamageSource source){
         event.setAmount(reducedDamage);
-        data.valoria$setLastDamageWithSource(event.getSource(), event.getAmount());
-
         var curioStack = getEquippedCurio((item) -> item.getItem() instanceof CurioOnHurtItem, event.getEntity());
         if(curioStack != null){
             ((CurioOnHurtItem)curioStack.getItem()).onHurt(curioStack, event.getEntity(), source, reducedDamage);
@@ -550,15 +546,13 @@ public class Events{
         }
 
         if(pSource.getEntity() instanceof LivingEntity attacker){
-            if (!(entity instanceof ILivingEntityData data)) return;
             if(level instanceof ServerLevel s){
                 var pushDirection = new Vec3(entity.getX() + attacker.getX(), 0.0D, entity.getZ() + attacker.getX()).normalize();
                 if(attacker.getAttribute(AttributeReg.MISS_CHANCE.get()) != null && Tmp.rnd.chance(attacker.getAttributeValue(AttributeReg.MISS_CHANCE.get()) / 100)){
                     level.playSound(null, attacker.blockPosition(), SoundsRegistry.MISS.get(), SoundSource.HOSTILE);
                     s.sendParticles(ParticleTypes.SMOKE, attacker.getX(), attacker.getY(), attacker.getZ(), 16, 1, 1, 1, 0.025f);
 
-                    data.valoria$missTime(10);
-                    if(attacker instanceof Player player) player.displayClientMessage(Component.translatable("popup.valoria.miss"), true);
+                    entity.getPersistentData().putBoolean("indicate:miss", true);
                     event.setCanceled(true);
                 }
 
@@ -567,8 +561,7 @@ public class Events{
                     knockbackEntity(entity, pushDirection.reverse());
                     s.sendParticles(ParticleTypes.ENCHANTED_HIT, entity.getX(), entity.getY(), entity.getZ(), 16, 1, 1, 1, 0.025f);
 
-                    data.valoria$dodgeTime(10);
-                    if(entity instanceof Player player) player.displayClientMessage(Component.translatable("popup.valoria.dodge"), true);
+                    entity.getPersistentData().putBoolean("indicate:dodge", true);
                     event.setCanceled(true);
                 }
             }
