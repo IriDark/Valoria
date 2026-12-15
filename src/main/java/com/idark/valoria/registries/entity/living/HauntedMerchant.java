@@ -38,12 +38,12 @@ public class HauntedMerchant extends AbstractHauntedMerchant{
     @Override
     protected void registerGoals(){
         super.registerGoals();
-        this.targetSelector.addGoal(0, new DelayedMeleeAttackGoal(this, 1, 60, false));
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this).setAlertOthers());
         this.targetSelector.addGoal(3, new ResetUniversalAngerTargetGoal<>(this, true));
 
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(0, new OpenDoorGoal(this, true));
+        this.goalSelector.addGoal(1, new DelayedMeleeAttackGoal(this, 1, 60, false));
     }
 
     public void setupAnimationStates(){

@@ -1,0 +1,42 @@
+{
+  "parent": "valoria:valoria/visit_the_valoria",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "valoria:fortress"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.valoria.heart_of_the_fortress.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "valoria:void_brick"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.valoria.heart_of_the_fortress.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,14 +1,19 @@
 package com.idark.valoria.registries.entity.ai.goals;
 
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.ai.goal.*;
 
 public class AvoidStrongEntityGoal<T extends LivingEntity> extends AvoidEntityGoal<T>{
+    private final double strongDamageThreshold;
 
     public AvoidStrongEntityGoal(PathfinderMob pEntity, Class<T> pEntityClassToAvoid, float pMaxDist, double pWalkSpeedModifier, double pSprintSpeedModifier){
+        this(pEntity, pEntityClassToAvoid, pMaxDist, pWalkSpeedModifier, pSprintSpeedModifier, -1.0D);
+    }
+
+    public AvoidStrongEntityGoal(PathfinderMob pEntity, Class<T> pEntityClassToAvoid, float pMaxDist, double pWalkSpeedModifier, double pSprintSpeedModifier, double strongDamageThreshold){
         super(pEntity, pEntityClassToAvoid, pMaxDist, pWalkSpeedModifier, pSprintSpeedModifier);
+        this.strongDamageThreshold = strongDamageThreshold;
     }
 
     public boolean canUse(){
@@ -20,7 +25,8 @@ public class AvoidStrongEntityGoal<T extends LivingEntity> extends AvoidEntityGo
     }
 
     private boolean avoidStrongEntity(LivingEntity strong){
-        return strong.getAttributeValue(Attributes.ATTACK_DAMAGE) >= this.mob.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        double threshold = this.strongDamageThreshold >= 0.0D ? this.strongDamageThreshold : this.mob.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        return strong.getAttributeValue(Attributes.ATTACK_DAMAGE) >= threshold;
     }
 
     /**

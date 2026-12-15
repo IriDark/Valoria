@@ -252,7 +252,11 @@ public class Valoria{
             event.put(EntityTypeRegistry.CORRUPTED.get(), CORRUPTED);
             event.put(EntityTypeRegistry.KING_CRAB.get(), KING_CRAB);
             event.put(EntityTypeRegistry.SCAVENGER.get(), SCAVENGER);
+            event.put(EntityTypeRegistry.SCORCHLING.get(), SCORCHLING);
+            event.put(EntityTypeRegistry.SCORCHER.get(), SCORCHER);
             event.put(EntityTypeRegistry.FIRRON.get(), FIRRON);
+            event.put(EntityTypeRegistry.WARMONGER.get(), WARMONGER);
+            event.put(EntityTypeRegistry.WARPER.get(), WARPER);
 
             event.put(EntityTypeRegistry.HAUNTED_MERCHANT.get(), HAUNTED_MERCHANT);
             event.put(EntityTypeRegistry.FLESH_SENTINEL.get(), FLESH_SENTINEL);
@@ -297,6 +301,11 @@ public class Valoria{
             event.add(EntityTypeRegistry.DEVIL.get(), AttributeReg.DEPTH_RESISTANCE.get(), -15);
             event.add(EntityTypeRegistry.DEVIL.get(), AttributeReg.INFERNAL_RESISTANCE.get(), 25);
             event.add(EntityTypeRegistry.DEVIL.get(), AttributeReg.INFERNAL_DAMAGE.get(), 2);
+            event.add(EntityTypeRegistry.WARMONGER.get(), AttributeReg.DEPTH_RESISTANCE.get(), -5);
+            event.add(EntityTypeRegistry.WARMONGER.get(), AttributeReg.INFERNAL_RESISTANCE.get(), 10);
+            event.add(EntityTypeRegistry.SCORCHER.get(), AttributeReg.DEPTH_RESISTANCE.get(), -45);
+            event.add(EntityTypeRegistry.SCORCHER.get(), AttributeReg.INFERNAL_RESISTANCE.get(), 35);
+            event.add(EntityTypeRegistry.SCORCHER.get(), AttributeReg.INFERNAL_DAMAGE.get(), 4);
             event.add(EntityTypeRegistry.MAGMATIC_GOLEM.get(), AttributeReg.DEPTH_RESISTANCE.get(), -15);
             event.add(EntityTypeRegistry.MAGMATIC_GOLEM.get(), AttributeReg.INFERNAL_RESISTANCE.get(), 50);
             event.add(EntityTypeRegistry.MAGMATIC_GOLEM.get(), AttributeReg.INFERNAL_DAMAGE.get(), 4);

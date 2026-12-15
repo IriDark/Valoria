@@ -3,9 +3,9 @@
   "type": "valoria:alchemy",
   "level": 3,
   "ingredients": [
-    { "ingredient": { "item": "valoria:void_ingot" }, "count": 2 },
-    { "ingredient": { "item": "valoria:nihility_shard" }, "count": 4 },
-    { "ingredient": { "item": "valoria:void_core" }, "count": 2 }
+    { "ingredient": { "item": "valoria:black_gold" }, "count": 4 },
+    { "ingredient": { "item": "valoria:nihility_shard" }, "count": 2 },
+    { "ingredient": { "item": "valoria:void_core" }, "count": 1 }
   ],
   "result": {
     "item": "valoria:respirator",

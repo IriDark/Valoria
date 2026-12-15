@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ASA",
+    "S S",
+    "ASA"
+  ],
+  "key": {
+    "S": {
+      "item": "valoria:shade_blossom_leaf"
+    },
+    "A": {
+      "item": "valoria:abyssal_glowfern"
+    }
+  },
+  "result": {
+    "item": "valoria:cleansing_orb",
+    "count": 1
+  }
+}

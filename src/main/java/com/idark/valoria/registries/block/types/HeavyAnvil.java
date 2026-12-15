@@ -1,10 +1,12 @@
 package com.idark.valoria.registries.block.types;
 
+import com.idark.valoria.*;
 import com.idark.valoria.core.network.*;
 import com.idark.valoria.core.network.packets.particle.*;
 import com.idark.valoria.registries.*;
 import com.idark.valoria.registries.block.entity.*;
 import net.minecraft.*;
+import net.minecraft.advancements.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.*;
 import net.minecraft.network.chat.*;
@@ -194,6 +196,7 @@ public class HeavyAnvil extends HorizontalDirectionalBlock implements SimpleWate
 
                             anvil.resetProgress();
                             pLevel.playSound(null, pPos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 1.0f, 1.0f);
+                            awardAdvancement(pPlayer, "valoria/forged");
                         }else{
                             anvil.randomizeSweetSpot(hammerSweetBonus);
                         }
@@ -207,10 +210,25 @@ public class HeavyAnvil extends HorizontalDirectionalBlock implements SimpleWate
                             anvil.itemHandler.extractItem(0, 1, false);
                             anvil.resetProgress();
                             pLevel.explode(null, pPos.getX() + 0.5, pPos.getY() + 1.0, pPos.getZ() + 0.5, 2.0F, Level.ExplosionInteraction.NONE);
+                            awardAdvancement(pPlayer, "valoria/miss_click");
                         }
                     }
 
                     anvil.sync();
+                }
+            }
+        }
+    }
+
+    private static void awardAdvancement(Player player, String path) {
+        if (player instanceof ServerPlayer sp && sp.getServer() != null) {
+            Advancement adv = sp.getServer().getAdvancements().getAdvancement(Valoria.loc(path));
+            if (adv != null) {
+                AdvancementProgress progress = sp.getAdvancements().getOrStartProgress(adv);
+                if (!progress.isDone()) {
+                    for (String criterion : progress.getRemainingCriteria()) {
+                        sp.getAdvancements().award(adv, criterion);
+                    }
                 }
             }
         }

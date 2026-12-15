@@ -39,11 +39,9 @@ public class PurifyingFoodRecipe extends CustomRecipe{
     @Override
     public ItemStack assemble(CraftingContainer inv, RegistryAccess registryAccess) {
         ItemStack rot = ItemStack.EMPTY;
-        int index = 0;
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack stack = inv.getItem(i);
             if (stack.is(ItemsRegistry.rot.get())) {
-                index = i;
                 rot = stack.copy();
             }
         }

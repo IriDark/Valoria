@@ -1,6 +1,6 @@
 {
   "type": "forge:add_spawns",
-  "biomes": "#minecraft:is_overworld",
+  "biomes": "#valoria:goblin_spawnable",
   "spawners": {
     "type": "valoria:goblin",
     "maxCount": 4,

@@ -138,12 +138,12 @@ public class WickedScorpion extends MultiAttackMob implements RangedAttackMob, E
     }
 
     protected void registerGoals(){
-        this.goalSelector.addGoal(1, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(0, new ScorpionTailAttack());
         this.goalSelector.addGoal(0, new ScorpionSpitAttack());
         this.goalSelector.addGoal(3, new ScorpionAttack(this, 1));
         this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8D));
+        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(0, (new HurtByTargetGoal(this)).setAlertOthers());

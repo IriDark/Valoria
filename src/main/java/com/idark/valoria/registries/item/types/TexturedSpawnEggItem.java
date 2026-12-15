@@ -21,7 +21,7 @@ public class TexturedSpawnEggItem extends SpawnEggItem{
     private final Supplier<? extends EntityType<? extends Mob>> typeSupplier;
 
     public TexturedSpawnEggItem(Supplier<? extends EntityType<? extends Mob>> type, Properties props){
-        super((EntityType<? extends Mob>)null, 0, 0, props);
+        super(null, 0, 0, props);
         this.typeSupplier = type;
         MOD_EGGS.add(this);
     }

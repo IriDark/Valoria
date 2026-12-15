@@ -64,6 +64,9 @@ public class TagsRegistry{
 
     public static final TagKey<Biome> IS_VALORIA = biome(Valoria.loc("is_valoria"));
     public static final TagKey<Biome> RIVER_GOLEM_SPAWNABLE = biome(Valoria.loc("river_golem_spawnable"));
+    public static final TagKey<Biome> GOBLIN_SPAWNABLE = biome(Valoria.loc("goblin_spawnable"));
+    public static final TagKey<Biome> TROLL_SPAWNABLE = biome(Valoria.loc("troll_spawnable"));
+    public static final TagKey<Biome> SORCERER_SPAWNABLE = biome(Valoria.loc("sorcerer_spawnable"));
 
     public static final TagKey<Biome> POT_SPAWN_BIOMES = biome(Valoria.loc("pot_spawn_biomes"));
     public static final TagKey<Biome> DESERT_POT_SPAWN_BIOMES = biome(Valoria.loc("desert_pot_spawn_biomes"));
@@ -119,6 +122,7 @@ public class TagsRegistry{
     public static final TagKey<Item> INFLICTS_FIRE = item(Valoria.loc("inflicts_fire"));
     public static final TagKey<Item> GRANTS_IMMUNITIES = item(Valoria.loc("accessories/grants_immunities"));
     public static final TagKey<Item> BLEEDING_IMMUNE = item(Valoria.loc("accessories/bleeding_immune"));
+    public static final TagKey<Item> DEPTH_PRESSURE_IMMUNE = item(Valoria.loc("accessories/depth_pressure_immune"));
     public static final TagKey<Item> POISON_IMMUNE = item(Valoria.loc("accessories/poison_immune"));
     public static final TagKey<Item> FIRE_IMMUNE = item(Valoria.loc("accessories/fire_immune"));
     public static final TagKey<Item> FIRE_IMMUNE_TIMED = item(Valoria.loc("accessories/fire_immune_timed"));

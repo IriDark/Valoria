@@ -1,0 +1,38 @@
+{
+  "parent": "valoria:valoria/prismatic_barrier",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "valoria:elemental_golem_core"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.valoria.avatar.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "valoria:elemental_golem_core"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.valoria.avatar.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

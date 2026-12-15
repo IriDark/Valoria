@@ -26,16 +26,31 @@ import pro.komaru.tridot.client.gfx.particle.options.*;
 import pro.komaru.tridot.common.registry.entity.*;
 import pro.komaru.tridot.util.*;
 import pro.komaru.tridot.util.math.*;
+import software.bernie.geckolib.animatable.*;
+import software.bernie.geckolib.core.animatable.instance.*;
+import software.bernie.geckolib.core.animation.*;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.object.*;
+import software.bernie.geckolib.util.*;
 
 import java.util.*;
 
-public class Scavenger extends MultiAttackMob implements NeutralMob{
-    public final AnimationState idleAnimationState = new AnimationState();
-    public final AnimationState idleEatingAnimationState = new AnimationState();
-    public final AnimationState idleDiggingAnimationState = new AnimationState();
-    public final AnimationState attackAnimationState = new AnimationState();
-    public final AnimationState angryAnimationState = new AnimationState();
+public class Scavenger extends MultiAttackMob implements NeutralMob, GeoEntity{
+    private static final RawAnimation IDLE_DEFAULT = RawAnimation.begin().thenLoop("IDLE_DEFAULT");
+    private static final RawAnimation IDLE_EATING = RawAnimation.begin().thenLoop("IDLE_EATING");
+    private static final RawAnimation IDLE_DIG = RawAnimation.begin().thenLoop("IDLE_DIG");
+    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("WALK");
+    private static final RawAnimation AGRESSIVE = RawAnimation.begin().thenLoop("AGRESSIVE");
+    private static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("ATTACK");
 
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+
+    private static final int IDLE_NONE = 0;
+    private static final int IDLE_EAT = 1;
+    private static final int IDLE_DIG_STATE = 2;
+    private int idleVariant = IDLE_NONE;
+
+    private boolean warningPlayer = false;
     private int idleAnimationTimeout = 0;
 
     @Nullable
@@ -80,25 +95,18 @@ public class Scavenger extends MultiAttackMob implements NeutralMob{
     @Override
     public void tick(){
         super.tick();
-        if(walkAnimation.isMoving() || this.angryAnimationState.isStarted()){ // prevents bone flying
-            this.idleEatingAnimationState.stop();
-            this.idleDiggingAnimationState.stop();
-            this.idleAnimationState.stop();
-        }
-
+        if(walkAnimation.isMoving() || this.warningPlayer) this.idleVariant = IDLE_NONE;
         if(walkAnimation.isMoving() || hasTarget()){ // prevents bone flying
-            this.idleEatingAnimationState.stop();
-            this.idleDiggingAnimationState.stop();
-            this.idleAnimationState.stop();
-            this.angryAnimationState.stop();
+            this.idleVariant = IDLE_NONE;
+            this.warningPlayer = false;
         }else{
             Player player = this.level().getNearestPlayer(this, 12d);
-            if(player != null && !player.isCreative() && !this.angryAnimationState.isStarted()){
-                this.angryAnimationState.start(this.tickCount);
+            if(player != null && !player.isCreative() && !this.warningPlayer){
+                this.warningPlayer = true;
                 this.lookAt(player, 180, 360);
                 this.getNavigation().stop();
-            }else if((player == null || player.isCreative()) && this.angryAnimationState.isStarted()){
-                this.angryAnimationState.stop();
+            }else if((player == null || player.isCreative()) && this.warningPlayer){
+                this.warningPlayer = false;
             }
         }
 
@@ -171,18 +179,15 @@ public class Scavenger extends MultiAttackMob implements NeutralMob{
 
     private void setupAnimationStates(){
         if(this.idleAnimationTimeout <= 0){
-            this.idleEatingAnimationState.stop();
-            this.idleDiggingAnimationState.stop();
-            this.idleAnimationState.stop();
             if(Tmp.rnd.chance(0.25)){
                 this.idleAnimationTimeout = 180;
-                this.idleEatingAnimationState.start(this.tickCount);
+                this.idleVariant = IDLE_EAT;
             } else if(Tmp.rnd.chance(0.4)) {
                 this.idleAnimationTimeout = 120;
-                this.idleDiggingAnimationState.start(this.tickCount);
+                this.idleVariant = IDLE_DIG_STATE;
             } else {
                 this.idleAnimationTimeout = 60;
-                this.idleAnimationState.start(this.tickCount);
+                this.idleVariant = IDLE_NONE;
             }
         }else{
             --this.idleAnimationTimeout;
@@ -190,10 +195,29 @@ public class Scavenger extends MultiAttackMob implements NeutralMob{
     }
 
     @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "MainController", 4, this::animationController).triggerableAnim("attack", ATTACK));
+    }
+
+    private PlayState animationController(AnimationState<Scavenger> state) {
+        if (state.isMoving()) return state.setAndContinue(WALK);
+        if (this.warningPlayer) return state.setAndContinue(AGRESSIVE);
+        return switch (this.idleVariant) {
+            case IDLE_EAT -> state.setAndContinue(IDLE_EATING);
+            case IDLE_DIG_STATE -> state.setAndContinue(IDLE_DIG);
+            default -> state.setAndContinue(IDLE_DEFAULT);
+        };
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.geoCache;
+    }
+
+    @Override
     public void handleEntityEvent(byte pId){
         if(pId == 4){
-            this.angryAnimationState.stop();
-            this.attackAnimationState.start(this.tickCount);
+            this.warningPlayer = false;
         }else if(pId == 64){
             var blockParticle = new BlockParticleOptions(TridotParticles.BLOCK.get(), this.level().getBlockState(this.blockPosition().below()));
 
@@ -227,11 +251,11 @@ public class Scavenger extends MultiAttackMob implements NeutralMob{
     }
 
     protected void registerGoals(){
-        this.goalSelector.addGoal(1, new LookAtPlayerGoal(this, Player.class, 12.0F));
         this.goalSelector.addGoal(0, new AngryGoal(this));
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new ScavengerAttackGoal(this, 1));
         this.goalSelector.addGoal(4, new RandomStrollGoal(this, 0.8D));
+        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 12.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(4, new ResetUniversalAngerTargetGoal<>(this, true));
@@ -316,6 +340,9 @@ public class Scavenger extends MultiAttackMob implements NeutralMob{
         public void beforeAttack() {
             super.beforeAttack();
             mob.level().broadcastEntityEvent(mob, (byte) 4);
+            if (!mob.level().isClientSide() && mob instanceof Scavenger scavenger) {
+                scavenger.triggerAnim("MainController", "attack");
+            }
         }
 
         @Override

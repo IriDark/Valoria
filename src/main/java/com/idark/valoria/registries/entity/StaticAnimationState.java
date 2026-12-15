@@ -2,6 +2,7 @@ package com.idark.valoria.registries.entity;
 
 import net.minecraft.world.entity.*;
 
+@Deprecated(forRemoval = true, since = "1.2")
 public class StaticAnimationState extends AnimationState{
     public boolean isPlaying;
     private long durationTicks = -1;

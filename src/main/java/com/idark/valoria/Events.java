@@ -59,6 +59,7 @@ import pro.komaru.tridot.common.registry.item.armor.*;
 import pro.komaru.tridot.util.*;
 import pro.komaru.tridot.util.comps.phys.*;
 import pro.komaru.tridot.util.math.*;
+import top.theillusivec4.curios.api.*;
 
 import javax.annotation.*;
 import java.util.*;
@@ -403,6 +404,10 @@ public class Events{
     @SubscribeEvent
     public void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
         Player player = event.getEntity();
+
+        // todo probably will be removed?...
+        // Or reworked to contain patron/dev cosmetics?...
+        // There was idea to add cosmetic gifts that were been granted to special players such as devs and contributors that will contain item skins
         if(ServerConfig.PATREON_REWARDS.get()){ // in case if server owners/admins don't really like it.
             if(player instanceof ServerPlayer servPlr){
                 PatreonManager.rewardPlayer(servPlr);
@@ -461,7 +466,7 @@ public class Events{
 
         if (!(attackerEntity instanceof LivingEntity attacker)) return;
         float totalBonus = 0f;
-        if(!(attacker instanceof Player && target instanceof Player plr)){
+        if(!(attacker instanceof Player && target instanceof Player)){
             for(ElementalType type : ElementalTypes.ELEMENTALS){
                 AttributeInstance attackAttr = attacker.getAttribute(type.damageAttr().get());
                 AttributeInstance resistAttr = target.getAttribute(type.resistAttr().get());
@@ -505,8 +510,8 @@ public class Events{
 
         Entity attackerEntity = event.getSource().getEntity();
         if (attackerEntity instanceof LivingEntity attacker) {
-            var attackCurio = getEquippedCurio((item) -> item.getItem() instanceof CurioOnAttackItem, attacker);
-            if (attackCurio != null) {
+            for (var result : CuriosApi.getCuriosHelper().findCurios(attacker, item -> item.getItem() instanceof CurioOnAttackItem)) {
+                ItemStack attackCurio = result.stack();
                 ((CurioOnAttackItem) attackCurio.getItem()).onAttack(attackCurio, event.getEntity(), event.getSource(), event.getAmount());
             }
         }
@@ -670,22 +675,38 @@ public class Events{
     }
 
     @SubscribeEvent
-    public void onLivingHeal(LivingHealEvent event) {
+    public void onNaturalRegen(NaturalRegenEvent event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide()) return;
+
         float amount = event.getAmount();
-        if (event.getEntity().hasEffect(EffectsRegistry.EXHAUSTION.get())) {
-            int amplifier = event.getEntity().getEffect(EffectsRegistry.EXHAUSTION.get()).getAmplifier();
+        if (amount > 0.0f && !isEquippedCurio(ItemsRegistry.elementalHeart.get(), player) && isEquippedCurio(ItemsRegistry.elementalCharm.get(), player)) {
+            event.setAmount(amount * 1.25f);
+        }
+    }
+
+    @SubscribeEvent
+    public void onLivingHeal(LivingHealEvent event) {
+        LivingEntity entity = event.getEntity();
+        float amount = event.getAmount();
+        if (entity.hasEffect(EffectsRegistry.EXHAUSTION.get())) {
+            int amplifier = entity.getEffect(EffectsRegistry.EXHAUSTION.get()).getAmplifier();
             float healMultiplier = 1.0f - 0.1f * (amplifier + 1);
 
             healMultiplier = Math.max(0.5f, healMultiplier);
             amount = amount * healMultiplier;
         }
 
-        if (event.getEntity().hasEffect(EffectsRegistry.RENEWAL.get())) {
-            int amplifier = event.getEntity().getEffect(EffectsRegistry.RENEWAL.get()).getAmplifier();
+        if (entity.hasEffect(EffectsRegistry.RENEWAL.get())) {
+            int amplifier = entity.getEffect(EffectsRegistry.RENEWAL.get()).getAmplifier();
             float healMultiplier = 1.0f + 0.1f * (amplifier + 1);
 
             healMultiplier = Math.min(1.5f, healMultiplier);
             amount = amount * healMultiplier;
+        }
+
+        if (!entity.level().isClientSide() && amount > 0.0f && isEquippedCurio(ItemsRegistry.elementalHeart.get(), entity)) {
+            amount *= 1.25f;
         }
 
         event.setAmount(amount);
@@ -725,8 +746,20 @@ public class Events{
         if(level instanceof ServerLevel serverLevel){
             Entity attacker = deathEvent.getSource().getEntity();
             if(attacker instanceof Player plr){
+                boolean collectedToCollector = false;
                 for(ItemStack itemStack : plr.getHandSlots()){
-                    if(itemStack.getItem() instanceof SoulCollectorItem soul){
+                    if(itemStack.getItem() instanceof SoulCollectorItem soul && soul.getCurrentSouls(itemStack) < soul.getMaxSouls()){
+                        Vec3 pos = deathEvent.getEntity().position().add(0, deathEvent.getEntity().getBbHeight() / 2f, 0);
+                        PacketHandler.sendToTracking(serverLevel, BlockPos.containing(pos), new SoulCollectParticlePacket(plr.getUUID(), pos.x(), pos.y(), pos.z()));
+
+                        var event = new SoulEvent.Added(plr.getMainHandItem(), 1);
+                        if(!MinecraftForge.EVENT_BUS.post(event)){
+                            soul.addCount(event.count, itemStack, plr);
+                            collectedToCollector = true;
+                        }
+                    }
+
+                    if(itemStack.getItem() instanceof EtherealSwordItem soul && soul.getCurrentSouls(itemStack) < soul.getMaxSouls()){
                         Vec3 pos = deathEvent.getEntity().position().add(0, deathEvent.getEntity().getBbHeight() / 2f, 0);
                         PacketHandler.sendToTracking(serverLevel, BlockPos.containing(pos), new SoulCollectParticlePacket(plr.getUUID(), pos.x(), pos.y(), pos.z()));
 
@@ -735,14 +768,20 @@ public class Events{
                             soul.addCount(event.count, itemStack, plr);
                         }
                     }
+                }
 
-                    if(itemStack.getItem() instanceof EtherealSwordItem soul){
-                        Vec3 pos = deathEvent.getEntity().position().add(0, deathEvent.getEntity().getBbHeight() / 2f, 0);
-                        PacketHandler.sendToTracking(serverLevel, BlockPos.containing(pos), new SoulCollectParticlePacket(plr.getUUID(), pos.x(), pos.y(), pos.z()));
+                int soulCatcherLevel = plr.getMainHandItem().getEnchantmentLevel(EnchantmentsRegistry.SOUL_CATCHER.get());
+                if(!collectedToCollector && soulCatcherLevel > 0){
+                    for(ItemStack invStack : plr.getInventory().items){
+                        if(invStack.getItem() instanceof SoulCollectorItem soul && soul.getCurrentSouls(invStack) < soul.getMaxSouls()){
+                            Vec3 pos = deathEvent.getEntity().position().add(0, deathEvent.getEntity().getBbHeight() / 2f, 0);
+                            PacketHandler.sendToTracking(serverLevel, BlockPos.containing(pos), new SoulCollectParticlePacket(plr.getUUID(), pos.x(), pos.y(), pos.z()));
 
-                        var event = new SoulEvent.Added(plr.getMainHandItem(), 1);
-                        if(!MinecraftForge.EVENT_BUS.post(event)){
-                            soul.addCount(event.count, itemStack, plr);
+                            var event = new SoulEvent.Added(plr.getMainHandItem(), 1);
+                            if(!MinecraftForge.EVENT_BUS.post(event)){
+                                soul.addCount(event.count, invStack, plr);
+                            }
+                            break;
                         }
                     }
                 }
@@ -755,6 +794,13 @@ public class Events{
         if(event.stack.getItem() instanceof TieredItem tiered) {
             if(tiered.getTier() == ItemTierRegistry.HALLOWEEN) {
                 event.addCount(2);
+            }
+        }
+
+        int soulCatcherLevel = event.stack.getEnchantmentLevel(EnchantmentsRegistry.SOUL_CATCHER.get());
+        for(int i = 0; i < soulCatcherLevel; i++){
+            if(Tmp.rnd.chance(0.25f)){
+                event.addCount(1);
             }
         }
     }

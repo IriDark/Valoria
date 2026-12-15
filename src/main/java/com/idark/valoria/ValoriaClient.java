@@ -23,7 +23,6 @@ import com.idark.valoria.registries.item.component.*;
 import com.idark.valoria.registries.item.component.client.*;
 import com.idark.valoria.registries.item.types.*;
 import com.idark.valoria.registries.item.types.consumables.*;
-import com.idark.valoria.registries.item.types.curio.pet.*;
 import com.idark.valoria.registries.level.*;
 import com.idark.valoria.util.*;
 import com.mojang.blaze3d.platform.*;
@@ -185,7 +184,7 @@ public class ValoriaClient{
             CuriosRendererRegistry.register(ItemsRegistry.leatherBelt.get(), BeltRenderer::new);
             CuriosRendererRegistry.register(ItemsRegistry.jewelryBag.get(), JewelryBagRenderer::new);
 
-            CuriosRendererRegistry.register(ItemsRegistry.pixiePet.get(), () -> new PetRenderer((PetItem)ItemsRegistry.pixiePet.get().asItem()));
+            //CuriosRendererRegistry.register(ItemsRegistry.pixiePet.get(), () -> new PetRenderer((PetItem)ItemsRegistry.pixiePet.get().asItem()));
             MenuScreens.register(MenuRegistry.KEG_MENU.get(), KegScreen::new);
             MenuScreens.register(MenuRegistry.JEWELRY_MENU.get(), JewelryScreen::new);
             MenuScreens.register(MenuRegistry.MANIPULATOR_MENU.get(), ManipulatorScreen::new);
@@ -260,6 +259,8 @@ public class ValoriaClient{
             event.registerEntityRenderer(EntityTypeRegistry.LOCATOR.get(), ThrownItemRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.CLAW.get(), ClawRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.SCAVENGER.get(), ScavengerRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.SCORCHLING.get(), ScorchlingRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.SCORCHER.get(), ScorcherRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.WICKED_SCORPION.get(), WickedScorpionRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.ACID_SPIT.get(), AcidSpitRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.CORRUPTED.get(), CorruptedRenderer::new);
@@ -290,6 +291,8 @@ public class ValoriaClient{
             event.registerEntityRenderer(EntityTypeRegistry.SPEAR.get(), ThrownSpearRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.SHADEWOOD_SPIDER.get(), ShadewoodSpiderRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.DEVIL.get(), DevilRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.WARMONGER.get(), WarmongerRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.WARPER.get(), WarperRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.TROLL.get(), m -> new TrollRenderer(m, false));
             event.registerEntityRenderer(EntityTypeRegistry.CORRUPTED_TROLL.get(), m -> new TrollRenderer(m, true));
             event.registerEntityRenderer(EntityTypeRegistry.SORCERER.get(), SorcererRenderer::new);
@@ -302,6 +305,7 @@ public class ValoriaClient{
             event.registerEntityRenderer(EntityTypeRegistry.PYRATITE_SHARD.get(), PyratiteShardRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.ENT.get(), EntRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.LASER.get(), LaserRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.SPARK.get(), SparkProjectileRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.MAGGOT.get(), MaggotRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.DRYADOR.get(), DryadorRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.ACORN.get(), AcornRenderer::new);

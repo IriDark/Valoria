@@ -62,8 +62,13 @@ public class SoulInfuserRecipe implements Recipe<Container>{
         }
 
         if (inputItem instanceof ISoulItem soulItem) {
+            ItemStack collectorStack = itemHandler.getSlots() > 1 ? itemHandler.getStackInSlot(1) : ItemStack.EMPTY;
+            int currentSouls = soulItem.getCurrentSouls(inputStack);
+            int missing = Math.max(0, soulItem.getMaxSouls() - currentSouls);
+            int available = collectorStack.getItem() instanceof ISoulItem collector ? collector.getCurrentSouls(collectorStack) : missing;
+            int transferred = Math.min(available, missing);
             CompoundTag outputTag = outputStack.getOrCreateTag();
-            outputTag.putInt("Souls", soulItem.getMaxSouls());
+            outputTag.putInt("Souls", currentSouls + transferred);
         }
 
         return outputStack;
@@ -132,7 +137,7 @@ public class SoulInfuserRecipe implements Recipe<Container>{
             int time = GsonHelper.getAsInt(pSerializedRecipe, "time");
             ItemStack input = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(pSerializedRecipe, "ingredient"));
 
-            int souls = 0;
+            int souls = GsonHelper.getAsInt(pSerializedRecipe, "souls", 0);
             if(input.getItem() instanceof ISoulItem soulItem){
                 souls = soulItem.getMaxSouls() - soulItem.getCurrentSouls(input);
             }

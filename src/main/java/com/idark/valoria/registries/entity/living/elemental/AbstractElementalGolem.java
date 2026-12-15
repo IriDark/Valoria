@@ -15,7 +15,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.*;
-import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
@@ -31,7 +30,7 @@ import pro.komaru.tridot.common.registry.entity.system.*;
 
 import java.util.*;
 
-public class AbstractElementalGolem extends PathfinderMob implements NeutralMob, Enemy, AttackSystemMob, IEffectiveWeaponEntity{
+public class AbstractElementalGolem extends PathfinderMob implements NeutralMob, AttackSystemMob, IEffectiveWeaponEntity{
     public final AttackSelector selector = new AttackSelector();
     private AttackInstance currentAttack;
 
@@ -65,7 +64,7 @@ public class AbstractElementalGolem extends PathfinderMob implements NeutralMob,
     }
 
     public void aiStep(){
-        this.tickCooldowns();
+        this.tickSystem();
         this.updateSwingTime();
         if(!this.level().isClientSide && level() instanceof ServerLevel serverLevel){
             this.updatePersistentAnger(serverLevel, true);

@@ -17,7 +17,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.*;
 import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.state.*;
@@ -30,7 +29,7 @@ import pro.komaru.tridot.util.*;
 
 import java.util.*;
 
-public class KingCrabEntity extends MultiAttackMob implements NeutralMob, Enemy{
+public class KingCrabEntity extends MultiAttackMob implements NeutralMob{
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState attackAnimationState = new AnimationState();
     public final AnimationState splashAttackAnimationState = new AnimationState();
@@ -323,18 +322,18 @@ public class KingCrabEntity extends MultiAttackMob implements NeutralMob, Enemy{
     }
 
     protected void registerGoals(){
-        this.goalSelector.addGoal(1, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(0, new KingCrabSplashAttack());
         this.goalSelector.addGoal(0, new HideInShell(25));
         this.goalSelector.addGoal(0, new KingCrabHookAttack());
+        this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, IronGolem.class, 16, 1, 2));
         this.goalSelector.addGoal(4, new KingCrabAttack(this, 1));
         this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8D));
+        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(0, (new HurtByTargetGoal(this)).setAlertOthers());
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, Objects::nonNull));
-        this.targetSelector.addGoal(3, new AvoidEntityGoal<>(this, IronGolem.class, 16, 1, 2));
     }
 
     /**

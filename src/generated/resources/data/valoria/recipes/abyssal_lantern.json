@@ -2,16 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "/": {
+    "A": {
       "item": "valoria:abyssal_glowfern"
     },
-    "X": {
-      "item": "valoria:glow_violet_sprout"
+    "V": {
+      "item": "valoria:void_taint"
     }
   },
   "pattern": [
-    "/X",
-    "X/"
+    "VAV",
+    "AAA",
+    "VAV"
   ],
   "result": {
     "item": "valoria:abyssal_lantern"

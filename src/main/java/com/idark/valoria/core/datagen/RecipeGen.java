@@ -289,6 +289,10 @@ public class RecipeGen extends RecipeProvider implements IConditionBuilder {
         wall(pWriter, BlockRegistry.ambaneStoneWall.get(), BlockRegistry.ambaneStone.get());
         polished(pWriter, BlockRegistry.polishedAmbaneStone.get(), BlockRegistry.ambaneStone.get());
 
+        slab(pWriter, BlockRegistry.polishedAmbaneStoneSlab.get(), BlockRegistry.polishedAmbaneStone.get());
+        stairs(pWriter, BlockRegistry.polishedAmbaneStoneStairs.get(), BlockRegistry.polishedAmbaneStone.get());
+        wall(pWriter, BlockRegistry.polishedAmbaneStoneWall.get(), BlockRegistry.polishedAmbaneStone.get());
+
         slab(pWriter, BlockRegistry.ambaneStoneBricksSlab.get(), BlockRegistry.ambaneStoneBricks.get());
         stairs(pWriter, BlockRegistry.ambaneStoneBricksStairs.get(), BlockRegistry.ambaneStoneBricks.get());
         wall(pWriter, BlockRegistry.ambaneStoneBricksWall.get(), BlockRegistry.ambaneStoneBricks.get());
@@ -356,6 +360,7 @@ public class RecipeGen extends RecipeProvider implements IConditionBuilder {
 
         slab(pWriter, BlockRegistry.polishedLimestoneSlab.get(), BlockRegistry.polishedLimestone.get());
         stairs(pWriter, BlockRegistry.polishedLimestoneStairs.get(), BlockRegistry.polishedLimestone.get());
+        wall(pWriter, BlockRegistry.polishedLimestoneWall.get(), BlockRegistry.polishedLimestone.get());
 
         slab(pWriter, BlockRegistry.cutLimestoneSlab.get(), BlockRegistry.cutLimestone.get());
         stairs(pWriter, BlockRegistry.cutLimestoneStairs.get(), BlockRegistry.cutLimestone.get());
@@ -433,6 +438,7 @@ public class RecipeGen extends RecipeProvider implements IConditionBuilder {
 
         cutterResultFromBase(pWriter, BlockRegistry.polishedAmbaneStoneSlab.get(), BlockRegistry.polishedAmbaneStone.get(), 2);
         cutterResultFromBase(pWriter, BlockRegistry.polishedAmbaneStoneStairs.get(), BlockRegistry.polishedAmbaneStone.get(), 1);
+        cutterResultFromBase(pWriter, BlockRegistry.polishedAmbaneStoneWall.get(), BlockRegistry.polishedAmbaneStone.get(), 1);
 
         cutterResultFromBase(pWriter, BlockRegistry.ephemariteSlab.get(), BlockRegistry.ephemarite.get(), 1);
         cutterResultFromBase(pWriter, BlockRegistry.ephemariteStairs.get(), BlockRegistry.ephemarite.get(), 1);
@@ -443,7 +449,6 @@ public class RecipeGen extends RecipeProvider implements IConditionBuilder {
         cutterResultFromBase(pWriter, BlockRegistry.ephemariteLowStairs.get(), BlockRegistry.ephemariteLow.get(), 1);
         cutterResultFromBase(pWriter, BlockRegistry.ephemariteLowWall.get(), BlockRegistry.ephemariteLow.get(), 1);
 
-        // Остальной камнерез
         cutterResultFromBase(pWriter, BlockRegistry.polishedEphemarite.get(), BlockRegistry.ephemarite.get(), 1);
         cutterResultFromBase(pWriter, BlockRegistry.polishedEphemariteSlab.get(), BlockRegistry.polishedEphemarite.get(), 2);
         cutterResultFromBase(pWriter, BlockRegistry.polishedEphemariteStairs.get(), BlockRegistry.polishedEphemarite.get(), 1);
@@ -505,6 +510,7 @@ public class RecipeGen extends RecipeProvider implements IConditionBuilder {
         cutterResultFromBase(pWriter, BlockRegistry.cutLimestoneStairs.get(), BlockRegistry.cutLimestone.get(), 1);
         cutterResultFromBase(pWriter, BlockRegistry.polishedLimestoneSlab.get(), BlockRegistry.polishedLimestone.get(), 2);
         cutterResultFromBase(pWriter, BlockRegistry.polishedLimestoneStairs.get(), BlockRegistry.polishedLimestone.get(), 1);
+        cutterResultFromBase(pWriter, BlockRegistry.polishedLimestoneWall.get(), BlockRegistry.polishedLimestone.get(), 1);
 
         cutterResultFromBase(pWriter, BlockRegistry.polishedCrystalStone.get(), BlockRegistry.crystalStone.get(), 1);
         cutterResultFromBase(pWriter, BlockRegistry.crystalStoneStairs.get(), BlockRegistry.crystalStone.get(), 1);
@@ -534,6 +540,7 @@ public class RecipeGen extends RecipeProvider implements IConditionBuilder {
         cutterResultFromBase(pWriter, BlockRegistry.cutTombstone.get(), BlockRegistry.tombstone.get(), 1);
         cutterResultFromBase(pWriter, BlockRegistry.tombstonePillar.get(), BlockRegistry.tombstone.get(), 1);
         cutterResultFromBase(pWriter, BlockRegistry.cutTombstonePillar.get(), BlockRegistry.tombstonePillar.get(), 1);
+        cutterResultFromBase(pWriter, BlockRegistry.wickedTombstonePillar.get(), BlockRegistry.tombstonePillar.get(), 1);
         cutterResultFromBase(pWriter, BlockRegistry.tombstoneBricksStairs.get(), BlockRegistry.tombstoneBricks.get(), 1);
         cutterResultFromBase(pWriter, BlockRegistry.tombstoneBricksSlab.get(), BlockRegistry.tombstoneBricks.get(), 2);
         cutterResultFromBase(pWriter, BlockRegistry.tombstoneBricksWall.get(), BlockRegistry.tombstoneBricks.get(), 1);
@@ -593,6 +600,7 @@ public class RecipeGen extends RecipeProvider implements IConditionBuilder {
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.picriteJadeOre.get()), RecipeCategory.MISC, ItemsRegistry.jade.get(), 1.0F, 200, RecipeSerializer.SMELTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.picriteJadeOre.get())).save(pWriter, Valoria.loc("jade_from_picrite_smelting"));
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.jadeOre.get()), RecipeCategory.MISC, ItemsRegistry.jade.get(), 1.0F, 200, RecipeSerializer.SMELTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.jadeOre.get())).save(pWriter, Valoria.loc("jade_from_smelting"));
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.limestone.get()), RecipeCategory.FOOD, ItemsRegistry.limestoneBrick.get(), 0.1F, 200, RecipeSerializer.SMELTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.limestone.get())).save(pWriter, Valoria.loc("limestone_brick"));
+        SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.pearliumOre.get()), RecipeCategory.MISC, ItemsRegistry.oceanicPearl.get(), 0.7F, 200, RecipeSerializer.SMELTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.pearliumOre.get())).save(pWriter, Valoria.loc("oceanic_pearl_from_smelting"));
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.pyratiteOre.get()), RecipeCategory.MISC, ItemsRegistry.pyratite.get(), 1.0F, 200, RecipeSerializer.SMELTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.pyratiteOre.get())).save(pWriter, Valoria.loc("pyratite_from_smelting"));
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.rubyOre.get()), RecipeCategory.MISC, ItemsRegistry.rubyGem.get(), 0.3F, 120, RecipeSerializer.SMELTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.rubyOre.get())).save(pWriter, Valoria.loc("ruby_gem_from_smelting"));
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.sapphireOre.get()), RecipeCategory.MISC, ItemsRegistry.sapphireGem.get(), 0.3F, 120, RecipeSerializer.SMELTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.sapphireOre.get())).save(pWriter, Valoria.loc("sapphire_gem_from_smelting"));
@@ -616,21 +624,23 @@ public class RecipeGen extends RecipeProvider implements IConditionBuilder {
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.dormantCrystals.get()), RecipeCategory.MISC, ItemsRegistry.unchargedShard.get(), 1.0F, 100, RecipeSerializer.BLASTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.dormantCrystals.get())).save(pWriter, Valoria.loc("dormant_crystals_from_blasting"));
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.jadeOre.get()), RecipeCategory.MISC, ItemsRegistry.jade.get(), 1.0F, 100, RecipeSerializer.BLASTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.jadeOre.get())).save(pWriter, Valoria.loc("jade_from_blasting"));
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.picriteJadeOre.get()), RecipeCategory.MISC, ItemsRegistry.jade.get(), 1.0F, 100, RecipeSerializer.BLASTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.picriteJadeOre.get())).save(pWriter, Valoria.loc("jade_from_picrite_blasting"));
+        SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.pearliumOre.get()), RecipeCategory.MISC, ItemsRegistry.oceanicPearl.get(), 0.7F, 100, RecipeSerializer.BLASTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.pearliumOre.get())).save(pWriter, Valoria.loc("oceanic_pearl_from_blasting"));
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.pyratiteOre.get()), RecipeCategory.MISC, ItemsRegistry.pyratite.get(), 1.0F, 100, RecipeSerializer.BLASTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.pyratiteOre.get())).save(pWriter, Valoria.loc("pyratite_from_blasting"));
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.rubyOre.get()), RecipeCategory.MISC, ItemsRegistry.rubyGem.get(), 0.3F, 60, RecipeSerializer.BLASTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.rubyOre.get())).save(pWriter, Valoria.loc("ruby_gem_from_blasting"));
         SimpleCookingRecipeBuilder.generic(Ingredient.of(BlockRegistry.sapphireOre.get()), RecipeCategory.MISC, ItemsRegistry.sapphireGem.get(), 0.3F, 60, RecipeSerializer.BLASTING_RECIPE).unlockedBy("has_item", has(BlockRegistry.sapphireOre.get())).save(pWriter, Valoria.loc("sapphire_gem_from_blasting"));
     }
 
     private void buildManualRecipes(Consumer<FinishedRecipe> pWriter) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BlockRegistry.abyssalLantern.get()).pattern("/X").pattern("X/").define('/', Ingredient.of(BlockRegistry.abyssalGlowfern.get())).define('X', Ingredient.of(BlockRegistry.glowVioletSprout.get())).unlockedBy("has_item", has(BlockRegistry.abyssalGlowfern.get())).save(pWriter, Valoria.loc("abyssal_lantern"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BlockRegistry.abyssalLantern.get()).pattern("VAV").pattern("AAA").pattern("VAV").define('V', Ingredient.of(BlockRegistry.voidTaint.get())).define('A', Ingredient.of(BlockRegistry.abyssalGlowfern.get())).unlockedBy("has_item", has(BlockRegistry.abyssalGlowfern.get())).save(pWriter, Valoria.loc("abyssal_lantern"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BlockRegistry.abyssalCoreLantern.get()).pattern("AAA").pattern("AAA").pattern("AAA").define('A', Ingredient.of(BlockRegistry.abyssalGlowfern.get())).unlockedBy("has_item", has(BlockRegistry.abyssalGlowfern.get())).save(pWriter, Valoria.loc("abyssal_core_lantern"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BlockRegistry.voidTaintLantern.get()).pattern("VGV").pattern("GGG").pattern("VGV").define('V', Ingredient.of(BlockRegistry.voidTaint.get())).define('G', Ingredient.of(BlockRegistry.glowVioletSprout.get())).unlockedBy("has_item", has(BlockRegistry.voidTaint.get())).save(pWriter, Valoria.loc("void_taint_lantern"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ItemsRegistry.aloeBandage.get(), 2).pattern("/#").pattern("#/").define('#', Ingredient.of(Items.STRING)).define('/', Ingredient.of(ItemsRegistry.aloePiece.get())).unlockedBy("has_item", has(Items.STRING)).save(pWriter, Valoria.loc("aloe_bandage"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ItemsRegistry.aloeBandageUpgraded.get(), 2).pattern("/#").pattern("#/").define('#', Ingredient.of(ItemsRegistry.aloeBandage.get())).define('/', Ingredient.of(Items.REDSTONE)).unlockedBy("has_item", has(ItemsRegistry.aloeBandage.get())).save(pWriter, Valoria.loc("aloe_bandage_upgraded"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ItemsRegistry.applePie.get()).pattern("AAA").pattern("///").pattern("XXX").define('/', Ingredient.of(Items.APPLE)).define('A', Ingredient.of(Items.COCOA_BEANS)).define('X', Ingredient.of(Items.MILK_BUCKET)).unlockedBy("has_item", has(Items.APPLE)).save(pWriter, Valoria.loc("apple_pie"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ItemsRegistry.aquariusArrow.get(), 4).pattern(" X ").pattern("XOX").pattern(" X ").define('O', Ingredient.of(ItemsRegistry.oceanicShell.get())).define('X', Ingredient.of(Items.ARROW)).unlockedBy("has_item", has(Items.ARROW)).save(pWriter, Valoria.loc("aquarius_arrow"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BlockRegistry.bronzeDoor.get(), 3).pattern("//").pattern("//").pattern("//").define('/', Ingredient.of(ItemsRegistry.bronzeIngot.get())).unlockedBy("has_item", has(ItemsRegistry.bronzeIngot.get())).save(pWriter, Valoria.loc("bronze_door"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BlockRegistry.bronzeGlass.get()).pattern(" / ").pattern("/X/").pattern(" / ").define('/', Ingredient.of(ItemsRegistry.bronzeIngot.get())).define('X', Ingredient.of(Items.GLASS)).unlockedBy("has_item", has(ItemsRegistry.bronzeIngot.get())).save(pWriter, Valoria.loc("bronze_glass"));
-
-
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BlockRegistry.cryptLantern.get()).pattern(" T ").pattern("TOT").pattern("TTT").define('T', Ingredient.of(BlockRegistry.tombstone.get())).define('O', Ingredient.of(Items.LANTERN)).unlockedBy("has_item", has(BlockRegistry.tombstone.get())).save(pWriter, Valoria.loc("crypt_lantern"));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ItemsRegistry.aquariusMultiTool.get()).requires(Ingredient.of(ItemsRegistry.aquariusPickaxe.get())).requires(Ingredient.of(ItemsRegistry.aquariusAxe.get())).requires(Ingredient.of(ItemsRegistry.aquariusShovel.get())).requires(Ingredient.of(ItemsRegistry.aquariusHoe.get())).unlockedBy("has_item", has(ItemsRegistry.aquariusPickaxe.get())).save(pWriter, Valoria.loc("aquarius_multi_tool"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ItemsRegistry.cobaltMultiTool.get()).requires(Ingredient.of(ItemsRegistry.cobaltPickaxe.get())).requires(Ingredient.of(ItemsRegistry.cobaltAxe.get())).requires(Ingredient.of(ItemsRegistry.cobaltShovel.get())).requires(Ingredient.of(ItemsRegistry.cobaltHoe.get())).unlockedBy("has_item", has(ItemsRegistry.cobaltPickaxe.get())).save(pWriter, Valoria.loc("cobalt_multi_tool"));

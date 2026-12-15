@@ -1,0 +1,54 @@
+{
+  "parent": "valoria:valoria/alloy_of_the_void",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "valoria:awakened_void_helmet"
+            ]
+          },
+          {
+            "items": [
+              "valoria:awakened_void_chestplate"
+            ]
+          },
+          {
+            "items": [
+              "valoria:awakened_void_leggings"
+            ]
+          },
+          {
+            "items": [
+              "valoria:awakened_void_boots"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.valoria.hazmat.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "valoria:awakened_void_chestplate",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.valoria.hazmat.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

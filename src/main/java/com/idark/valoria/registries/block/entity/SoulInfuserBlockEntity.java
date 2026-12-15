@@ -11,7 +11,6 @@ import net.minecraft.nbt.*;
 import net.minecraft.network.*;
 import net.minecraft.network.chat.*;
 import net.minecraft.network.protocol.game.*;
-import net.minecraft.sounds.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
@@ -119,8 +118,10 @@ public class SoulInfuserBlockEntity extends BlockEntity implements MenuProvider,
         }
 
         SoulInfuserRecipe recipe = recipeOpt.get();
-        if (this.canCraft(recipe)){
-            if(level.isClientSide){
+        ItemStack input = this.itemHandler.getStackInSlot(0);
+        ItemStack soulCollector = this.itemHandler.getStackInSlot(1);
+        if (this.canCraft(recipe) && this.hasEnoughSouls(recipe, input, soulCollector)){
+            if(level.isClientSide && progressMax > 0){
                 double targetX = 0.5;
                 double targetY = 1.75;
                 double targetZ = 0.5;
@@ -157,11 +158,9 @@ public class SoulInfuserBlockEntity extends BlockEntity implements MenuProvider,
                 .spawn(this.level, (this.worldPosition.getX() + targetX), (this.worldPosition.getY() + targetY), (this.worldPosition.getZ() + targetZ));
             }
 
-            ItemStack input = this.itemHandler.getStackInSlot(0);
-            ItemStack soulCollector = this.itemHandler.getStackInSlot(1);
-            if(this.getSouls(soulCollector) >= recipe.getSouls(input) && this.getSouls(input) < this.getMaxSouls(input)){
+            if(!level.isClientSide){
+                this.setMaxProgress(recipe, input, soulCollector);
                 this.increaseCraftingProgress();
-                this.setMaxProgress();
                 this.setChanged();
                 if(this.hasProgressFinished()){
                     this.craftItem(recipe);
@@ -172,13 +171,40 @@ public class SoulInfuserBlockEntity extends BlockEntity implements MenuProvider,
     }
 
     private boolean canCraft(SoulInfuserRecipe recipe) {
-        ItemStack recipeOutput = recipe.getResultItem(this.level.registryAccess());
+        ItemStack recipeOutput = recipe.assemble(this.itemHandler, this.level.registryAccess());
         ItemStack outputSlot = this.itemOutputHandler.getStackInSlot(0);
 
         if (outputSlot.isEmpty()) return true;
         if (!ItemStack.isSameItem(outputSlot, recipeOutput)) return false;
         if (!ItemStack.isSameItemSameTags(outputSlot, recipeOutput)) return false;
         return outputSlot.getCount() + recipeOutput.getCount() <= outputSlot.getMaxStackSize();
+    }
+
+    private boolean hasEnoughSouls(SoulInfuserRecipe recipe, ItemStack input, ItemStack soulCollector) {
+        int available = this.getSouls(soulCollector);
+        if (input.getItem() instanceof ISoulItem) {
+            return available > 0 && this.getSouls(input) < this.getMaxSouls(input);
+        }
+
+        return available >= recipe.getSouls(input);
+    }
+
+    private int getSoulsToConsume(SoulInfuserRecipe recipe, ItemStack input, ItemStack soulCollector) {
+        if (input.getItem() instanceof ISoulItem) {
+            int missing = Math.max(0, this.getMaxSouls(input) - this.getSouls(input));
+            return Math.min(this.getSouls(soulCollector), missing);
+        }
+
+        return recipe.getSouls(input);
+    }
+
+    private int getTargetTime(SoulInfuserRecipe recipe, ItemStack input, ItemStack soulCollector) {
+        if (input.getItem() instanceof ISoulItem soulItem) {
+            int transferred = getSoulsToConsume(recipe, input, soulCollector);
+            return Math.max(20, Math.round((float) recipe.getTime() * transferred / Math.max(1, soulItem.getMaxSouls())));
+        }
+
+        return recipe.getTime();
     }
 
     //todo
@@ -214,31 +240,25 @@ public class SoulInfuserBlockEntity extends BlockEntity implements MenuProvider,
     }
 
     private void craftItem(SoulInfuserRecipe recipe) {
-        if(level.isClientSide()){
-            for(int i = 0; i < 8; i++){
-                level.addParticle(ParticleTypes.POOF, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 1.55, this.worldPosition.getZ() + 0.5, (Math.random() - 0.5) * 0.1, Math.random() * 0.1, (Math.random() - 0.5) * 0.1);
-            }
+        if(level instanceof net.minecraft.server.level.ServerLevel serverLevel){
+            serverLevel.sendParticles(ParticleTypes.POOF, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 1.55, this.worldPosition.getZ() + 0.5, 8, 0.05, 0.05, 0.05, 0.05);
         }
 
         ItemStack infusableItem = this.itemHandler.getStackInSlot(0);
         ItemStack soulCollector = this.itemHandler.getStackInSlot(1);
 
-        int soulsToConsume = recipe.getSouls(infusableItem);
-        this.consumeSouls(soulCollector, soulsToConsume);
-        soulCollector.hurt(1, this.level.random, null);
-        if (soulCollector.getDamageValue() >= soulCollector.getMaxDamage()) {
-            this.itemHandler.setStackInSlot(1, ItemStack.EMPTY);
-            this.level.playSound(null, this.getBlockPos(), SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 1, 1);
-        } else this.itemHandler.setStackInSlot(1, soulCollector);
-
+        int soulsToConsume = this.getSoulsToConsume(recipe, infusableItem, soulCollector);
         ItemStack recipeResult = recipe.assemble(this.itemHandler, this.level.registryAccess());
-        ItemStack outputSlot = this.itemOutputHandler.getStackInSlot(0);
+        this.consumeSouls(soulCollector, soulsToConsume);
 
+        ItemStack outputSlot = this.itemOutputHandler.getStackInSlot(0);
         if (outputSlot.isEmpty()) this.itemOutputHandler.setStackInSlot(0, recipeResult);
         else outputSlot.grow(recipeResult.getCount());
-        if(getSouls(soulCollector) == 0)  {
+
+        if(getSouls(soulCollector) == 0){
             this.itemHandler.setStackInSlot(1, ItemsRegistry.soulCollectorEmpty.get().getDefaultInstance());
-            this.itemHandler.getStackInSlot(1).setDamageValue(soulCollector.getDamageValue());
+        }else{
+            this.itemHandler.setStackInSlot(1, soulCollector);
         }
 
         this.itemHandler.extractItem(0, 1, false);
@@ -250,16 +270,16 @@ public class SoulInfuserBlockEntity extends BlockEntity implements MenuProvider,
 
     private void increaseCraftingProgress(){
         startCraft = true;
-        Optional<SoulInfuserRecipe> recipe = getCurrentRecipe();
-        if(progress < recipe.get().getTime()){
+        if(progress < progressMax){
             progress++;
         }
     }
 
-    private void setMaxProgress(){
-        Optional<SoulInfuserRecipe> recipe = getCurrentRecipe();
-        if(progressMax <= 0){
-            progressMax = recipe.map(SoulInfuserRecipe::getTime).orElse(200);
+    private void setMaxProgress(SoulInfuserRecipe recipe, ItemStack input, ItemStack soulCollector){
+        int targetTime = getTargetTime(recipe, input, soulCollector);
+        if(progressMax != targetTime){
+            progress = 0;
+            progressMax = targetTime;
         }
     }
 

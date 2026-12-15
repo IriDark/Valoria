@@ -1,0 +1,29 @@
+{
+  "parent": "valoria:valoria/use_stone_crusher",
+  "criteria": {
+    "fail_heavy_anvil": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.valoria.miss_click.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "valoria:black_gold_heavy_anvil"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.valoria.miss_click.title"
+    }
+  },
+  "requirements": [
+    [
+      "fail_heavy_anvil"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

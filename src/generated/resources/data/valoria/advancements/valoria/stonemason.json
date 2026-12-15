@@ -1,5 +1,5 @@
 {
-  "parent": "valoria:valoria/the_valoria",
+  "parent": "valoria:valoria/lumberjack",
   "criteria": {
     "requirement": {
       "conditions": {

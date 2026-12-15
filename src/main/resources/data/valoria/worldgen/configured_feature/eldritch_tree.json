@@ -18,10 +18,25 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:fancy_foliage_placer",
-      "radius": 2,
+      "type": "valoria:eldritch_foliage_placer",
+      "radius": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 2,
+          "max_inclusive": 3
+        }
+      },
       "offset": 0,
-      "height": 4
+      "height": 2,
+      "corner_hole_chance": 0.35,
+      "hanging_strand_chance": 0.4,
+      "max_strand_length": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 2,
+          "max_inclusive": 4
+        }
+      }
     },
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",
@@ -38,19 +53,38 @@
     "ignore_vines": true,
     "minimum_size": {
       "type": "minecraft:two_layers_feature_size",
-      "limit": 1,
+      "limit": 2,
       "lower_size": 0,
-      "upper_size": 3
+      "upper_size": 2
     },
     "trunk_placer": {
-      "type": "minecraft:upwards_branching_trunk_placer",
-      "base_height": 5,
+      "type": "valoria:eldritch_trunk_placer",
+      "base_height": 10,
       "height_rand_a": 2,
       "height_rand_b": 3,
-      "extra_branch_steps": 1,
-      "extra_branch_length": 0,
-      "place_branch_per_log_probability": 0,
-      "can_grow_through": "#minecraft:replaceable"
+      "split_chance": 0.0,
+      "branch_count": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 2,
+          "max_inclusive": 3
+        }
+      },
+      "shelf_count": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 1,
+          "max_inclusive": 2
+        }
+      },
+      "hook_chance": 0.85,
+      "root_count": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 3,
+          "max_inclusive": 4
+        }
+      }
     }
   }
 }

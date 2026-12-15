@@ -54,7 +54,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         crossbow(ItemsRegistry.natureCrossbow.get(), ItemsRegistry.aquariusCrossbow.get(), ItemsRegistry.infernalCrossbow.get(), ItemsRegistry.voidCrossbow.get(), ItemsRegistry.phantasmCrossbow.get(), ItemsRegistry.jadeCrossbow.get());
         this.add(ItemsRegistry.pixie.get(), gen -> simpleItem(gen, modLoc("item/pixie_spawn_egg")));
         this.add(ItemsRegistry.pearliumMultiTool.get(), gen -> withExistingParent(name(gen), new ResourceLocation("item/handheld")).texture("layer0", modLoc("item/pearlium_multitool")));
-        this.add(BlockRegistry.bloodVine.get().asItem(), item -> itemPath("blood_vine", "item/"));
+        this.add(BlockRegistry.bloodVine.get().asItem(), item -> simpleItem(item, modLoc("block/blood_vine")));
 
         this.skip(ItemsRegistry.spectralBlade.get());
         this.skip(ItemsRegistry.spectralBladeThrown.get());
@@ -129,6 +129,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         this.skip(BlockRegistry.soulFlower.get().asItem());
         this.skip(BlockRegistry.suspiciousIce.get().asItem());
         this.skip(BlockRegistry.suspiciousTombstone.get().asItem());
+        this.skip(BlockRegistry.cleansingAnchor.get().asItem());
         for (RegistryObject<Block> entry : BlockRegistry.BLOCK.getEntries()){
             Block block = entry.get();
             String name = entry.getId().getPath();

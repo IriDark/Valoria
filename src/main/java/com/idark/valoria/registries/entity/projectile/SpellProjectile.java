@@ -58,13 +58,19 @@ public class SpellProjectile extends AbstractProjectile{
     @Override
     public void addAdditionalSaveData(CompoundTag pCompound){
         super.addAdditionalSaveData(pCompound);
-        pCompound.putInt("Color", color.rgba8888());
+        pCompound.putInt("Color", this.getColor().rgba8888());
+        pCompound.putBoolean("Ignite", this.ignite);
+        pCompound.putInt("FireSeconds", this.fireSeconds);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag pCompound){
         super.readAdditionalSaveData(pCompound);
-        this.color = new Col(pCompound.getInt("Color"));
+        if(pCompound.contains("Color")){
+            this.setColor(new Col(pCompound.getInt("Color")));
+        }
+        this.ignite = pCompound.getBoolean("Ignite");
+        this.fireSeconds = pCompound.getInt("FireSeconds");
     }
 
     public SpellProjectile(Level pLevel, LivingEntity thrower, int damage){

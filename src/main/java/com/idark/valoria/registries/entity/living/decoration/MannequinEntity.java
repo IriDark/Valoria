@@ -2,6 +2,7 @@ package com.idark.valoria.registries.entity.living.decoration;
 
 import com.idark.valoria.registries.*;
 import net.minecraft.core.particles.*;
+import net.minecraft.network.syncher.*;
 import net.minecraft.tags.*;
 import net.minecraft.world.*;
 import net.minecraft.world.damagesource.*;
@@ -15,9 +16,19 @@ import net.minecraftforge.common.extensions.*;
 import org.jetbrains.annotations.*;
 
 public class MannequinEntity extends AbstractDecorationMob implements IForgeEntity{
+    private static final EntityDataAccessor<Float> LAST_DAMAGE = SynchedEntityData.defineId(MannequinEntity.class, EntityDataSerializers.FLOAT);
+    public float lastDamageOffset = 0;
+    public float lastDamageOffsetPrev = 0;
+
     public MannequinEntity(EntityType<? extends Mob> type, Level worldIn){
         super(type, worldIn);
         this.setMaxUpStep(0.0F);
+    }
+
+    @Override
+    protected void defineSynchedData(){
+        super.defineSynchedData();
+        entityData.define(LAST_DAMAGE, 0f);
     }
 
     public void tick(){
@@ -76,9 +87,19 @@ public class MannequinEntity extends AbstractDecorationMob implements IForgeEnti
                 this.level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), this.getX(), this.getY() + 0.7D, this.getZ(), 0d, 0.02d, 0d);
             }
 
+            // Reset of LAST_DAMAGE value to prevent visual bugs
+            entityData.set(LAST_DAMAGE, 0f);
+            if(hurtTime == 0){
+                entityData.set(LAST_DAMAGE, amount);
+            }
+
             this.markHurt();
             this.level().broadcastDamageEvent(this, source);
             return true;
         }
+    }
+
+    public float getLastDamage(){
+        return entityData.get(LAST_DAMAGE);
     }
 }

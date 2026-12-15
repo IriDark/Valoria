@@ -21,6 +21,8 @@ public class EntityTypeRegistry{
     public static final RegistryObject<EntityType<SwampWandererEntity>> SWAMP_WANDERER = register("swamp_wanderer", EntityType.Builder.of(SwampWandererEntity::new, MobCategory.MONSTER).sized(0.6f, 1.95f).clientTrackingRange(8));
     public static final RegistryObject<EntityType<Goblin>> GOBLIN = register("goblin", EntityType.Builder.of(Goblin::new, MobCategory.CREATURE).sized(0.6f, 1.25f).clientTrackingRange(8));
     public static final RegistryObject<EntityType<Devil>> DEVIL = register("devil", EntityType.Builder.of(Devil::new, MobCategory.MONSTER).fireImmune().sized(0.6f, 2.0f).clientTrackingRange(8));
+    public static final RegistryObject<EntityType<Warmonger>> WARMONGER = register("warmonger", EntityType.Builder.of(Warmonger::new, MobCategory.MONSTER).fireImmune().sized(0.8f, 2.0f).clientTrackingRange(8));
+    public static final RegistryObject<EntityType<Warper>> WARPER = register("warper", EntityType.Builder.of(Warper::new, MobCategory.MONSTER).sized(0.6f, 2.9f).clientTrackingRange(8));
     public static final RegistryObject<EntityType<Troll>> TROLL = register("troll", EntityType.Builder.of(Troll::new, MobCategory.MONSTER).sized(0.6f, 2.0f).clientTrackingRange(8));
     public static final RegistryObject<EntityType<Troll>> CORRUPTED_TROLL = register("corrupted_troll", EntityType.Builder.of(Troll::new, MobCategory.MONSTER).sized(0.6f, 2.0f).clientTrackingRange(8));
     public static final RegistryObject<EntityType<HauntedMerchant>> HAUNTED_MERCHANT = register("haunted_merchant", EntityType.Builder.of(HauntedMerchant::new, MobCategory.MISC).sized(0.75f, 2.35f).clientTrackingRange(8));
@@ -38,6 +40,8 @@ public class EntityTypeRegistry{
     public static final RegistryObject<EntityType<KingCrabEntity>> KING_CRAB = register("king_crab", EntityType.Builder.of(KingCrabEntity::new, MobCategory.MONSTER).sized(2, 1.5f).clientTrackingRange(8));
     public static final RegistryObject<EntityType<WickedScorpion>> WICKED_SCORPION = register("wicked_scorpion", EntityType.Builder.of(WickedScorpion::new, MobCategory.MONSTER).sized(1.5f, 0.8f).clientTrackingRange(8));
     public static final RegistryObject<EntityType<Scavenger>> SCAVENGER = register("scavenger", EntityType.Builder.of(Scavenger::new, MobCategory.CREATURE).sized(1.5f, 2f).clientTrackingRange(8));
+    public static final RegistryObject<EntityType<Scorchling>> SCORCHLING = register("scorchling", EntityType.Builder.of(Scorchling::new, MobCategory.MONSTER).fireImmune().sized(0.5f, 0.6f).clientTrackingRange(8));
+    public static final RegistryObject<EntityType<Scorcher>> SCORCHER = register("scorcher", EntityType.Builder.of(Scorcher::new, MobCategory.MONSTER).fireImmune().sized(1.0f, 2.75f).clientTrackingRange(8));
 
     // Minions
     public static final RegistryObject<EntityType<UndeadEntity>> UNDEAD = register("undead", EntityType.Builder.of(UndeadEntity::new, MobCategory.MONSTER).sized(0.4f, 0.8f).clientTrackingRange(8));
@@ -70,6 +74,7 @@ public class EntityTypeRegistry{
     public static final RegistryObject<EntityType<ClawEntity>> CLAW = register("claw", EntityType.Builder.<ClawEntity>of(ClawEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20));
 
     public static final RegistryObject<EntityType<LaserEntity>> LASER = register("laser", EntityType.Builder.<LaserEntity>of(LaserEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20));
+    public static final RegistryObject<EntityType<SparkProjectile>> SPARK = register("spark", EntityType.Builder.<SparkProjectile>of(SparkProjectile::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(2));
 
     public static final RegistryObject<EntityType<Devourer>> DEVOURER = register("devourer", EntityType.Builder.<Devourer>of(Devourer::new, MobCategory.MISC).sized(1, 1f).clientTrackingRange(6).updateInterval(2));
     public static final RegistryObject<EntityType<CrystalSpikes>> CRYSTAL_SPIKES = register("crystal_spikes", EntityType.Builder.<CrystalSpikes>of(CrystalSpikes::new, MobCategory.MISC).sized(1, 1f).clientTrackingRange(6).updateInterval(2));

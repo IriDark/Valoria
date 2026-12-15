@@ -1,5 +1,5 @@
-# 1.1.4
-**Requires Tridot 1.1.7**
+# 1.2
+**Requires Tridot 1.1.9**
 
 ## Valoria (1.21.1 & 1.20.1)
 # **Added**
@@ -11,13 +11,99 @@
 - Added Bloom layer to Nature Golem
 - Added Bloom layer to River Golem
 - Added Bloom layer to Haunted Merchant
+- Added Crypt Lantern Recipe
+- Added Wicked Tombstone Pillar Recipe
+- Added Spawn Eggs creative tab
+- Added Void Taint Lantern recipe
+- Added Abyssal Lantern recipe
+- Added Valoria Canyons/Rifts generation
+- Added Soul Catcher Enchantment
+- Added Ghostbuster advancement
+- Added Depth Heart
+- Added Medicated Depth Heart
+- Added Nihility Heart
+- Added Medicated Nihility Heart
+- Added Elemental Heart
+- Added Abyssal Core Lantern
+- Added Polished Ambane Stone Wall
+- Added Polished Limestone Wall
+- Added Cleansing Anchor
+- Added Smelting recipe for Pearlium
+- Added Alloy of the Void advancement
+- Added Hazmat advancement
+- Added World Purifier advancement
+- Added Void Traveler advancement
+- Added Heart of Abyss advancement
+- Added Elementalist advancement
+- Added Prismatic Barrier advancement
+- Added Avatar advancement
+- Added Rift Traveler advancement
+- Added Forged advancement
+- Added Paladin advancement
+- Added Magmatic Forgery advancement
+- Added Key-chain advancement
+- Added Heart of Depths advancement
+- Added Brewery advancement
+- Added Prospector advancement
+- Added Archaeologist advancement
+- Added Samurai advancement
+- Added Fallen? You sure? advancement
+- Added Miss-click advancement
+- Added Cleanse advancement
+- Added Goblin Spawnable tag
+- Added Troll Spawnable tag
+- Added Sorcerer Spawnable tag
+- Added Warmonger
+- Added Warmonger Spawn Egg
+- Added Warper
+- Added Warper Spawn Egg
 
 # **Changed**
 - Nerfed Dryador Movement speed...
 - Removed Damage indicators, all have been moved into separate **Indicate** mod
+- Restored old damage display on Mannequin
+- Improved Devil textures and fixed a bug 
+- Improved Valoria generation now it should be more differ from Overworld that it was based on
+- Improved Valoria Tree generation
+- Improved Soul Collection particles inspired by the Sift dimension
+- Changed rarities of Elemental Hearts to fit other Elemental items
+- Removed Pixie pet from the game, probably pet system will be deleted entirely as it does not have any reason to exist currently
+  - It was planned as patreon & partially free feature, but i don't have enough time to implement it correctly and priorities was shifed
+- Simplified Clarity Vial recipe
+- Simplified Cleansing Flask recipe
+- Simplified Respirator recipe
+- Replaced Blackstone in Valoria with Ambane Stone
+- Reworked Golem cores to act more like a attacking accessory rather than a copy of elemental hearts
+- Reworked Void Crystal
+- Updated Elemental charm and Elemental Hearts
+- Split Fortress progression into Heart of the Fortress (finding Valoria Fortress under The Forgotten Lands), Key-chain, and Obelisk (defeating Wicked Crystal)
+- Grouped Heart of Harmony, Heart of Flames, and Heart of Depths directly under Colorful Crystal
+- Improved animations of Scavenger // Thanks to Kerdo I had to rewrite this to GeckoLib >:c
+- Changed Scavenger baby size from 0.7f → 0.5f
+- Updated Spawn Egg colors to better match entity textures and improve visual distinction (`Magmatic Golem`, `Scorcher`, `Scorchling`, `Scavenger`, `Wicked Scorpion`, `Swamp Wanderer`, `Draugr`, `Troll`, `Maggot`)
+- Increased Goblin strong-player avoidance damage threshold to `8.0`
+- Improved texture of Scavenger
+- Buffed Devils, changed hp from 35 to 40
 
 # **Fixed**
 - Fixed Corrupted Well generation 
+- Fixed Blood Vine item model
+- Fixed Suspicious Tombstone item model
+- Fixed Void Roots item model
+- Fixed Reinforced Meat Pillar model
+- Fixed Button item models
+- Fixed Void Sandstone model
+- Fixed Void Cut Sandstone model
+- Fixed Void Chiseled Sandstone model
+- Fixed missing Valoria biomes in worldgen biome tags so ores, structures, and small ruins generate across the dimension
+- Fixed possible issues with NPC targeting King Crab because of is Enemy check
+- Fixed possible issues with NPC targeting Elemental Golems because of is Enemy check
+- Fixed Goblins, Trolls and Sorcerers were able to spawn in no entity spawn biomes such as Mushroom islands
+- Fixed Draugrs interrupting bow/melee attacks due to stroll and look goal priorities overriding combat goals
+- Fixed multiple mobs (`Goblin`, `Corrupted`, `Troll`, `Haunted Merchant`, `King Crab`, `Wicked Scorpion`, `Devil`, `Scavenger`) losing target focus
+- Fixed summon minions (`Crystal`, `Flesh Sentinel`, `Undead`) having `FollowOwnerGoal` registered in `targetSelector` instead of `goalSelector`
+- Fixed Laser projectile losing its damage value on chunk unload or world reload
+- Fixed Spell projectile losing its ignite state, fire duration, and client-synced color on chunk unload or world reload
 
 # 1.1.3
 **Requires Tridot 1.1.3 - 1.1.5**

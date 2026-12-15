@@ -1,14 +1,25 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "/#"
+    " E ",
+    "WCD",
+    "EHE"
   ],
   "key": {
-    "#": {
+    "W": {
+      "item": "valoria:medicated_depth_heart"
+    },
+    "C": {
+      "item": "valoria:unstable_core"
+    },
+    "D": {
       "item": "valoria:medicated_devil_heart"
     },
-    "/": {
+    "H": {
       "item": "valoria:medicated_harmony_heart"
+    },
+    "E": {
+      "item": "valoria:elemental_crystal"
     }
   },
   "result": {

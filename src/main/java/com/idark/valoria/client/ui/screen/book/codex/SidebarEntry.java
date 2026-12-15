@@ -1,7 +1,6 @@
 package com.idark.valoria.client.ui.screen.book.codex;
 
 import com.idark.valoria.registries.*;
-import com.idark.valoria.util.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.network.chat.*;
@@ -25,7 +24,7 @@ public class SidebarEntry{
     public boolean isHoveredThisFrame = false;
 
     private final static int packedSide = Col.fromHex("c84545").pack();
-    private final static int packedBackground = Pal.darkestGray.pack();
+    private final static int packedBackground = Col.fromHex("3e3e3e").pack();
 
     public SidebarEntry(CodexEntry entry, int depth){
         this.entry = entry;
@@ -56,7 +55,7 @@ public class SidebarEntry{
             gui.drawString(Minecraft.getInstance().font, entry.translate.getString(), x + 25 + indent, y + 4, CommonColors.GRAY);
         } else {
             gui.drawString(Minecraft.getInstance().font, "◇", x + 8 + indent, y + 4, 0xFFFFFF);
-            gui.drawString(Minecraft.getInstance().font, Component.translatable("commands.valoria.page.unknown").getString(), x + 25 + indent, y + 4, CommonColors.GRAY);
+            gui.drawString(Minecraft.getInstance().font, Component.translatable("commands.valoria.page.unknown").getString(), x + 25 + indent, y + 4, packedBackground);
         }
 
         if(entry.isUnlocked() && !entry.isViewed()) {
