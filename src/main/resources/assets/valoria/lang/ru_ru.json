@@ -1836,5 +1836,15 @@
   "advancements.valoria.miss_click.title": "Мисклик",
   "advancements.valoria.miss_click.description": "Провалите ковку предмета на Тяжёлой наковальне",
   "advancements.valoria.cleanse.title": "Очищение",
-  "advancements.valoria.cleanse.description": "Используйте Флакон ясности, чтобы очистить гнилую еду"
+  "advancements.valoria.cleanse.description": "Используйте Флакон ясности, чтобы очистить гнилую еду",
+  "block.valoria.abyssal_core_lantern": "Abyssal Core Lantern",
+  "block.valoria.polished_ambane_stone_wall": "Polished Ambane Stone Wall",
+  "block.valoria.polished_limestone_wall": "Polished Limestone Wall",
+  "block.valoria.cleansing_anchor": "Cleansing Anchor",
+  "entity.valoria.warmonger": "Warmonger",
+  "entity.valoria.warper": "Warper",
+  "item.valoria.warmonger_spawn_egg": "Warmonger Spawn Egg",
+  "item.valoria.warper_spawn_egg": "Warper Spawn Egg",
+  "item.valoria.cleansing_orb": "Cleansing Orb",
+  "codex.valoria.cleansing_anchor.name": "Cleansing Anchor"
 }
