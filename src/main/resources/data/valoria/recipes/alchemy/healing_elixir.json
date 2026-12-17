@@ -4,9 +4,9 @@
   "level": 4,
   "ingredients": [
     { "ingredient": { "item": "valoria:healing_flask" }, "count": 1 },
-    { "ingredient": { "item": "minecraft:blaze_powder" }, "count": 6},
+    { "ingredient": { "item": "minecraft:blaze_powder" }, "count": 4 },
     { "ingredient": { "item": "valoria:abyssal_glowfern" }, "count": 4 },
-    { "ingredient": { "item": "valoria:pain_crystal" }, "count": 2 }
+    { "ingredient": { "item": "valoria:pain_crystal" }, "count": 1 }
   ],
   "result": {
     "item": "valoria:healing_elixir",

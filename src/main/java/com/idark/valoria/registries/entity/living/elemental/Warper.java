@@ -1,5 +1,6 @@
 package com.idark.valoria.registries.entity.living.elemental;
 
+import com.idark.valoria.registries.entity.ai.attacks.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.*;
 import net.minecraft.nbt.*;
@@ -56,6 +57,8 @@ public class Warper extends PathfinderMob implements GeoEntity, AttackSystemMob,
         this.setPathfindingMalus(BlockPathTypes.DANGER_FIRE, 0.0F);
         this.setPathfindingMalus(BlockPathTypes.DAMAGE_FIRE, 0.0F);
         this.xpReward = 10;
+
+        this.getAttackSelector().addAttack(new WarperRangedAttack(this, 6, 8, 6, 1, 20, 26, 64, 120));
     }
 
     protected float getStandingEyeHeight(Pose pPose, EntityDimensions pSize) {

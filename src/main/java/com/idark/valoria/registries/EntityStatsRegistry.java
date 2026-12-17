@@ -25,7 +25,7 @@ public class EntityStatsRegistry{
     //bosses
     public static AttributeSupplier NECROMANCER = register(500, 5).build();
     public static AttributeSupplier DRYADOR = register(750, 4, 0.16).add(Attributes.FOLLOW_RANGE, 20).build();
-    public static AttributeSupplier FIRRON = register(1250, 10, 0.3).add(Attributes.FOLLOW_RANGE, 20).add(Attributes.ARMOR, 10).add(Attributes.ARMOR_TOUGHNESS, 2).build();
+    public static AttributeSupplier FIRRON = register(1500, 15, 0.25).add(Attributes.FOLLOW_RANGE, 20).add(Attributes.ARMOR, 10).add(Attributes.ARMOR_TOUGHNESS, 2).build();
     public static AttributeSupplier WICKED_CRYSTAL = register(2000, 0).build();
 
     //monsters - overworld
@@ -48,8 +48,8 @@ public class EntityStatsRegistry{
 
     //monsters - nether
     public static AttributeSupplier DEVIL = register(40, 1).add(Attributes.FOLLOW_RANGE, 18).build();
-    public static AttributeSupplier WARMONGER = register(75, 4).add(Attributes.FOLLOW_RANGE, 15).build();
-    public static AttributeSupplier WARPER = register(60, 4).add(Attributes.FOLLOW_RANGE, 20).build();
+    public static AttributeSupplier WARMONGER = register(50, 6).add(Attributes.FOLLOW_RANGE, 15).build();
+    public static AttributeSupplier WARPER = register(60, 3).add(Attributes.FOLLOW_RANGE, 20).build();
 
     //monsters - valoria
     public static AttributeSupplier SHADEWOOD_SPIDER = register(35, 4, 0.35).add(Attributes.FOLLOW_RANGE, 18).build();

@@ -3,7 +3,6 @@ package com.idark.valoria.registries.entity.living.boss.firron;
 import com.idark.valoria.*;
 import com.idark.valoria.core.interfaces.*;
 import com.idark.valoria.core.network.*;
-import com.idark.valoria.core.network.packets.*;
 import com.idark.valoria.core.network.packets.particle.*;
 import com.idark.valoria.registries.*;
 import com.idark.valoria.registries.entity.ai.goals.*;
@@ -27,8 +26,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.*;
 import net.minecraft.world.entity.ai.control.*;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.*;
+import net.minecraft.world.entity.ai.memory.*;
 import net.minecraft.world.entity.item.*;
 import net.minecraft.world.entity.monster.*;
+import net.minecraft.world.entity.monster.piglin.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
@@ -84,7 +85,7 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
 
     private final int prepareDuration = 80;
     private final int rushDuration = 80;
-    private final int summoningDuration = 260;
+    private final int summoningDuration = 100;
     private int animationTicks = 0;
 
     public int stunTicks;
@@ -101,10 +102,17 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
     public static final float tripleSweepAttackRange = 3;
     public static final float pierceAttackRange = 4;
 
-    private static final int firstWaveTick = 40;
-    private static final int waveInterval = 80;
-    public static final int maxSummons = 8;
+    private static final int firstWaveTick = 30;
+    private static final int waveInterval = 40;
+    public static final int maxSummons = 12;
     private static final String MINION_TAG = "FirronMinion";
+    private record MinionPoolEntry(Supplier<EntityType<? extends Mob>> type, int maxCount, int weight) {}
+    private static final List<MinionPoolEntry> MINION_POOL = List.of(
+        new MinionPoolEntry(() -> EntityType.PIGLIN, 8, 50),
+        new MinionPoolEntry(EntityTypeRegistry.WARMONGER::get, 4, 30),
+        new MinionPoolEntry(EntityTypeRegistry.DEVIL::get, 3, 12),
+        new MinionPoolEntry(EntityTypeRegistry.WARPER::get, 2, 8)
+    );
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     public static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("WALK");
@@ -309,9 +317,9 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
     }
 
     private void endRush(boolean hitEntity) {
-        rushing = false;
+        this.rushing = false;
         this.entityData.set(IS_RUSHING, false);
-        rushPrepareTicks = 0;
+        this.rushPrepareTicks = 0;
         if (hitEntity){
             this.triggerAnim("AttackController", "rush_bash");
         }else{
@@ -325,8 +333,53 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         this.stopRush();
     }
 
+    private List<LivingEntity> getNearbyMinions() {
+        return this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(24.0D), e -> e.isAlive() && e.getPersistentData().getBoolean(MINION_TAG));
+    }
+
     public int getNearbyMinionCount() {
-        return this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(24.0D), e -> e.isAlive() && e.getPersistentData().getBoolean(MINION_TAG)).size();
+        return getNearbyMinions().size();
+    }
+
+    private Map<EntityType<?>, Integer> countMinionsByType(List<LivingEntity> minions) {
+        Map<EntityType<?>, Integer> counts = new HashMap<>();
+        for (LivingEntity minion : minions) {
+            counts.merge(minion.getType(), 1, Integer::sum);
+        }
+
+        return counts;
+    }
+
+    @Nullable
+    private EntityType<? extends Mob> pickMinionType(RandomSource rand, Map<EntityType<?>, Integer> counts) {
+        int totalWeight = 0;
+        for (MinionPoolEntry entry : MINION_POOL) {
+            if (counts.getOrDefault(entry.type().get(), 0) < entry.maxCount()) {
+                totalWeight += entry.weight();
+            }
+        }
+
+        if (totalWeight <= 0) return null;
+
+        int roll = rand.nextInt(totalWeight);
+        for (MinionPoolEntry entry : MINION_POOL) {
+            EntityType<? extends Mob> type = entry.type().get();
+            if (counts.getOrDefault(type, 0) < entry.maxCount()) {
+                if (roll < entry.weight()) {
+                    return type;
+                }
+
+                roll -= entry.weight();
+            }
+        }
+
+        return null;
+    }
+
+    public boolean canSummonMoreMinions() {
+        List<LivingEntity> nearby = getNearbyMinions();
+        if (nearby.size() >= maxSummons) return false;
+        return pickMinionType(this.getRandom(), countMinionsByType(nearby)) != null;
     }
 
     public void startSummoning() {
@@ -340,12 +393,18 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
 
     public void summonTick(ServerLevel serverLevel) {
         summonTicks++;
-        if (summonTicks >= firstWaveTick && summonTicks <= summoningDuration - 40 && (summonTicks - firstWaveTick) % waveInterval == 0) {
-            int remainingSlots = maxSummons - getNearbyMinionCount();
+        if (summonTicks >= firstWaveTick && summonTicks <= summoningDuration - 20 && (summonTicks - firstWaveTick) % waveInterval == 0) {
+            List<LivingEntity> nearby = getNearbyMinions();
+            int remainingSlots = maxSummons - nearby.size();
             int waveCount = Math.min(3 + serverLevel.getRandom().nextInt(2), remainingSlots);
+
+            Map<EntityType<?>, Integer> counts = countMinionsByType(nearby);
             for (int i = 0; i < waveCount; i++) {
-                EntityType<? extends Mob> type = Tmp.rnd.chance(0.75f) ? EntityTypeRegistry.WARMONGER.get() : EntityTypeRegistry.DEVIL.get();
-                spawnMinion(type, serverLevel, this.blockPosition(), this.getTarget());
+                EntityType<? extends Mob> type = pickMinionType(serverLevel.getRandom(), counts);
+                if (type == null) break;
+                if (spawnMinion(type, serverLevel, this.blockPosition(), this.getTarget())) {
+                    counts.merge(type, 1, Integer::sum);
+                }
             }
         }
 
@@ -354,7 +413,7 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         }
     }
 
-    private void spawnMinion(EntityType<? extends Mob> pEntityType, ServerLevel pLevel, BlockPos pPos, @Nullable LivingEntity target) {
+    private boolean spawnMinion(EntityType<? extends Mob> pEntityType, ServerLevel pLevel, BlockPos pPos, @Nullable LivingEntity target) {
         RandomSource rand = pLevel.getRandom();
         for (int tries = 0; tries < 10; tries++) {
             double x = (double)pPos.getX() + (rand.nextDouble() - rand.nextDouble()) * 6;
@@ -367,13 +426,29 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
                 minion.moveTo(x, y, z, rand.nextFloat() * 360.0F, 0.0F);
                 minion.finalizeSpawn(pLevel, pLevel.getCurrentDifficultyAt(minion.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
                 minion.getPersistentData().putBoolean(MINION_TAG, true);
-                if (target != null && target.isAlive()) {
+                if (minion instanceof Piglin piglin) {
+                    configurePiglinMinion(piglin, target);
+                } else if (target != null && target.isAlive()) {
                     minion.setTarget(target);
                 }
 
                 pLevel.addFreshEntity(minion);
-                break;
+                return true;
             }
+        }
+
+        return false;
+    }
+
+    private void configurePiglinMinion(Piglin piglin, @Nullable LivingEntity target) {
+        piglin.setBaby(false);
+        piglin.setImmuneToZombification(true);
+        piglin.setCanPickUpLoot(false);
+        piglin.getBrain().setMemoryWithExpiry(MemoryModuleType.ADMIRING_DISABLED, true, 24000L);
+        if (target != null && target.isAlive()) {
+            piglin.setTarget(target);
+            piglin.getBrain().setMemoryWithExpiry(MemoryModuleType.ANGRY_AT, target.getUUID(), 24000L);
+            piglin.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, target);
         }
     }
 
@@ -457,30 +532,6 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         .triggerableAnim("summon_hold", SUMMON_HOLD)
         .triggerableAnim("summon_end", SUMMON_END)
         .triggerableAnim("stun_end", STUN_END)
-
-        .setCustomInstructionKeyframeHandler((e) -> {
-            String data = e.getKeyframeData().getInstructions();
-            Player player = ClientUtils.getClientPlayer();
-            if(this.isStunned || rushing || summoning || animationTicks > 0 || !this.hasSpawned()) return;
-
-            if(data.equals("sweep1;")) {
-                PacketHandler.sendToServer(new FirronKeyframePacket(e.getAnimatable().getUUID(), "sweep1"));
-                if (player != null)
-                    player.playSound(SoundsRegistry.SWIFTSLICE.get(), 1, 1);
-            }
-
-            if(data.equals("sweep2;")) {
-                PacketHandler.sendToServer(new FirronKeyframePacket(e.getAnimatable().getUUID(), "sweep2"));
-                if (player != null)
-                    player.playSound(SoundsRegistry.SWIFTSLICE.get(), 1, 1);
-            }
-
-            if(data.equals("pierce;")) {
-                PacketHandler.sendToServer(new FirronKeyframePacket(e.getAnimatable().getUUID(), "pierce"));
-                if (player != null)
-                    player.playSound(SoundsRegistry.SWIFTSLICE_LEGACY.get(), 1, 1);
-            }
-        })
         );
 
         controllers.add(new AnimationController<>(this, "StatusController", state -> {
@@ -521,39 +572,34 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         return super.isImmobile() || isStunned || summoning || !this.hasSpawned() || animationTicks > 0;
     }
 
-    // todo: potential packet hack vulnerability.
-    public void handleKeyframe(String keyframe) {
-        if(this.isStunned || rushing || animationTicks > 0 || !this.hasSpawned()) return;
-
-        if ("sweep1".equals(keyframe)) {
-            performAttackPhase(1);
-        } else if ("sweep2".equals(keyframe)) {
-            performAttackPhase(2);
-        } else if ("pierce".equals(keyframe)) {
-            Vec3 mobPosition = this.position();
-            Vec3 target;
-            float distance = 2.5f;
-            if(this.getTarget() != null){
-                target = this.getTarget().position();
-            } else {
-                target = this.getViewVector(0.0F).scale(distance);
-            }
-
-            Vec3 leapVector = target.subtract(mobPosition).normalize().scale(distance);
-            this.setDeltaMovement(this.getDeltaMovement().add(leapVector));
-            this.hurtMarked = true;
-            this.hasImpulse = true;
-            performAttackPhase(3);
-        }
+    public boolean isPhaseAnimating() {
+        return animationTicks > 0;
     }
 
-    private void performAttackPhase(int phase) {
-        float range = (phase == 1 || phase == 2) ? sweepAttackRange : tripleSweepAttackRange;
+    public void performSweepStrike(float range, SoundEvent sound) {
+        this.level().playSound(null, this.blockPosition(), sound, SoundSource.HOSTILE, 1.0F, 1.0F);
         LivingEntity target = this.getTarget();
         if (target != null && target.isAlive() && isWithinMeleeAttackRange(target, range)) {
             this.swing(InteractionHand.MAIN_HAND);
             this.doHurtTarget(target);
         }
+    }
+
+    public void performPierceStrike(float range, SoundEvent sound) {
+        Vec3 mobPosition = this.position();
+        float distance = 2.5f;
+        Vec3 leapVector;
+        if (this.getTarget() != null) {
+            Vec3 delta = this.getTarget().position().subtract(mobPosition);
+            leapVector = delta.lengthSqr() > 1.0E-6D ? delta.normalize().scale(distance) : this.getViewVector(0.0F).scale(distance);
+        } else {
+            leapVector = this.getViewVector(0.0F).scale(distance);
+        }
+
+        this.setDeltaMovement(this.getDeltaMovement().add(leapVector));
+        this.hurtMarked = true;
+        this.hasImpulse = true;
+        performSweepStrike(range, sound);
     }
 
     public double getMeleeAttackRangeSqr(LivingEntity pEntity, float range) {
@@ -805,7 +851,7 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
 
     @Override
     public boolean isInvulnerableTo(DamageSource pSource){
-        return super.isInvulnerableTo(pSource) && !(animationTicks > 0 || pSource.getEntity() instanceof Allied || !this.hasSpawned());
+        return super.isInvulnerableTo(pSource) && (animationTicks > 0 || pSource.getEntity() instanceof Allied || !this.hasSpawned());
     }
 
     @Override
@@ -826,8 +872,10 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         super.registerGoals();
         this.goalSelector.addGoal(0, new SpawnAnimationGoal(this));
         this.goalSelector.addGoal(1, new ExecuteAttackGoal(this));
+        this.goalSelector.addGoal(2, new MoveTowardsTargetGoal(this, 1.0D, 20));
         this.goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0D));
-        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, LivingEntity.class, 20));
+        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, LivingEntity.class, 12));
+        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this).setAlertOthers());

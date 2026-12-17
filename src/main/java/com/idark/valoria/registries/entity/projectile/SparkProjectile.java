@@ -13,6 +13,7 @@ import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.phys.*;
 import net.minecraftforge.api.distmarker.*;
+import net.minecraftforge.event.*;
 import pro.komaru.tridot.client.gfx.*;
 import pro.komaru.tridot.client.gfx.particle.*;
 import pro.komaru.tridot.client.gfx.particle.behavior.*;
@@ -240,7 +241,7 @@ public class SparkProjectile extends Projectile{
             super.tick();
 
             HitResult hitresult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
-            if (hitresult.getType() != HitResult.Type.MISS && !net.minecraftforge.event.ForgeEventFactory.onProjectileImpact(this, hitresult)) {
+            if (hitresult.getType() != HitResult.Type.MISS && !ForgeEventFactory.onProjectileImpact(this, hitresult)) {
                 this.onHit(hitresult);
             }
 
@@ -253,6 +254,7 @@ public class SparkProjectile extends Projectile{
                 this.yRotO = this.getYRot();
                 this.xRotO = this.getXRot();
             }
+
             double d5 = vec3.x;
             double d6 = vec3.y;
             double d1 = vec3.z;
@@ -271,8 +273,8 @@ public class SparkProjectile extends Projectile{
             if (sqrt < 0.1F) {
                 this.discard();
             }
-            this.setDeltaMovement(vec3.scale(f));
 
+            this.setDeltaMovement(vec3.scale(f));
             this.setPos(d7, d2, d3);
         } else {
             this.discard();

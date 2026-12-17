@@ -20,7 +20,7 @@ public class SummonAttack extends AttackInstance{
 
     @Override
     public boolean canUse(LivingEntity target){
-        return super.canUse(target) && this.mob.distanceToSqr(target) > 6 && this.entity.getNearbyMinionCount() < Firron.maxSummons;
+        return super.canUse(target) && this.mob.distanceToSqr(target) > 6 && this.entity.canSummonMoreMinions();
     }
 
     @Override
@@ -39,7 +39,6 @@ public class SummonAttack extends AttackInstance{
     @Override
     public void start(AttackSystemMob systemMob){
         super.start(systemMob);
-        this.entity.startSummoning();
     }
 
     @Override
@@ -49,10 +48,11 @@ public class SummonAttack extends AttackInstance{
 
     @Override
     public int preference(Entity entity){
-        return 0;
+        return 5;
     }
 
     @Override
     public void performAttack(){
+        this.entity.startSummoning();
     }
 }
