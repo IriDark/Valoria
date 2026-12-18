@@ -1820,5 +1820,20 @@
   "advancements.valoria.miss_click.title": "Місклік",
   "advancements.valoria.miss_click.description": "Проваліть кування предмета на Важкому ковадлі",
   "advancements.valoria.cleanse.title": "Очищення",
-  "advancements.valoria.cleanse.description": "Використайте Флакон ясності, щоб очистити гнилу їжу"
+  "advancements.valoria.cleanse.description": "Використайте Флакон ясності, щоб очистити гнилу їжу",
+  "block.valoria.abyssal_core_lantern": "Abyssal Core Lantern",
+  "block.valoria.polished_ambane_stone_wall": "Polished Ambane Stone Wall",
+  "block.valoria.polished_limestone_wall": "Polished Limestone Wall",
+  "block.valoria.cleansing_anchor": "Cleansing Anchor",
+  "enchantment.valoria.soul_catcher": "Soul Catcher",
+  "enchantment.valoria.soul_catcher.desc": "Collects souls into a Soul Collector anywhere in your inventory and gives a chance for bonus souls on kill",
+  "entity.valoria.warmonger": "Warmonger",
+  "entity.valoria.warper": "Warper",
+  "item.valoria.warmonger_spawn_egg": "Warmonger Spawn Egg",
+  "item.valoria.warper_spawn_egg": "Warper Spawn Egg",
+  "item.valoria.cleansing_orb": "Cleansing Orb",
+  "itemGroup.valoriaSpawnEggsModTab": "Valoria - Spawn Eggs",
+  "advancements.valoria.ghostbuster.title": "Ghostbuster",
+  "advancements.valoria.ghostbuster.description": "Slay a creature while holding a Soul Collector.",
+  "codex.valoria.cleansing_anchor.name": "Cleansing Anchor"
 }
