@@ -7,8 +7,6 @@ import net.minecraft.world.entity.monster.*;
 import pro.komaru.tridot.api.entity.*;
 import pro.komaru.tridot.util.*;
 
-import java.util.*;
-
 public class EntityStatsRegistry{
     public static final AttackRegistry MAGIC = new AttackRegistry(Valoria.ID, "magic");
     public static final AttackRegistry THROW = new AttackRegistry(Valoria.ID, "throw");
@@ -33,7 +31,7 @@ public class EntityStatsRegistry{
     public static AttributeSupplier TROLL = register(25, 5).build();
     public static AttributeSupplier DRAUGR = register(30, 5).add(Attributes.ARMOR, 5).add(Attributes.ARMOR_TOUGHNESS, 2).add(Attributes.FOLLOW_RANGE, 20).build();
     public static AttributeSupplier SWAMP_WANDERER = register(20, 8).add(Attributes.KNOCKBACK_RESISTANCE, Tmp.rnd.nextDouble() * 0.05F).add(Attributes.SPAWN_REINFORCEMENTS_CHANCE, Tmp.rnd.nextDouble() * 0.25D + 0.5D).build();
-    public static AttributeSupplier SCOURGE = register(35, 5, 0.15).add(Attributes.KNOCKBACK_RESISTANCE, new Random().nextDouble() * 0.05F).build();
+    public static AttributeSupplier SCOURGE = register(35, 5, 0.15).add(Attributes.KNOCKBACK_RESISTANCE, Tmp.rnd.nextDouble() * 0.05F).add(Attributes.SPAWN_REINFORCEMENTS_CHANCE, Tmp.rnd.nextDouble() * 0.25D + 0.5D).build();
     public static AttributeSupplier ENT = register(50, 5, 0.15).add(Attributes.ARMOR, 5).add(Attributes.ARMOR_TOUGHNESS, 2).add(Attributes.KNOCKBACK_RESISTANCE, 0.5).build();
     public static AttributeSupplier NATURE_GOLEM = register(75, 5, 0.15).add(Attributes.ARMOR, 5).add(Attributes.ARMOR_TOUGHNESS, 2).add(Attributes.KNOCKBACK_RESISTANCE, 0.75).build();
     public static AttributeSupplier RIVER_GOLEM = register(75, 5, 0.15).add(Attributes.ARMOR, 5).add(Attributes.ARMOR_TOUGHNESS, 2).add(Attributes.KNOCKBACK_RESISTANCE, 0.75).build();
