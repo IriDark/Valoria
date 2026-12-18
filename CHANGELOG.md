@@ -72,6 +72,9 @@
 - Simplified Clarity Vial recipe
 - Simplified Cleansing Flask recipe
 - Simplified Respirator recipe
+- Simplified Healing Vial recipe
+- Simplified Healing Flask recipe
+- Simplified Healing Elixir recipe
 - Replaced Blackstone in Valoria with Ambane Stone
 - Reworked Golem cores to act more like a attacking accessory rather than a copy of elemental hearts
 - Reworked Void Crystal
@@ -83,10 +86,14 @@
 - Updated Spawn Egg colors to better match entity textures and improve visual distinction (`Magmatic Golem`, `Scorcher`, `Scorchling`, `Scavenger`, `Wicked Scorpion`, `Swamp Wanderer`, `Draugr`, `Troll`, `Maggot`)
 - Increased Goblin strong-player avoidance damage threshold to `8.0`
 - Improved texture of Scavenger
-- Buffed Devils, changed hp from 35 to 40
+- Buffed Devils, changed health from 35 to 40
+- Nerfed Firron movement speed
+- Buffed Firron health from 1250 to 1500
 
 # **Fixed**
-- Fixed Corrupted Well generation 
+- Fixed Double Nether Plants generation
+- Fixed Packet hack in Firron Triple Sweep Attack
+- Fixed Corrupted Well generation
 - Fixed Blood Vine item model
 - Fixed Suspicious Tombstone item model
 - Fixed Void Roots item model

@@ -257,6 +257,7 @@ public class SparkProjectile extends Projectile{
                 this.yRotO = this.getYRot();
                 this.xRotO = this.getXRot();
             }
+
             double d5 = vec3.x;
             double d6 = vec3.y;
             double d1 = vec3.z;
@@ -275,8 +276,8 @@ public class SparkProjectile extends Projectile{
             if (sqrt < 0.1F) {
                 this.discard();
             }
-            this.setDeltaMovement(vec3.scale(f));
 
+            this.setDeltaMovement(vec3.scale(f));
             this.setPos(d7, d2, d3);
         } else {
             this.discard();

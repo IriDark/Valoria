@@ -49,7 +49,6 @@ public final class PacketHandler{
         r.playToClient(AlchemyUpgradeParticlePacket.TYPE, AlchemyUpgradeParticlePacket.STREAM_CODEC, AlchemyUpgradeParticlePacket::handle);
         r.playToClient(CrusherParticlePacket.TYPE, CrusherParticlePacket.STREAM_CODEC, CrusherParticlePacket::handle);
         r.playToClient(CrushParticlePacket.TYPE, CrushParticlePacket.STREAM_CODEC, CrushParticlePacket::handle);
-        r.playToServer(FirronKeyframePacket.TYPE, FirronKeyframePacket.STREAM_CODEC, RateLimitedPacket::processPacket);
         r.playToClient(MagmaPacket.TYPE, MagmaPacket.STREAM_CODEC, MagmaPacket::handle);
         r.playToServer(OnKeyInputPacket.TYPE, OnKeyInputPacket.STREAM_CODEC, RateLimitedPacket::processPacket);
         r.playToServer(CastAbilityPacket.TYPE, CastAbilityPacket.STREAM_CODEC, RateLimitedPacket::processPacket);

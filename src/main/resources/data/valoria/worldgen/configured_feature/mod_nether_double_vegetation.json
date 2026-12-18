@@ -1,39 +1,68 @@
 {
-  "type": "minecraft:nether_forest_vegetation",
+  "type": "minecraft:random_patch",
   "config": {
-    "state_provider": {
-      "type": "minecraft:weighted_state_provider",
-      "entries": [
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "valoria:double_crimson_soulroot",
+                  "Properties": {
+                    "half": "lower"
+                  }
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "valoria:double_crimson_goldy",
+                  "Properties": {
+                    "half": "lower"
+                  }
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "valoria:double_crimson_magmaroot",
+                  "Properties": {
+                    "half": "lower"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
         {
-          "weight": 1,
-          "data": {
-            "Name": "valoria:double_crimson_soulroot",
-            "Properties": {
-              "half": "lower"
-            }
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
           }
         },
         {
-          "weight": 1,
-          "data": {
-            "Name": "valoria:double_crimson_goldy",
-            "Properties": {
-              "half": "lower"
-            }
-          }
-        },
-        {
-          "weight": 1,
-          "data": {
-            "Name": "valoria:double_crimson_magmaroot",
-            "Properties": {
-              "half": "lower"
-            }
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_block_tag",
+            "offset": [
+              0,
+              -1,
+              0
+            ],
+            "tag": "minecraft:nylium"
           }
         }
       ]
     },
-    "spread_width": 8,
-    "spread_height": 4
+    "tries": 64,
+    "xz_spread": 7,
+    "y_spread": 3
   }
 }

@@ -40,18 +40,18 @@ public class RushAttack extends AttackInstance{
     public void start(AttackSystemMob systemMob){
         super.start(systemMob);
         mob.setAggressive(true);
-        LivingEntity target = mob.getTarget();
-        if (target != null) {
-            this.entity.startRush(target);
-        }
     }
 
     @Override
     public int preference(Entity entity){
-        return 0;
+        return 2;
     }
 
     @Override
     public void performAttack(){
+        LivingEntity target = mob.getTarget();
+        if (target != null) {
+            this.entity.startRush(target);
+        }
     }
 }
