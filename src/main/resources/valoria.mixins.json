@@ -7,7 +7,6 @@
     "AttributeMixin",
     "DataFixersMixin",
     "HalfTransparentBlockMixin",
-    "LivingEntityMixin",
     "LootTableAccessor",
     "MobAmbientSoundInvoker",
     "RangedAttributeMixin"

@@ -1,6 +1,5 @@
 package com.idark.valoria.client.model.entity;
 
-import com.idark.valoria.core.interfaces.*;
 import com.idark.valoria.registries.entity.living.decoration.*;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.model.*;
@@ -52,21 +51,19 @@ public class MannequinModel<T extends Entity> extends EntityModel<T>{
     @Override
     public void setupAnim(T entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float HeadPitch){
         if(entityIn instanceof MannequinEntity entity){
-            if (!(entity instanceof ILivingEntityData data)) return;
-            float factor = (float)Math.sin(ageInTicks + data.valoria$getLastDamage() * 0.5);
             float speed = 0.1f;
-            this.Body.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * factor * limbSwingAmount;
-            this.Body.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * factor * limbSwingAmount;
-            this.Head.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * factor * limbSwingAmount;
-            this.Head.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * factor * limbSwingAmount;
-            this.LeftArm.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * factor * limbSwingAmount;
-            this.LeftArm.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * factor * limbSwingAmount;
-            this.RightArm.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * factor * limbSwingAmount;
-            this.RightArm.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * factor * limbSwingAmount;
-            this.LeftLeg.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * factor * limbSwingAmount;
-            this.LeftLeg.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * factor * limbSwingAmount;
-            this.RightLeg.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * factor * limbSwingAmount;
-            this.RightLeg.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * factor * limbSwingAmount;
+            this.Body.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
+            this.Body.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
+            this.Head.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
+            this.Head.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
+            this.LeftArm.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
+            this.LeftArm.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
+            this.RightArm.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
+            this.RightArm.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
+            this.LeftLeg.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
+            this.LeftLeg.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
+            this.RightLeg.xRot = Mth.cos(limbSwing * 0.5662F * speed + (float)Math.PI) * 0.4F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
+            this.RightLeg.zRot = Mth.sin(limbSwing * 0.2262F * speed + (float)Math.PI) * 0.1F * (float)Math.sin(ageInTicks + 2) * limbSwingAmount;
         }
     }
 

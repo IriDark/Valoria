@@ -8,13 +8,18 @@ import net.minecraft.core.*;
 import net.minecraft.resources.*;
 import net.neoforged.api.distmarker.*;
 import org.jetbrains.annotations.*;
+import pro.komaru.tridot.client.model.render.entity.*;
 
 @OnlyIn(Dist.CLIENT)
 public class PixieRenderer extends MobRenderer<PixieEntity, PixieModel>{
     protected static final ResourceLocation TEXTURE = Valoria.loc("textures/entity/pixie.png");
 
-    public PixieRenderer(EntityRendererProvider.Context p_174435_){
-        super(p_174435_, new PixieModel(PixieModel.createBodyLayer().bakeRoot()), 0.3F);
+    public PixieRenderer(EntityRendererProvider.Context ctx){
+        super(ctx, new PixieModel(PixieModel.createBodyLayer().bakeRoot()), 0.3F);
+        this.addLayer(new LuminescentLayer.Builder<>(this)
+        .setTexture(Valoria.loc("textures/entity/pixie_bloom.png"))
+        .setBloom(0.35f)
+        .build());
     }
 
     @Override

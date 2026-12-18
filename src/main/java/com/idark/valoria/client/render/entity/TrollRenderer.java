@@ -23,6 +23,7 @@ public class TrollRenderer extends MobRenderer<Troll, TrollModel<Troll>>{
         this.texture = Valoria.loc(corrupted ? "textures/entity/corrupted_troll.png" : "textures/entity/troll.png");
         this.addLayer(new LuminescentLayer.Builder<>(this)
                 .setTexture(Valoria.loc(corrupted ? "textures/entity/corrupted_troll_eyes.png" : "textures/entity/troll_eyes_layer.png"))
+                .setBloom(3.5f)
                 .build()
         );
     }

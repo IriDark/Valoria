@@ -16,7 +16,7 @@ public class HauntedMerchantRenderer extends MobRenderer<HauntedMerchant, Haunte
         super(context, new HauntedMerchantModel<>(HauntedMerchantModel.createBodyLayer().bakeRoot()), 0.8F);
         this.addLayer(new LuminescentLayer.Builder<>(this)
                 .setTexture(Valoria.loc("textures/entity/haunted_merchant_glow.png"))
-                .setBlue(0.5f)
+                .setBlue(0.5f).setBloom(1.25f)
                 .build());
     }
 

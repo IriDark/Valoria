@@ -38,7 +38,7 @@ public class KingCrabRenderer extends MobRenderer<KingCrabEntity, KingCrabModel<
         }
 
         boolean flag = this.isBodyVisible(pEntity);
-        boolean flag1 = !flag && !pEntity.isInvisibleTo(minecraft.player);
+        boolean flag1 = flag || minecraft.player == null || !pEntity.isInvisibleTo(minecraft.player);
         boolean flag2 = minecraft.shouldEntityAppearGlowing(pEntity);
         RenderType rendertype = this.getRenderType(pEntity, flag, flag1, flag2);
         if (pEntity.shieldHurtTime > 0 && rendertype != null) {

@@ -1,3 +1,24 @@
+# 1.1.4
+**Requires Tridot 1.1.7**
+
+## Valoria (1.21.1 & 1.20.1)
+# **Added**
+- Added Bloom layer to Wicked Scorpion glowing eyes
+- Added Bloom layer to Troll & Corrupted Troll glowing eyes
+- Added Bloom layer to Pixies
+- Added Bloom layer to Devils
+- Added Bloom layer to Magmatic Golem
+- Added Bloom layer to Nature Golem
+- Added Bloom layer to River Golem
+- Added Bloom layer to Haunted Merchant
+
+# **Changed**
+- Nerfed Dryador Movement speed...
+- Removed Damage indicators, all have been moved into separate **Indicate** mod
+
+# **Fixed**
+- Fixed Corrupted Well generation 
+
 # 1.1.3
 **Requires Tridot 1.1.3 - 1.1.5**
 
