@@ -1,0 +1,54 @@
+{
+  "parent": "valoria:valoria/archaeologist",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "valoria:the_fallen_collector_hood"
+            ]
+          },
+          {
+            "items": [
+              "valoria:the_fallen_collector_coat"
+            ]
+          },
+          {
+            "items": [
+              "valoria:the_fallen_collector_leggings"
+            ]
+          },
+          {
+            "items": [
+              "valoria:the_fallen_collector_boots"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.valoria.fallen_collector.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "valoria:the_fallen_collector_hood",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.valoria.fallen_collector.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

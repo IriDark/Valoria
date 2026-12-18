@@ -65,6 +65,11 @@ public class ValoriaCurioItem extends Item implements ICurioItem, IBreakableCuri
                 .append(Component.translatable("tooltip.tridot.value", EffectsRegistry.BLEEDING.get().getDisplayName()).withStyle(Styles.create(Pal.strongRed))));
             }
 
+            if(stack.is(TagsRegistry.DEPTH_PRESSURE_IMMUNE)){
+                tooltip.add(Component.literal(" - ").withStyle(ChatFormatting.GRAY)
+                .append(Component.translatable("tooltip.tridot.value", EffectsRegistry.DEPTH_PRESSURE.get().getDisplayName()).withStyle(Styles.aquarius)));
+            }
+
             if(stack.is(TagsRegistry.FIRE_IMMUNE_TIMED)){
                 tooltip.add(Component.literal(" - ").withStyle(ChatFormatting.GRAY)
                     .append(Component.translatable("tooltip.tridot.value", Blocks.FIRE.getName()).withStyle(Styles.create(Pal.infernalBright))));
@@ -82,6 +87,14 @@ public class ValoriaCurioItem extends Item implements ICurioItem, IBreakableCuri
         if(stack.is(TagsRegistry.INFLICTS_FIRE)){
             tooltip.add(Component.empty());
             tooltip.add(Component.translatable("tooltip.valoria.inflicts_fire").withStyle(ChatFormatting.GRAY));
+        }
+
+        if(stack.is(ItemsRegistry.elementalCharm.get())){
+            tooltip.add(Component.empty());
+            tooltip.add(Component.translatable("tooltip.valoria.elemental_charm").withStyle(ChatFormatting.GRAY));
+        } else if(stack.is(ItemsRegistry.elementalHeart.get())){
+            tooltip.add(Component.empty());
+            tooltip.add(Component.translatable("tooltip.valoria.elemental_heart").withStyle(ChatFormatting.GRAY));
         }
     }
 

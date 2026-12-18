@@ -25,11 +25,15 @@ public class SoulInfuserRecipe implements Recipe<ContainerRecipeInput>{
     private final int time;
 
     public SoulInfuserRecipe(ItemStack output, int time, ItemStack ingredientStack){
+        this(output, 0, time, ingredientStack);
+    }
+
+    public SoulInfuserRecipe(ItemStack output, int souls, int time, ItemStack ingredientStack){
         this.output = output;
         this.time = time;
         this.ingredientStack = ingredientStack;
         this.input = Ingredient.of(ingredientStack);
-        this.souls = ingredientStack.getItem() instanceof ISoulItem soulItem ? soulItem.getMaxSouls() - soulItem.getCurrentSouls(ingredientStack) : 0;
+        this.souls = ingredientStack.getItem() instanceof ISoulItem soulItem ? soulItem.getMaxSouls() - soulItem.getCurrentSouls(ingredientStack) : souls;
     }
 
     @Override
@@ -50,14 +54,19 @@ public class SoulInfuserRecipe implements Recipe<ContainerRecipeInput>{
     }
 
     public ItemStack assemble(IItemHandler itemHandler, HolderLookup.Provider registryAccess) {
-        return assembleFrom(itemHandler.getStackInSlot(0));
+        ItemStack collectorStack = itemHandler.getSlots() > 1 ? itemHandler.getStackInSlot(1) : ItemStack.EMPTY;
+        return assembleFrom(itemHandler.getStackInSlot(0), collectorStack);
     }
 
-    private ItemStack assembleFrom(ItemStack inputStack){
+    private ItemStack assembleFrom(ItemStack inputStack, ItemStack collectorStack){
         ItemStack outputStack = this.output.copy();
         outputStack.applyComponents(inputStack.getComponentsPatch());
         if (inputStack.getItem() instanceof ISoulItem soulItem) {
-            soulItem.setSouls(soulItem.getMaxSouls(), outputStack);
+            int currentSouls = soulItem.getCurrentSouls(inputStack);
+            int missing = Math.max(0, soulItem.getMaxSouls() - currentSouls);
+            int available = collectorStack.getItem() instanceof ISoulItem collector ? collector.getCurrentSouls(collectorStack) : missing;
+            int transferred = Math.min(available, missing);
+            soulItem.setSouls(currentSouls + transferred, outputStack);
         }
 
         return outputStack;
@@ -65,7 +74,8 @@ public class SoulInfuserRecipe implements Recipe<ContainerRecipeInput>{
 
     @Override
     public @NotNull ItemStack assemble(@NotNull ContainerRecipeInput pContainer, @NotNull HolderLookup.Provider pRegistryAccess) {
-        return assembleFrom(pContainer.getItem(0));
+        ItemStack collectorStack = pContainer.size() > 1 ? pContainer.getItem(1) : ItemStack.EMPTY;
+        return assembleFrom(pContainer.getItem(0), collectorStack);
     }
 
     @Override
@@ -109,12 +119,14 @@ public class SoulInfuserRecipe implements Recipe<ContainerRecipeInput>{
 
         private static final MapCodec<SoulInfuserRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             RecipeCodecs.ITEM_STACK.fieldOf("output").forGetter(r -> r.output),
+            Codec.INT.optionalFieldOf("souls", 0).forGetter(r -> r.souls),
             Codec.INT.fieldOf("time").forGetter(r -> r.time),
             RecipeCodecs.ITEM_STACK.fieldOf("ingredient").forGetter(r -> r.ingredientStack)
         ).apply(i, SoulInfuserRecipe::new));
 
         private static final StreamCodec<RegistryFriendlyByteBuf, SoulInfuserRecipe> STREAM_CODEC = StreamCodec.composite(
             ItemStack.STREAM_CODEC, r -> r.output,
+            ByteBufCodecs.VAR_INT, r -> r.souls,
             ByteBufCodecs.VAR_INT, r -> r.time,
             ItemStack.STREAM_CODEC, r -> r.ingredientStack,
             SoulInfuserRecipe::new

@@ -1,6 +1,7 @@
 package com.idark.valoria.registries.entity.projectile;
 
 import com.idark.valoria.registries.*;
+import net.minecraft.nbt.*;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.*;
 import net.minecraft.util.*;
@@ -67,6 +68,20 @@ public class LaserEntity extends Projectile{
 
     protected void defineSynchedData(SynchedEntityData.Builder builder){
         builder.define(DAMAGE,0f);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(CompoundTag pCompound){
+        super.addAdditionalSaveData(pCompound);
+        pCompound.putFloat("Damage", this.getDamage());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag pCompound){
+        super.readAdditionalSaveData(pCompound);
+        if(pCompound.contains("Damage")){
+            this.setDamage(pCompound.getFloat("Damage"));
+        }
     }
 
     protected void onHitEntity(EntityHitResult result) {

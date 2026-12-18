@@ -1,0 +1,32 @@
+{
+  "parent": "valoria:valoria/visit_the_valoria",
+  "criteria": {
+    "purify_rot": {
+      "conditions": {
+        "recipe_id": "valoria:purifying_food"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.valoria.cleanse.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "valoria:clarity_vial"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.valoria.cleanse.title"
+    }
+  },
+  "requirements": [
+    [
+      "purify_rot"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

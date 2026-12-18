@@ -8,16 +8,19 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:dark_oak_foliage_placer",
+      "type": "valoria:shade_foliage_placer",
+      "radius": 3,
       "offset": 0,
-      "radius": 0
+      "height": 4,
+      "skirt_chance": 0.55,
+      "edge_hole_chance": 0.2
     },
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
         "Name": "valoria:shade_leaves",
         "Properties": {
-          "distance": "8",
+          "distance": "7",
           "persistent": "false",
           "waterlogged": "false"
         }
@@ -26,18 +29,31 @@
     "force_dirt": false,
     "ignore_vines": true,
     "minimum_size": {
-      "type": "minecraft:three_layers_feature_size",
-      "limit": 1,
+      "type": "minecraft:two_layers_feature_size",
+      "limit": 2,
       "lower_size": 0,
-      "middle_size": 1,
-      "upper_limit": 1,
       "upper_size": 2
     },
     "trunk_placer": {
-      "type": "minecraft:dark_oak_trunk_placer",
-      "base_height": 6,
-      "height_rand_a": 1,
-      "height_rand_b": 0
+      "type": "valoria:shade_trunk_placer",
+      "base_height": 15,
+      "height_rand_a": 3,
+      "height_rand_b": 3,
+      "trunk_thickness": 2,
+      "bough_count": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 4,
+          "max_inclusive": 5
+        }
+      },
+      "root_count": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 4,
+          "max_inclusive": 6
+        }
+      }
     },
     "trunk_provider": {
       "type": "minecraft:simple_state_provider",
@@ -53,10 +69,9 @@
         "type": "minecraft:leave_vine",
         "probability": 0.15
       },
-
       {
         "type": "minecraft:attached_to_leaves",
-        "probability": 0.8,
+        "probability": 0.82,
         "exclusion_radius_xz": 1,
         "exclusion_radius_y": 1,
         "required_empty_blocks": 1,

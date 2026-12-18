@@ -1,0 +1,29 @@
+{
+  "parent": "valoria:valoria/use_stone_crusher",
+  "criteria": {
+    "craft_heavy_anvil": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.valoria.forged.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "valoria:bronze_heavy_anvil"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.valoria.forged.title"
+    }
+  },
+  "requirements": [
+    [
+      "craft_heavy_anvil"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

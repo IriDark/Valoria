@@ -2,7 +2,9 @@ package com.idark.valoria.registries.item.types.curio.charm;
 
 import com.google.common.collect.*;
 import com.idark.valoria.*;
+import com.idark.valoria.core.interfaces.*;
 import com.idark.valoria.registries.*;
+import com.idark.valoria.registries.item.types.curio.*;
 import net.minecraft.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.*;
@@ -10,38 +12,42 @@ import net.minecraft.network.chat.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
+import net.minecraft.tags.*;
 import net.minecraft.world.damagesource.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
+import net.neoforged.api.distmarker.*;
 import net.neoforged.neoforge.common.*;
+import pro.komaru.tridot.api.*;
+import pro.komaru.tridot.util.*;
 import top.theillusivec4.curios.api.*;
 
 import java.util.*;
 
-public class GolemCoreItem extends TimedMagmaImmunityItem {
-    public enum Type {
-        NATURE(0),
-        RIVER(0),
-        MAGMATIC(15),
-        ELEMENTAL(15);
+public class GolemCoreItem extends ValoriaCurioItem implements CurioOnAttackItem {
+    public enum Type{
+        NATURE(EffectApplier.of(MobEffects.POISON, 100).withChance(0.15f)),
+        RIVER(EffectApplier.of(EffectsRegistry.DEPTH_PRESSURE, 100).withChance(0.15f)),
+        MAGMATIC(),
+        ELEMENTAL(EffectApplier.of(MobEffects.POISON, 100).withChance(0.15f), EffectApplier.of(EffectsRegistry.DEPTH_PRESSURE, 100).withChance(0.15f));
 
-        private final int magmaImmunitySec;
-
-        Type(int magmaImmunitySec) {
-            this.magmaImmunitySec = magmaImmunitySec;
+        private final ImmutableList<EffectApplier> appliers;
+        Type(EffectApplier... appliers) {
+            this.appliers = ImmutableList.copyOf(appliers);
         }
 
-        public int getMagmaImmunitySec() {
-            return magmaImmunitySec;
+        public ImmutableList<EffectApplier> getAppliers(){
+            return appliers;
         }
     }
 
     private final Type type;
-
     public GolemCoreItem(Type type, Properties properties) {
-        super(type.getMagmaImmunitySec(), properties);
+        super(properties);
         this.type = type;
     }
 
@@ -103,24 +109,13 @@ public class GolemCoreItem extends TimedMagmaImmunityItem {
     }
 
     @Override
-    public void curioTick(SlotContext slotContext, ItemStack stack) {
-        super.curioTick(slotContext, stack);
-        LivingEntity wearer = slotContext.entity();
-        if (wearer.level().isClientSide() || !(wearer.level() instanceof ServerLevel serverLevel)) return;
+    public void onAttack(ItemStack stack, LivingEntity target, DamageSource source, float damage) {
+        if (target.level().isClientSide() || !(target.level() instanceof ServerLevel serverLevel)) return;
+        if (target == source.getEntity()) return;
+        if (source.is(DamageTypes.THORNS) || source.is(DamageTypeTags.IS_FIRE)) return;
+        if (source.getDirectEntity() instanceof Player player && player.getAttackStrengthScale(0.5F) <= 0.75F) return;
 
-        if (this.type == Type.RIVER || this.type == Type.ELEMENTAL) {
-            if (wearer.isInWaterOrRain()) {
-                wearer.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 100, 0, true, false, false));
-            }
-        }
-
-        if (this.type == Type.NATURE || this.type == Type.ELEMENTAL) {
-            if (serverLevel.getServer().getTickCount() % 120 == 0) {
-                if (serverLevel.canSeeSky(wearer.blockPosition()) && wearer.getHealth() < wearer.getMaxHealth()) {
-                    wearer.heal(1.0F);
-                }
-            }
-        }
+        Utils.Entities.apply(target, this.type.getAppliers());
     }
 
     @Override
@@ -143,7 +138,6 @@ public class GolemCoreItem extends TimedMagmaImmunityItem {
             double dz = target.getZ() - attacker.getZ();
             attacker.knockback(0.8D, dx, dz);
             attacker.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 0));
-            target.extinguishFire();
             serverLevel.sendParticles(ParticleTypes.SPLASH, attacker.getX(), attacker.getY(0.5), attacker.getZ(), 16, 0.3, 0.3, 0.3, 0.1);
             serverLevel.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.7F, 1.0F);
         }
@@ -157,14 +151,8 @@ public class GolemCoreItem extends TimedMagmaImmunityItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List tooltip, TooltipFlag flags) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flags) {
         super.appendHoverText(stack, context, tooltip, flags);
-        tooltip.add(Component.empty());
-        switch (this.type) {
-            case NATURE -> tooltip.add(Component.translatable("tooltip.valoria.nature_golem_core").withStyle(ChatFormatting.GRAY));
-            case RIVER -> tooltip.add(Component.translatable("tooltip.valoria.river_golem_core").withStyle(ChatFormatting.GRAY));
-            case MAGMATIC -> tooltip.add(Component.translatable("tooltip.valoria.magmatic_golem_core").withStyle(ChatFormatting.GRAY));
-            case ELEMENTAL -> tooltip.add(Component.translatable("tooltip.valoria.elemental_golem_core").withStyle(ChatFormatting.GRAY));
-        }
+        Utils.Items.effectTargetTooltip(type.getAppliers(), tooltip, 1);
     }
 }

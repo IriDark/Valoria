@@ -104,14 +104,13 @@ public class Goblin extends AbstractGoblin{
     @Override
     protected void registerGoals(){
         super.registerGoals();
-        this.targetSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, false));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Animal.class, 10, true, true, (p_28604_) -> p_28604_ instanceof Chicken || p_28604_ instanceof Rabbit || p_28604_ instanceof Pig));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AbstractFish.class, 20, true, true, (p_28600_) -> p_28600_ instanceof AbstractSchoolingFish));
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this).setAlertOthers());
         this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, true, true));
         this.targetSelector.addGoal(5, new ResetUniversalAngerTargetGoal<>(this, true));
 
-        this.goalSelector.addGoal(0, new AvoidStrongEntityGoal<>(this, Player.class, 16, 1.2, 1.6));
+        this.goalSelector.addGoal(0, new AvoidStrongEntityGoal<>(this, Player.class, 16, 1.2, 1.6, 8.0D));
         this.goalSelector.addGoal(0, new AvoidEntityGoal<>(this, Wolf.class, 8, 1.6, 1.4));
         this.goalSelector.addGoal(0, new AvoidEntityGoal<>(this, Creeper.class, 12, 1.8, 1.4));
         this.goalSelector.addGoal(0, new SearchForItemsGoal(this, ALLOWED_ITEMS));
@@ -119,12 +118,12 @@ public class Goblin extends AbstractGoblin{
         this.goalSelector.addGoal(0, new ReasonableAvoidEntityGoal<>(this, Player.class, 15, 1.25, 2, isLowHP()));
         this.goalSelector.addGoal(0, new ReasonablePanicGoal(this, 2f, isLowHP()));
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.0D, false));
         this.goalSelector.addGoal(2, new MoveTowardsTargetGoal(this, 0.9D, 32.0F));
-        this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.2));
-        this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1.2));
         this.goalSelector.addGoal(3, new CollectBerriesGoal(this, 1.2, 12, 4));
         this.goalSelector.addGoal(3, new FollowMobGoal(this, 1.2, 6, 10));
+        this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 1.2));
+        this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
     }
 
     @Nullable

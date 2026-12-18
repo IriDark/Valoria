@@ -231,7 +231,11 @@ public class Valoria{
             event.put(EntityTypeRegistry.CORRUPTED.get(), CORRUPTED);
             event.put(EntityTypeRegistry.KING_CRAB.get(), KING_CRAB);
             event.put(EntityTypeRegistry.SCAVENGER.get(), SCAVENGER);
+            event.put(EntityTypeRegistry.SCORCHLING.get(), SCORCHLING);
+            event.put(EntityTypeRegistry.SCORCHER.get(), SCORCHER);
             event.put(EntityTypeRegistry.FIRRON.get(), FIRRON);
+            event.put(EntityTypeRegistry.WARMONGER.get(), WARMONGER);
+            event.put(EntityTypeRegistry.WARPER.get(), WARPER);
 
             event.put(EntityTypeRegistry.HAUNTED_MERCHANT.get(), HAUNTED_MERCHANT);
             event.put(EntityTypeRegistry.FLESH_SENTINEL.get(), FLESH_SENTINEL);
@@ -266,16 +270,17 @@ public class Valoria{
                 event.add(Dummmmmmy.TARGET_DUMMY.get(), AttributeReg.ELEMENTAL_RESISTANCE);
             }
 
-            event.add(EntityTypeRegistry.WICKED_CRYSTAL.get(), AttributeReg.NIHILITY_RESISTANCE, 45);
-            event.add(EntityTypeRegistry.WICKED_CRYSTAL.get(), AttributeReg.ELEMENTAL_RESISTANCE, 15);
-            event.add(EntityTypeRegistry.DRYADOR.get(), AttributeReg.INFERNAL_RESISTANCE, -25);
-            event.add(EntityTypeRegistry.DRYADOR.get(), AttributeReg.NATURE_RESISTANCE, 50);
-            event.add(EntityTypeRegistry.DRYADOR.get(), AttributeReg.NATURE_DAMAGE, 2);
-            event.add(EntityTypeRegistry.NECROMANCER.get(), AttributeReg.INFERNAL_RESISTANCE, -25);
-            event.add(EntityTypeRegistry.NECROMANCER.get(), AttributeReg.NIHILITY_RESISTANCE, 15);
             event.add(EntityTypeRegistry.DEVIL.get(), AttributeReg.DEPTH_RESISTANCE, -15);
             event.add(EntityTypeRegistry.DEVIL.get(), AttributeReg.INFERNAL_RESISTANCE, 25);
             event.add(EntityTypeRegistry.DEVIL.get(), AttributeReg.INFERNAL_DAMAGE, 2);
+            event.add(EntityTypeRegistry.WARMONGER.get(), AttributeReg.DEPTH_RESISTANCE, -5);
+            event.add(EntityTypeRegistry.WARMONGER.get(), AttributeReg.INFERNAL_RESISTANCE, 10);
+            event.add(EntityTypeRegistry.SCORCHER.get(), AttributeReg.DEPTH_RESISTANCE, -45);
+            event.add(EntityTypeRegistry.SCORCHER.get(), AttributeReg.INFERNAL_RESISTANCE, 35);
+            event.add(EntityTypeRegistry.SCORCHER.get(), AttributeReg.INFERNAL_DAMAGE, 4);
+            event.add(EntityTypeRegistry.MAGMATIC_GOLEM.get(), AttributeReg.DEPTH_RESISTANCE, -15);
+            event.add(EntityTypeRegistry.MAGMATIC_GOLEM.get(), AttributeReg.INFERNAL_RESISTANCE, 50);
+            event.add(EntityTypeRegistry.MAGMATIC_GOLEM.get(), AttributeReg.INFERNAL_DAMAGE, 4);
             event.add(EntityTypeRegistry.SHADEWOOD_SPIDER.get(), AttributeReg.NATURE_RESISTANCE, 15);
             event.add(EntityTypeRegistry.SHADEWOOD_SPIDER.get(), AttributeReg.NIHILITY_RESISTANCE, 25);
             event.add(EntityTypeRegistry.SHADEWOOD_SPIDER.get(), AttributeReg.NIHILITY_DAMAGE, 1);

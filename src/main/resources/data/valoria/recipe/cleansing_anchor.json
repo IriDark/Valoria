@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "P#P",
+    "###"
+  ],
+  "key": {
+    "C": {
+      "item": "valoria:cleansing_orb"
+    },
+    "#": {
+      "item": "valoria:picrite"
+    },
+    "P": {
+      "item": "valoria:pyratite"
+    }
+  },
+  "result": {
+    "id": "valoria:cleansing_anchor"
+  }
+}

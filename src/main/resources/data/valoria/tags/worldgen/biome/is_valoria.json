@@ -3,6 +3,13 @@
     "#valoria:barrens",
     "#valoria:shaded",
     "#valoria:ecotone",
-    "#valoria:meaty"
+    "#valoria:meaty",
+    "valoria:void_desert",
+    "valoria:void_hills",
+    "valoria:void_peaks",
+    "valoria:void_shore",
+    "valoria:coast",
+    "valoria:ocean_wastes",
+    "valoria:river"
   ]
 }

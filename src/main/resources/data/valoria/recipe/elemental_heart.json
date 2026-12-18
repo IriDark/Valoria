@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ADA",
+    "NCW",
+    "AVA"
+  ],
+  "key": {
+    "A": {
+      "item": "valoria:elemental_crystal"
+    },
+    "D": {
+      "item": "valoria:devil_heart"
+    },
+    "N": {
+      "item": "valoria:harmony_heart"
+    },
+    "C": {
+      "item": "valoria:elemental_charm"
+    },
+    "W": {
+      "item": "valoria:depth_heart"
+    },
+    "V": {
+      "item": "valoria:nihility_heart"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "valoria:elemental_heart"
+  }
+}

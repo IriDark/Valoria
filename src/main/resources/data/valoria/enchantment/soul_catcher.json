@@ -1,0 +1,20 @@
+{
+  "description": {
+    "translate": "enchantment.valoria.soul_catcher"
+  },
+  "supported_items": "#minecraft:enchantable/sharp_weapon",
+  "weight": 2,
+  "max_level": 3,
+  "min_cost": {
+    "base": 12,
+    "per_level_above_first": 9
+  },
+  "max_cost": {
+    "base": 42,
+    "per_level_above_first": 9
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand"
+  ]
+}

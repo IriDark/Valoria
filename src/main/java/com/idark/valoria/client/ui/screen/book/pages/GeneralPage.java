@@ -2,6 +2,9 @@ package com.idark.valoria.client.ui.screen.book.pages;
 
 import com.idark.valoria.*;
 import com.idark.valoria.client.ui.screen.book.*;
+import com.idark.valoria.registries.*;
+import com.idark.valoria.core.recipe.*;
+import com.mojang.datafixers.util.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.screens.inventory.*;
@@ -26,7 +29,7 @@ import java.util.function.*;
 
 public class GeneralPage extends Page {
     private final List<PageElement> elements = new ArrayList<>();
-    private final int wrapWidth = 120;
+    private final int wrapWidth = 115;
     private final int pageHeight = 140;
     private float scrollAmount = 0;
     private float targetScroll = 0;
@@ -239,6 +242,11 @@ public class GeneralPage extends Page {
     public GeneralPage addRecipe(ItemStack result) {
         elements.add(new PageElement() {
             private Ingredient[] inputs;
+            private int[] counts;
+            private int gridCols = 3;
+            private int gridRows = 3;
+            private boolean isAlchemy = false;
+            private ItemStack stationStack = ItemStack.EMPTY;
             private boolean hasRecipe = false;
 
             @Override
@@ -257,7 +265,9 @@ public class GeneralPage extends Page {
                         CraftingRecipe recipe = optional.get();
                         NonNullList<Ingredient> ingredients = recipe.getIngredients();
                         this.inputs = new Ingredient[9];
+                        this.counts = new int[9];
                         Arrays.fill(this.inputs, Ingredient.EMPTY);
+                        Arrays.fill(this.counts, 1);
                         if (recipe instanceof ShapedRecipe shaped) {
                             int width = shaped.getWidth();
                             int height = shaped.getHeight();
@@ -273,8 +283,53 @@ public class GeneralPage extends Page {
                         }
 
                         this.hasRecipe = true;
+                        return;
+                    }
+
+                    Optional<AlchemyRecipe> alchemyOpt = manager.getAllRecipesFor(AlchemyRecipe.Type.INSTANCE).stream()
+                    .map(RecipeHolder::value)
+                    .filter(r -> ItemStack.isSameItem(r.getResultItem(mc.level.registryAccess()), result))
+                    .findFirst();
+
+                    if (alchemyOpt.isPresent()) {
+                        AlchemyRecipe alchemy = alchemyOpt.get();
+                        List<Pair<Ingredient, RecipeData>> entries = alchemy.getInputs();
+                        this.isAlchemy = true;
+                        this.gridCols = entries.size() > 4 ? 3 : 2;
+                        this.gridRows = Math.max(1, (int) Math.ceil(entries.size() / (double) this.gridCols));
+                        int size = this.gridCols * this.gridRows;
+                        this.inputs = new Ingredient[size];
+                        this.counts = new int[size];
+                        Arrays.fill(this.inputs, Ingredient.EMPTY);
+                        Arrays.fill(this.counts, 1);
+                        for (int i = 0; i < Math.min(entries.size(), size); i++) {
+                            this.inputs[i] = entries.get(i).getFirst();
+                            this.counts[i] = Math.max(1, entries.get(i).getSecond().count);
+                        }
+                        this.stationStack = getAlchemyStationStack(alchemy.getLevel());
+                        this.hasRecipe = true;
                     }
                 }
+            }
+
+            private ItemStack getAlchemyStationStack(int level) {
+                return switch (level) {
+                    case 1 -> BlockRegistry.alchemyStationTier1.get().asItem().getDefaultInstance();
+                    case 2 -> BlockRegistry.alchemyStationTier2.get().asItem().getDefaultInstance();
+                    case 3 -> BlockRegistry.alchemyStationTier3.get().asItem().getDefaultInstance();
+                    case 4 -> BlockRegistry.alchemyStationTier4.get().asItem().getDefaultInstance();
+                    default -> ItemStack.EMPTY;
+                };
+            }
+
+            private ItemStack getDisplayStack(int index) {
+                if (inputs == null || index >= inputs.length) return ItemStack.EMPTY;
+                ItemStack[] matchingStacks = inputs[index].getItems();
+                if (matchingStacks.length == 0) return ItemStack.EMPTY;
+                int cycle = (ClientTick.ticksInGame / 40) % matchingStacks.length;
+                ItemStack stack = matchingStacks[cycle].copy();
+                stack.setCount(counts[index]);
+                return stack;
             }
 
             @Override
@@ -282,44 +337,63 @@ public class GeneralPage extends Page {
             public void renderPost(GuiGraphics gui, int x, int y, int mouseX, int mouseY){
                 super.renderPost(gui, x, y, mouseX, mouseY);
                 if (!hasRecipe) return;
-                for (int i = 0; i < 3; i++) {
-                    for (int j = 0; j < 3; j++) {
-                        int index = i * 3 + j;
-                        if (inputs != null && index < inputs.length) {
-                            Ingredient ingredient = inputs[index];
-                            ItemStack[] matchingStacks = ingredient.getItems();
-                            if (matchingStacks.length > 0) {
-                                int cycle = (ClientTick.ticksInGame / 40) % matchingStacks.length;
-                                BookGui.drawItemTooltip(matchingStacks[cycle], x + 23 + j * 18, y + 2 + i * 18, gui, mouseX, mouseY);
-                            }
+                int startX = isAlchemy ? (gridCols == 3 ? x + 12 : x + 22) : x + 22;
+                int startY = isAlchemy ? y + 10 : y + 1;
+                for (int i = 0; i < gridRows; i++) {
+                    for (int j = 0; j < gridCols; j++) {
+                        int index = i * gridCols + j;
+                        ItemStack display = getDisplayStack(index);
+                        if (!display.isEmpty()) {
+                            BookGui.drawItemTooltip(display, startX + 1 + j * 18, startY + 1 + i * 18, gui, mouseX, mouseY);
                         }
                     }
                 }
 
-                BookGui.drawItemTooltip(result, x + 89, y + 23 + 46 - 50, gui, mouseX, mouseY);
+                if (isAlchemy) {
+                    int arrowX = gridCols == 3 ? x + 74 : x + 72;
+                    int resultX = gridCols == 3 ? x + 89 : x + 88;
+                    if (!stationStack.isEmpty()) {
+                        BookGui.drawItemTooltip(stationStack, arrowX - 4, y + 4, gui, mouseX, mouseY);
+                    }
+                    BookGui.drawItemTooltip(result, resultX + 1, y + 20, gui, mouseX, mouseY);
+                } else {
+                    BookGui.drawItemTooltip(result, x + 89, y + 23 + 46 - 50, gui, mouseX, mouseY);
+                }
             }
 
             @Override
             @OnlyIn(Dist.CLIENT)
             public int render(GuiGraphics gui, int x, int y, int mouseX, int mouseY) {
                 if (!hasRecipe) return 0;
+                Minecraft mc = Minecraft.getInstance();
+                int startX = isAlchemy ? (gridCols == 3 ? x + 12 : x + 22) : x + 22;
+                int startY = isAlchemy ? y + 10 : y + 1;
                 gui.pose().pushPose();
-                for (int i = 0; i < 3; i++) {
-                    for (int j = 0; j < 3; j++) {
-                        int index = i * 3 + j;
-                        gui.blit(BACKGROUND, x + 22 + j * 18, y + 1 + i * 18, 287, 15, 18, 18, 512, 512);
-                        if (inputs != null && index < inputs.length) {
-                            Ingredient ingredient = inputs[index];
-                            ItemStack[] matchingStacks = ingredient.getItems();
-                            if (matchingStacks.length > 0) {
-                                int cycle = (ClientTick.ticksInGame / 40) % matchingStacks.length;
-                                gui.renderItem(matchingStacks[cycle], x + 23 + j * 18, y + 2 + i * 18);
-                            }
+                for (int i = 0; i < gridRows; i++) {
+                    for (int j = 0; j < gridCols; j++) {
+                        int index = i * gridCols + j;
+                        gui.blit(BACKGROUND, startX + j * 18, startY + i * 18, 287, 15, 18, 18, 512, 512);
+                        ItemStack display = getDisplayStack(index);
+                        if (!display.isEmpty()) {
+                            gui.renderItem(display, startX + 1 + j * 18, startY + 1 + i * 18);
+                            gui.renderItemDecorations(mc.font, display, startX + 1 + j * 18, startY + 1 + i * 18);
                         }
                     }
                 }
 
                 gui.pose().popPose();
+
+                if (isAlchemy) {
+                    int arrowX = gridCols == 3 ? x + 74 : x + 72;
+                    int resultX = gridCols == 3 ? x + 89 : x + 88;
+                    if (!stationStack.isEmpty()) {
+                        gui.renderItem(stationStack, arrowX - 4, y + 4);
+                    }
+                    gui.blit(BACKGROUND, arrowX, y + 25, 306, 15, 9, 7, 512, 512); // Arrow
+                    gui.blit(BACKGROUND, resultX, y + 19, 287, 15, 18, 18, 512, 512);
+                    gui.renderItem(result, resultX + 1, y + 20);
+                    return Math.max(18 * 3, 10 + gridRows * 18);
+                }
 
                 gui.blit(BACKGROUND, x + 88, y + 22 + 46 - 50, 287, 15, 18, 18, 512, 512);
                 gui.renderItem(result, x + 89, y + 23 + 46 - 50);

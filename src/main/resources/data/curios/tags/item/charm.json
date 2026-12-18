@@ -4,9 +4,14 @@
     "valoria:bandage",
     "valoria:devil_heart",
     "valoria:harmony_heart",
+    "valoria:depth_heart",
+    "valoria:nihility_heart",
     "valoria:medicated_devil_heart",
     "valoria:medicated_harmony_heart",
+    "valoria:medicated_depth_heart",
+    "valoria:medicated_nihility_heart",
     "valoria:elemental_charm",
+    "valoria:elemental_heart",
     "valoria:nature_golem_core",
     "valoria:river_golem_core",
     "valoria:magmatic_golem_core",
@@ -34,6 +39,7 @@
     "valoria:void_slate_rune_of_pyro",
     "valoria:void_slate_vampiric_rune",
     "valoria:jewelry_bag",
-    "valoria:nihility_monitor"
+    "valoria:nihility_monitor",
+    "valoria:void_crystal"
   ]
 }

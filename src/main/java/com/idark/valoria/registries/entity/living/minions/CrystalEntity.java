@@ -130,11 +130,11 @@ public class CrystalEntity extends AbstractMultiAttackMinion implements RangedAt
 
     protected void registerGoals(){
         super.registerGoals();
-        this.targetSelector.addGoal(0, new FollowOwnerGoal(this, 1, 12, 4, true));
         this.targetSelector.addGoal(0, new CopyOwnerTargetGoal(this));
         this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, Player.class, true));
-        this.goalSelector.addGoal(1, new LookAtPlayerGoal(this, Mob.class, 12.0F));
         this.goalSelector.addGoal(1, new CastSpellGoal(this, 12.0F));
+        this.goalSelector.addGoal(2, new FollowOwnerGoal(this, 1, 12, 4, true));
+        this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Mob.class, 12.0F));
     }
 
     protected void checkFallDamage(double pY, boolean pOnGround, BlockState pState, BlockPos pPos){

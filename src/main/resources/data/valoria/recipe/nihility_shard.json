@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "valoria:nihility_heart"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "valoria:nihility_shard"
+  }
+}

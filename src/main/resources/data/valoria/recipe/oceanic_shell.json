@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "valoria:depth_heart"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "valoria:oceanic_shell"
+  }
+}

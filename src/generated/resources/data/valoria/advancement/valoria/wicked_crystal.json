@@ -1,5 +1,5 @@
 {
-  "parent": "valoria:valoria/dryador",
+  "parent": "valoria:valoria/key_chain",
   "criteria": {
     "requirement": {
       "conditions": {

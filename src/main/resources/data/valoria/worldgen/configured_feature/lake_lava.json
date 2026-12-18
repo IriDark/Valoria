@@ -2,10 +2,21 @@
   "type": "minecraft:lake",
   "config": {
     "barrier": {
-      "type": "minecraft:simple_state_provider",
-      "state": {
-        "Name": "valoria:void_stone"
-      }
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "valoria:ash"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "valoria:void_stone"
+          }
+        }
+      ]
     },
     "fluid": {
       "type": "minecraft:simple_state_provider",

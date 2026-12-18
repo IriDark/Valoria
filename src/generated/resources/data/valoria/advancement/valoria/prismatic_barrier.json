@@ -1,0 +1,38 @@
+{
+  "parent": "valoria:valoria/elementalist",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "valoria:elemental_heart"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.valoria.prismatic_barrier.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "valoria:elemental_heart"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.valoria.prismatic_barrier.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,6 +1,10 @@
 {
   "values": [
-    "valoria:void_barren",
-    "valoria:shade_forest"
+    "#valoria:barrens",
+    "#valoria:shaded",
+    "#valoria:ecotone",
+    "valoria:void_desert",
+    "valoria:void_hills",
+    "valoria:void_shore"
   ]
 }

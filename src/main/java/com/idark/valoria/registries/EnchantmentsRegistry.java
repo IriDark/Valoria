@@ -23,6 +23,7 @@ public class EnchantmentsRegistry{
     public static final ResourceKey<Enchantment> REPULSION = key("repulsion");
     public static final ResourceKey<Enchantment> COLLAPSE = key("collapse");
     public static final ResourceKey<Enchantment> SUNDERING = key("sundering");
+    public static final ResourceKey<Enchantment> SOUL_CATCHER = key("soul_catcher");
 
     public static final TagKey<Item> BLAZE = TagKey.create(Registries.ITEM, Valoria.loc("enchantable/blaze"));
     public static final TagKey<Item> ACCURACY_CATEGORY = TagKey.create(Registries.ITEM, Valoria.loc("enchantable/accuracy"));

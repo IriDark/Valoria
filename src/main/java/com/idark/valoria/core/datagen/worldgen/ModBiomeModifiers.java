@@ -9,6 +9,7 @@ import net.minecraft.resources.*;
 import net.minecraft.tags.*;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.*;
+import net.neoforged.neoforge.common.*;
 import net.neoforged.neoforge.common.world.*;
 import net.neoforged.neoforge.registries.*;
 
@@ -165,11 +166,11 @@ public class ModBiomeModifiers {
                 List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.RIVER_GOLEM.get(), 65, 1, 3))
         ));
         context.register(ADD_SPAWN_SCOURGE, new BiomeModifiers.AddSpawnsBiomeModifier(
-                biomes.getOrThrow(net.neoforged.neoforge.common.Tags.Biomes.IS_SWAMP),
+                biomes.getOrThrow(Tags.Biomes.IS_SWAMP),
                 List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.SCOURGE.get(), 45, 1, 2))
         ));
         context.register(ADD_SPAWN_SWAMP_WANDERER, new BiomeModifiers.AddSpawnsBiomeModifier(
-                biomes.getOrThrow(net.neoforged.neoforge.common.Tags.Biomes.IS_SWAMP),
+                biomes.getOrThrow(Tags.Biomes.IS_SWAMP),
                 List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.SWAMP_WANDERER.get(), 25, 1, 3))
         ));
         context.register(ADD_SPAWN_DEVIL, new BiomeModifiers.AddSpawnsBiomeModifier(
@@ -177,15 +178,15 @@ public class ModBiomeModifiers {
                 List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.DEVIL.get(), 15, 1, 2))
         ));
         context.register(ADD_SPAWN_GOBLIN, new BiomeModifiers.AddSpawnsBiomeModifier(
-                biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
+                biomes.getOrThrow(TagsRegistry.GOBLIN_SPAWNABLE),
                 List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.GOBLIN.get(), 5, 1, 4))
         ));
         context.register(ADD_SPAWN_TROLL, new BiomeModifiers.AddSpawnsBiomeModifier(
-                biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
+                biomes.getOrThrow(TagsRegistry.TROLL_SPAWNABLE),
                 List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.TROLL.get(), 3, 2, 4))
         ));
         context.register(ADD_SPAWN_SORCERER, new BiomeModifiers.AddSpawnsBiomeModifier(
-                biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
+                biomes.getOrThrow(TagsRegistry.SORCERER_SPAWNABLE),
                 List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.SORCERER.get(), 5, 1, 2))
         ));
     }

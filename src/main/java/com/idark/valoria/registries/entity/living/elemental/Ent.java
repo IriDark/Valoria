@@ -89,7 +89,7 @@ public class Ent extends PathfinderMob implements NeutralMob, AttackSystemMob, I
     }
 
     public void aiStep(){
-        this.tickCooldowns();
+        this.tickSystem();
         this.updateSwingTime();
         if(!this.level().isClientSide && level() instanceof ServerLevel serverLevel){
             this.updatePersistentAnger(serverLevel, true);

@@ -3,6 +3,7 @@
     "#valoria:accessories/bleeding_immune",
     "#valoria:accessories/fire_immune",
     "#valoria:accessories/fire_immune_timed",
-    "#valoria:accessories/poison_immune"
+    "#valoria:accessories/poison_immune",
+    "#valoria:accessories/depth_pressure_immune"
   ]
 }

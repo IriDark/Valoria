@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "valoria:glow_violet_sprout"
+    },
+    "V": {
+      "item": "valoria:void_taint"
+    }
+  },
+  "pattern": [
+    "VGV",
+    "GGG",
+    "VGV"
+  ],
+  "result": {
+    "id": "valoria:void_taint_lantern"
+  },
+  "show_notification": true
+}

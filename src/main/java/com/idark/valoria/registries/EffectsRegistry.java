@@ -23,6 +23,7 @@ public class EffectsRegistry{
     public static final DeferredHolder<MobEffect, MobEffect> NIHILITY_PROTECTION = EFFECTS.register("nihility_protection", NihilityProtectionEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> HAMMER_SMASH = EFFECTS.register("hammer_smash", HammerSmashEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> SUNDERED = EFFECTS.register("sundered", SunderedEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> DEPTH_PRESSURE = EFFECTS.register("depth_pressure", DepthPressureEffect::new);
 
     public static void register(IEventBus eventBus){
         EFFECTS.register(eventBus);

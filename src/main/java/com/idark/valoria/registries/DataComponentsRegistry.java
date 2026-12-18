@@ -20,6 +20,7 @@ public class DataComponentsRegistry{
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> ROT = intComponent("rot");
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> EYE_STATE = intComponent("eye_state");
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> DISPLAY_COLOR = intComponent("display_color");
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> NEXT_DRAIN = COMPONENTS.registerComponentType("next_drain", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> NIGHT_ACTIVE = boolComponent("night_active");
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> DARK_ACTIVE = boolComponent("dark_active");
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> TOGGLE_STATE = boolComponent("toggle_state");

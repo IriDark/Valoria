@@ -47,13 +47,16 @@ public class EntityStatsRegistry{
     public static AttributeSupplier PIXIE = registerFlying(10, 1, 0.85).add(Attributes.FOLLOW_RANGE, 8).build();
 
     //monsters - nether
-    public static AttributeSupplier DEVIL = register(35, 1).add(Attributes.FOLLOW_RANGE, 18).build();
+    public static AttributeSupplier DEVIL = register(40, 1).add(Attributes.FOLLOW_RANGE, 18).build();
+    public static AttributeSupplier WARMONGER = register(75, 4).add(Attributes.FOLLOW_RANGE, 15).build();
+    public static AttributeSupplier WARPER = register(60, 4).add(Attributes.FOLLOW_RANGE, 20).build();
 
     //monsters - valoria
     public static AttributeSupplier SHADEWOOD_SPIDER = register(35, 4, 0.35).add(Attributes.FOLLOW_RANGE, 18).build();
     public static AttributeSupplier CORRUPTED_TROLL = register(35, 6).build();
     public static AttributeSupplier CORRUPTED = register(50, 8).add(Attributes.FOLLOW_RANGE, 18).build();
     public static AttributeSupplier WICKED_SCORPION = register(85, 4).add(Attributes.FOLLOW_RANGE, 15).build();
+    public static AttributeSupplier SCORCHER = register(100, 6, 0.2).add(Attributes.ARMOR, 10).add(Attributes.ARMOR_TOUGHNESS, 5).add(Attributes.KNOCKBACK_RESISTANCE, 1).add(Attributes.FOLLOW_RANGE, 20).build();
 
     //animals - valoria
     public static AttributeSupplier SCAVENGER = register(25, 5).add(Attributes.FOLLOW_RANGE, 15).build();
@@ -62,6 +65,7 @@ public class EntityStatsRegistry{
     public static AttributeSupplier FLESH_SENTINEL = registerFlying(20, 4, 0.85).add(Attributes.FOLLOW_RANGE, 8).build();
     public static AttributeSupplier WICKED_SHIELD = registerFlying(25, 0, 0.85).build();
     public static AttributeSupplier CRYSTAL = registerFlying(35, 0, 0.85).build();
+    public static AttributeSupplier SCORCHLING = register(5, 1, 0.18).add(Attributes.FOLLOW_RANGE, 16).build();
 
     public static AttributeSupplier.Builder register(){
         return Mob.createMobAttributes();

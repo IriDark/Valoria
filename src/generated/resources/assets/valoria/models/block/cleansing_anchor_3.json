@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "valoria:block/cleansing_anchor_top_off",
+    "side": "valoria:block/cleansing_anchor_side3",
+    "top": "valoria:block/cleansing_anchor_top"
+  }
+}

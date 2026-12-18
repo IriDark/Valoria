@@ -1,15 +1,7 @@
 {
   "type": "minecraft:tree",
   "config": {
-    "decorators": [
-      {
-        "type": "minecraft:trunk_vine"
-      },
-      {
-        "type": "minecraft:leave_vine",
-        "probability": 0.1
-      }
-    ],
+    "decorators": [],
     "dirt_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
@@ -17,21 +9,32 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:cherry_foliage_placer",
-      "radius": 4,
+      "type": "valoria:eldritch_foliage_placer",
+      "radius": 3,
       "offset": 0,
-      "height": 5,
-      "wide_bottom_layer_hole_chance": 0.3,
-      "corner_hole_chance": 0.1,
-      "hanging_leaves_chance": 0.4,
-      "hanging_leaves_extension_chance": 0.1
+      "height": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 2,
+          "max_inclusive": 3
+        }
+      },
+      "corner_hole_chance": 0.38,
+      "hanging_strand_chance": 0.38,
+      "max_strand_length": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 2,
+          "max_inclusive": 4
+        }
+      }
     },
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
         "Name": "valoria:eldritch_leaves",
         "Properties": {
-          "distance": "8",
+          "distance": "7",
           "persistent": "false",
           "waterlogged": "false"
         }
@@ -40,22 +43,27 @@
     "force_dirt": false,
     "ignore_vines": true,
     "minimum_size": {
-      "type": "minecraft:three_layers_feature_size",
-      "limit": 1,
+      "type": "minecraft:two_layers_feature_size",
+      "limit": 2,
       "lower_size": 0,
-      "middle_size": 1,
-      "upper_limit": 1,
-      "upper_size": 3
+      "upper_size": 2
     },
     "trunk_placer": {
-      "type": "minecraft:upwards_branching_trunk_placer",
-      "base_height": 4,
-      "height_rand_a": 2,
-      "height_rand_b": 3,
-      "extra_branch_steps": 1,
-      "extra_branch_length": 2,
-      "place_branch_per_log_probability": 0.1,
-      "can_grow_through": "#minecraft:replaceable"
+      "type": "valoria:eldritch_trunk_placer",
+      "base_height": 14,
+      "height_rand_a": 4,
+      "height_rand_b": 4,
+      "split_chance": 1.0,
+      "branch_count": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 0,
+          "max_inclusive": 1
+        }
+      },
+      "shelf_count": 0,
+      "hook_chance": 0.65,
+      "root_count": 4
     },
     "trunk_provider": {
       "type": "minecraft:simple_state_provider",

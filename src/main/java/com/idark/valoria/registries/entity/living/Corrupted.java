@@ -116,13 +116,13 @@ public class Corrupted extends Monster{
     protected void registerGoals(){
         super.registerGoals();
         // attack
-        this.targetSelector.addGoal(0, new MeleeAttackGoal(this, 1.25f, false));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.25f, false));
         this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, Player.class, true));
 
         // ai
-        this.goalSelector.addGoal(1, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(2, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(1, new WaterAvoidingRandomStrollGoal(this, 0.8D));
+        this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.8D));
+        this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
     }
 
     @Nullable

@@ -9,6 +9,7 @@ import net.minecraft.world.level.*;
 
 public class DamageSourceRegistry{
     public static final ResourceKey<DamageType> BLEEDING = register("bleeding");
+    public static final ResourceKey<DamageType> DEPTH_PRESSURE = register("depth_pressure");
     public static final ResourceKey<DamageType> QUICKSAND_SUFFOCATING = register("quicksand_suffocating");
     public static final ResourceKey<DamageType> VOIDTHORN = register("voidthorn");
     public static final ResourceKey<DamageType> VOID = register("void");
@@ -19,6 +20,10 @@ public class DamageSourceRegistry{
 
     public static DamageSource bleeding(Level level) {
         return new DamageSource(source(level, DamageSourceRegistry.BLEEDING).typeHolder());
+    }
+
+    public static DamageSource depthPressure(Level level) {
+        return new DamageSource(source(level, DamageSourceRegistry.DEPTH_PRESSURE).typeHolder());
     }
 
     public static DamageSource quicksand(Level level) {

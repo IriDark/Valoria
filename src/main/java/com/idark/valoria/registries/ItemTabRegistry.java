@@ -36,6 +36,14 @@ public abstract class ItemTabRegistry{
     .hideTitle()
     .title(Component.translatable("itemGroup.valoriaBlocksModTab"))
     .withTabsImage(getTabsImage())
+    .withTabsAfter(ItemTabRegistry.VALORIA_SPAWN_EGGS_TAB.getKey())
+    .backgroundTexture(getBackgroundImage()).build());
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> VALORIA_SPAWN_EGGS_TAB = CREATIVE_MODE_TABS.register("valoria_spawn_eggs",
+    () -> CreativeModeTab.builder().icon(() -> new ItemStack(ItemsRegistry.mannequin.get()))
+    .hideTitle()
+    .title(Component.translatable("itemGroup.valoriaSpawnEggsModTab"))
+    .withTabsImage(getTabsImage())
     .backgroundTexture(getBackgroundImage()).build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> VALORIA_TAB = CREATIVE_MODE_TABS.register("valoria_misc",
@@ -111,7 +119,7 @@ public abstract class ItemTabRegistry{
             CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)
             );
         } else if (tabKey == ItemTabRegistry.VALORIA_TAB.getKey()) {
-            addItems.accept(i -> !isAccessory(i) && !isArmor(i) && !(i instanceof SummonBook) && !isTool(i) && !isConsumable(i), false);
+            addItems.accept(i -> !isAccessory(i) && !isArmor(i) && !(i instanceof SummonBook) && !isTool(i) && !isConsumable(i) && !isSpawnEgg(i), false);
         } else if(tabKey == ItemTabRegistry.VALORIA_CONSUMABLES.getKey()){
             addItems.accept(ItemTabRegistry::isConsumable, false);
         } else if(tabKey == ItemTabRegistry.VALORIA_TOOLS.getKey()) {
@@ -123,11 +131,17 @@ public abstract class ItemTabRegistry{
             addItems.accept(ItemTabRegistry::isArmor, false);
         } else if (tabKey == ItemTabRegistry.VALORIA_ACCESSORIES_TAB.getKey()) {
             addItems.accept(ItemTabRegistry::isAccessory, false);
+        } else if (tabKey == ItemTabRegistry.VALORIA_SPAWN_EGGS_TAB.getKey()) {
+            addItems.accept(ItemTabRegistry::isSpawnEgg, false);
         }
     }
 
     public static boolean isArmor(Item i) {
         return i instanceof ArmorItem;
+    }
+
+    public static boolean isSpawnEgg(Item i) {
+        return (i instanceof SpawnEggItem || i instanceof MannequinSpawnItem) && i != ItemsRegistry.pumpkinContract.get();
     }
 
     public static boolean isAccessory(Item i) {

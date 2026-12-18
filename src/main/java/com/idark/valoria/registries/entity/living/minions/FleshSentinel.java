@@ -57,11 +57,11 @@ public class FleshSentinel extends AbstractMinionEntity{
     protected void registerGoals(){
         super.registerGoals();
         this.targetSelector.addGoal(0, new FocusOwnerTargetGoal(this));
-        this.targetSelector.addGoal(1, new FollowOwnerGoal(this, 1, 28, 6, true));
         this.targetSelector.addGoal(0, new CopyOwnerTargetGoal(this));
         this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, Player.class, true));
         this.goalSelector.addGoal(0, new FleshSentinel.FleshSentinelOrbitAndShootGoal( 8, 0.5f));
         this.goalSelector.addGoal(0, new FleshSentinel.FleshSentinelRandomMoveGoal());
+        this.goalSelector.addGoal(1, new FollowOwnerGoal(this, 1, 28, 6, true));
         this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Mob.class, 8.0F));
         this.targetSelector.addGoal(1, (new HurtByTargetGoal(this, Raider.class)).setAlertOthers());
     }

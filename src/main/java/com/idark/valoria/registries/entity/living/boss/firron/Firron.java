@@ -1,6 +1,7 @@
 package com.idark.valoria.registries.entity.living.boss.firron;
 
 import com.idark.valoria.*;
+import com.idark.valoria.core.interfaces.*;
 import com.idark.valoria.core.network.*;
 import com.idark.valoria.core.network.packets.*;
 import com.idark.valoria.core.network.packets.particle.*;
@@ -12,6 +13,8 @@ import net.minecraft.commands.arguments.EntityAnchorArgument.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.*;
+import net.minecraft.network.syncher.*;
+import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.util.*;
@@ -57,10 +60,20 @@ import javax.annotation.Nullable;
 import java.util.*;
 import java.util.function.*;
 
-public class Firron extends Monster implements Enemy, BossEntity, Allied, AttackSystemMob, GeoEntity{
+public class Firron extends Monster implements Enemy, BossEntity, Allied, AttackSystemMob, GeoEntity, ISpawnAnimated{
     public final ServerBossBar bossEvent = new ServerBossBar(this.getDisplayName(), Valoria.loc("basic")).setTexture(Valoria.loc("textures/gui/bossbars/firron.png")).setDarkenScreen(true);
     public final List<UUID> nearbyPlayers = new ArrayList<>();
     public final Map<UUID, Float> damageMap = new HashMap<>();
+    private static final EntityDataAccessor<Boolean> HAS_SPAWNED = SynchedEntityData.defineId(Firron.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> SPAWN_TICKS = SynchedEntityData.defineId(Firron.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> IS_STUNNED = SynchedEntityData.defineId(Firron.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> IS_RUSHING = SynchedEntityData.defineId(Firron.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> IS_SUMMONING = SynchedEntityData.defineId(Firron.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> PHASE_TRANSITIONED = SynchedEntityData.defineId(Firron.class, EntityDataSerializers.BOOLEAN);
+
+    private static final ResourceLocation PHASE_ARMOR_MODIFIER_ID = Valoria.loc("firron_phase_armor");
+    private static final ResourceLocation PHASE_DAMAGE_MODIFIER_ID = Valoria.loc("firron_phase_damage");
+    private static final ResourceLocation PHASE_SPEED_MODIFIER_ID = Valoria.loc("firron_phase_speed");
 
     private final AttackSelector selector = new AttackSelector();
     private AttackInstance currentAttack;
@@ -68,18 +81,27 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
 
     private final int prepareDuration = 80;
     private final int rushDuration = 80;
+    private final int summoningDuration = 260;
     private int animationTicks = 0;
 
     public int stunTicks;
+    public int summonTicks;
     private int rushPrepareTicks;
     private int rushTicks;
     private boolean rushing;
+    private boolean summoning;
     public boolean isStunned;
+    private boolean bossInitialized;
     private Vec3 rushDirection;
 
     public static final float sweepAttackRange = 1.5f;
     public static final float tripleSweepAttackRange = 3;
     public static final float pierceAttackRange = 4;
+
+    private static final int firstWaveTick = 40;
+    private static final int waveInterval = 80;
+    public static final int maxSummons = 8;
+    private static final String MINION_TAG = "FirronMinion";
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     public static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("WALK");
@@ -94,11 +116,11 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
     public static final RawAnimation STUN_LOOP = RawAnimation.begin().thenPlay("STUN_LOOP");
     public static final RawAnimation STUN_END = RawAnimation.begin().thenPlay("STUN_END");
     public static final RawAnimation SPAWN = RawAnimation.begin().thenPlay("SPAWN");
-    public static final RawAnimation SUMMON_START = RawAnimation.begin().thenPlay("SUMMON_START");
+    public static final RawAnimation SUMMON_START = RawAnimation.begin().thenPlay("SUMMON_START").thenLoop("SUMMON_HOLD");
     public static final RawAnimation SUMMON_HOLD = RawAnimation.begin().thenPlay("SUMMON_HOLD");
     public static final RawAnimation SUMMON_END = RawAnimation.begin().thenPlay("SUMMON_END");
 
-    private static final Predicate<LivingEntity> FIRRON_TARGET = (e) -> e.getType() != EntityTypeRegistry.FIRRON.get();
+    private static final Predicate<LivingEntity> FIRRON_TARGET = (e) -> e.getType() != EntityTypeRegistry.FIRRON.get() && !e.getPersistentData().getBoolean(MINION_TAG);
 
     public Firron(EntityType<? extends Monster> pEntityType, Level pLevel){
         super(pEntityType, pLevel);
@@ -112,10 +134,11 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
     }
 
     public void checkPhaseTransition() {
-        if (currentPhase.shouldTransition() && !currentPhase.playedSound()) {
+        if (!this.level().isClientSide() && currentPhase.shouldTransition() && !currentPhase.playedSound()) {
             animationTicks = 90;
             this.navigation.stop();
             currentPhase.onEnter();
+            this.entityData.set(PHASE_TRANSITIONED, true);
             amplifyStats();
         }
 
@@ -124,10 +147,24 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
 
     private int amplifyCount;
     private void amplifyStats(){
-        int n = amplifyCount++;
-        this.getAttribute(Attributes.ARMOR).addTransientModifier(new AttributeModifier(Valoria.loc("firron_amplify_armor_" + n), this.level().getDifficulty().getId() * 0.5f, Operation.ADD_MULTIPLIED_TOTAL));
-        this.getAttribute(Attributes.ATTACK_DAMAGE).addTransientModifier(new AttributeModifier(Valoria.loc("firron_amplify_damage_" + n), this.level().getDifficulty().getId() * 2f, Operation.ADD_VALUE));
-        this.getAttribute(Attributes.MOVEMENT_SPEED).addTransientModifier(new AttributeModifier(Valoria.loc("firron_amplify_speed_" + n), 0.025f, Operation.ADD_MULTIPLIED_TOTAL));
+        addPhaseModifier(Attributes.ARMOR, PHASE_ARMOR_MODIFIER_ID, this.level().getDifficulty().getId() * 0.5f, Operation.ADD_MULTIPLIED_TOTAL);
+        addPhaseModifier(Attributes.ATTACK_DAMAGE, PHASE_DAMAGE_MODIFIER_ID, this.level().getDifficulty().getId() * 2f, Operation.ADD_VALUE);
+        addPhaseModifier(Attributes.MOVEMENT_SPEED, PHASE_SPEED_MODIFIER_ID, 0.025f, Operation.ADD_MULTIPLIED_TOTAL);
+    }
+
+    private void addPhaseModifier(Holder<Attribute> attribute, ResourceLocation modifierId, double amount, Operation operation) {
+        AttributeInstance instance = this.getAttribute(attribute);
+        if (instance != null && instance.getModifier(modifierId) == null) {
+            instance.addPermanentModifier(new AttributeModifier(modifierId, amount, operation));
+        }
+    }
+
+    public boolean isRushing(){
+        return rushing;
+    }
+
+    public boolean isSummoning(){
+        return summoning;
     }
 
     @Override
@@ -147,78 +184,14 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
             performRush();
         }
 
-        if(this.level().isClientSide()){
-            playCutscene();
-        } else if (tickCount == 1) {
+        if (!this.level().isClientSide() && tickCount == 1) {
             CutsceneHelper.init(this.level(), this.getBoundingBox(), 160);
         }
 
         if(rushing) spawnRushParticles();
-    }
 
-    @OnlyIn(Dist.CLIENT)
-    private void playCutscene() {
-        if(tickCount < 20 && !CutsceneManager.active){
-            this.lookAt(Anchor.EYES, Valoria.proxy.getPlayer().position().add(0, 2, 0));
-            Seq<CutsceneNode> nodes = Seq.with();
-            Vec3 tablePos = this.position();
-            Vec3 playerPos = Valoria.proxy.getPlayer().position().add(0, 2, 0);
-            Vec3 targetFacePos = this.position().add(0, 2, 0);
-
-            Vec3 forward = playerPos.subtract(targetFacePos).normalize();
-            Vec3 flatForward = new Vec3(forward.x, 0, forward.z).normalize();
-
-            Vec3 right = new Vec3(-flatForward.z, 0, flatForward.x).normalize();
-            double distanceInFront = 3.5;
-            Vec3 cameraFrontPos = targetFacePos.add(flatForward.scale(distanceInFront));
-
-            Vec3 end = cameraFrontPos
-                .add(right.scale(3))
-                .add(0, -2, 0)
-                .add(flatForward.scale(5));
-
-            Vec3 approachPos = cameraFrontPos
-                .add(right.scale(3))
-                .add(0, -1.5, 0)
-                .add(flatForward.scale(3));
-
-            Vec3 mid = cameraFrontPos
-                .add(right.scale(-3))
-                .add(0, 4, 0)
-                .add(flatForward.scale(-3));
-
-            nodes.add(new CutsceneNode(approachPos, Interp.smooth, 15)
-                .yawToTarget(tablePos)
-                .pitch(-60)
-                .setFov(60)
-                .fade(0.0f, 10)
-                .playSound(SoundEvents.PORTAL_TRIGGER, 0.25f, 1.3f)
-            );
-
-            nodes.add(new CutsceneNode(mid, Interp.pow5, 35)
-                .yawToTarget(targetFacePos)
-                .pitchToTarget(targetFacePos)
-                .setFov(90)
-            );
-
-            nodes.add(new CutsceneNode(end, Interp.smooth, 15)
-                .yawToTarget(tablePos)
-                .pitchToTarget(tablePos)
-                .setFov(75)
-                .playSound(SoundEvents.WARDEN_HEARTBEAT, 1.5f, 0.8f)
-            );
-
-            nodes.add(new CutsceneNode(end, Interp.smooth, 50)
-                .yawToTarget(tablePos)
-                .pitchToTarget(tablePos)
-                .setFov(60)
-
-                .playSound(SoundEvents.WARDEN_ROAR, 2.0f, 0.8f)
-                .addScreenShake(new ScreenshakeInstance(30).intensity(1.5f).interp(Interp.sine))
-                .fadeOut(1.0f, 25)
-            );
-
-            CutsceneManager.start(nodes);
+        if(summoning && this.level() instanceof ServerLevel serverLevel){
+            summonTick(serverLevel);
         }
     }
 
@@ -239,7 +212,7 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         AABB hitBox = this.getBoundingBox().inflate(2d);
         List<LivingEntity> hitEntities = this.level().getEntitiesOfClass(LivingEntity.class, hitBox, Firron.FIRRON_TARGET);
         for (LivingEntity e : hitEntities) {
-            if (e.isAlive() && !(e instanceof Allied)) {
+            if (e.isAlive() && !this.isAlliedTo(e)) {
                 this.swing(InteractionHand.MAIN_HAND);
                 this.doHurtTarget(e);
                 double d2 = e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
@@ -260,6 +233,30 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         }
     }
 
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(HAS_SPAWNED, false);
+        builder.define(SPAWN_TICKS, 0);
+        builder.define(IS_STUNNED, false);
+        builder.define(IS_RUSHING, false);
+        builder.define(IS_SUMMONING, false);
+        builder.define(PHASE_TRANSITIONED, false);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> pKey) {
+        super.onSyncedDataUpdated(pKey);
+        if (IS_STUNNED.equals(pKey)) {
+            this.isStunned = this.entityData.get(IS_STUNNED);
+        } else if (IS_RUSHING.equals(pKey)) {
+            this.rushing = this.entityData.get(IS_RUSHING);
+        } else if (IS_SUMMONING.equals(pKey)) {
+            this.summoning = this.entityData.get(IS_SUMMONING);
+        } else if (PHASE_TRANSITIONED.equals(pKey) && this.currentPhase instanceof BossPhase bossPhase) {
+            bossPhase.playedSound = this.entityData.get(PHASE_TRANSITIONED);
+        }
+    }
     private void spawnRushParticles(){
         if(this.level().isClientSide()){
             Player player = ClientUtil.getClientPlayer();
@@ -292,6 +289,7 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         Vec3 dir = target.position().subtract(this.position());
         this.rushDirection = new Vec3(dir.x, 0, dir.z).normalize();
         this.rushing = true;
+        this.entityData.set(IS_RUSHING, true);
         this.rushTicks = 0;
         this.rushPrepareTicks = 0;
         this.level().broadcastEntityEvent(this, (byte)92);
@@ -304,13 +302,16 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
     public void stopRush(){
         this.level().broadcastEntityEvent(this, (byte)93);
         this.rushing = false;
+        this.entityData.set(IS_RUSHING, false);
         this.rushDirection = null;
         this.rushTicks = 0;
+        this.rushPrepareTicks = 0;
         this.setAggressive(false);
     }
 
     private void endRush(boolean hitEntity) {
         rushing = false;
+        this.entityData.set(IS_RUSHING, false);
         rushPrepareTicks = 0;
         if (hitEntity){
             this.triggerAnim("AttackController", "rush_bash");
@@ -325,9 +326,68 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         this.stopRush();
     }
 
+    public int getNearbyMinionCount() {
+        return this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(24.0D), e -> e.isAlive() && e.getPersistentData().getBoolean(MINION_TAG)).size();
+    }
+
+    public void startSummoning() {
+        this.summonTicks = 0;
+        this.entityData.set(IS_SUMMONING, true);
+        this.summoning = true;
+        this.triggerAnim("AttackController", "summon_start");
+        this.getNavigation().stop();
+        this.setAggressive(false);
+    }
+
+    public void summonTick(ServerLevel serverLevel) {
+        summonTicks++;
+        if (summonTicks >= firstWaveTick && summonTicks <= summoningDuration - 40 && (summonTicks - firstWaveTick) % waveInterval == 0) {
+            int remainingSlots = maxSummons - getNearbyMinionCount();
+            int waveCount = Math.min(3 + serverLevel.getRandom().nextInt(2), remainingSlots);
+            for (int i = 0; i < waveCount; i++) {
+                EntityType<? extends Mob> type = Tmp.rnd.chance(0.75f) ? EntityTypeRegistry.WARMONGER.get() : EntityTypeRegistry.DEVIL.get();
+                spawnMinion(type, serverLevel, this.blockPosition(), this.getTarget());
+            }
+        }
+
+        if (summonTicks >= summoningDuration) {
+            stopSummoning();
+        }
+    }
+
+    private void spawnMinion(EntityType<? extends Mob> pEntityType, ServerLevel pLevel, BlockPos pPos, @Nullable LivingEntity target) {
+        RandomSource rand = pLevel.getRandom();
+        for (int tries = 0; tries < 10; tries++) {
+            double x = (double)pPos.getX() + (rand.nextDouble() - rand.nextDouble()) * 6;
+            double y = pPos.getY() + rand.nextInt(0, 3);
+            double z = (double)pPos.getZ() + (rand.nextDouble() - rand.nextDouble()) * 6;
+            if (pLevel.noCollision(null, pEntityType.getSpawnAABB(x, y, z))) {
+                Mob minion = pEntityType.create(pLevel);
+                if (minion == null) continue;
+
+                minion.moveTo(x, y, z, rand.nextFloat() * 360.0F, 0.0F);
+                minion.finalizeSpawn(pLevel, pLevel.getCurrentDifficultyAt(minion.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
+                minion.getPersistentData().putBoolean(MINION_TAG, true);
+                if (target != null && target.isAlive()) {
+                    minion.setTarget(target);
+                }
+
+                pLevel.addFreshEntity(minion);
+                break;
+            }
+        }
+    }
+
+    public void stopSummoning(){
+        this.triggerAnim("AttackController", "summon_end");
+        this.summoning = false;
+        this.entityData.set(IS_SUMMONING, false);
+        this.summonTicks = 0;
+    }
+
     @Override
     public boolean isNoAi(){
-        return super.isNoAi() || this.isStunned || this.tickCount < 140 || animationTicks > 0;
+        return super.isNoAi() || this.isStunned || !this.hasSpawned() || animationTicks > 0;
     }
 
     @Override
@@ -402,7 +462,7 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         .setCustomInstructionKeyframeHandler((e) -> {
             String data = e.getKeyframeData().getInstructions();
             Player player = ClientUtil.getClientPlayer();
-            if(this.isStunned || rushing || animationTicks > 0 || this.tickCount < 140) return;
+            if(this.isStunned || rushing || summoning || animationTicks > 0 || !this.hasSpawned()) return;
 
             if(data.equals("sweep1;")) {
                 PacketHandler.sendToServer(new FirronKeyframePacket(e.getAnimatable().getUUID(), "sweep1"));
@@ -447,23 +507,24 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
     public void setStunned(int duration) {
         this.stunTicks = duration;
         this.isStunned = true;
+        this.entityData.set(IS_STUNNED, true);
         this.level().broadcastEntityEvent(this, (byte)90);
         this.addEffect(new MobEffectInstance(EffectsRegistry.STUN, duration, 0));
     }
 
     @Override
     public boolean isEffectiveAi(){
-        return super.isEffectiveAi() || this.tickCount < 140 || animationTicks > 0;
+        return super.isEffectiveAi() || !this.hasSpawned() || animationTicks > 0;
     }
 
     @Override
     protected boolean isImmobile(){
-        return super.isImmobile() || isStunned || this.tickCount < 140 || animationTicks > 0;
+        return super.isImmobile() || isStunned || summoning || !this.hasSpawned() || animationTicks > 0;
     }
 
     // todo: potential packet hack vulnerability.
     public void handleKeyframe(String keyframe) {
-        if(this.isStunned || rushing || animationTicks > 0 || this.tickCount < 140) return;
+        if(this.isStunned || rushing || animationTicks > 0 || !this.hasSpawned()) return;
 
         if ("sweep1".equals(keyframe)) {
             performAttackPhase(1);
@@ -507,7 +568,8 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
 
     protected <E extends Firron> PlayState animationController(final AnimationState<E> event){
         if(this.isStunned) return PlayState.STOP;
-        if (this.tickCount < 140) return PlayState.STOP;
+        if(this.summoning) return PlayState.STOP;
+        if (!this.hasSpawned()) return PlayState.STOP;
 
         if(event.isMoving() && !event.isCurrentAnimation(RUSH_RAM)) {
             event.getController().setCustomInstructionKeyframeHandler((e) -> {
@@ -531,7 +593,8 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
     }
 
     public void initAttacks() {
-        this.selector.addAttack(new RushAttack(this, 0, 60, 400));
+        this.selector.addAttack(new RushAttack(this, 0, rushDuration, 400));
+        this.selector.addAttack(new SummonAttack(this, 0, summoningDuration, 400));
         this.selector.addAttack(new SweepAttack(this,  6,1, 0, 60, 20));
         this.selector.addAttack(new PiercingDashAttack(this,  8,1, 0, 40, 60));
         this.selector.addAttack(new TripleSweepAttack(this, 6, 1, 0, 60, 40));
@@ -570,7 +633,7 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
     public void aiStep(){
         this.tickSystem();
         super.aiStep();
-        if(this.level().getServer() != null && this.tickCount < 140) {
+        if(this.level().getServer() != null && !this.hasSpawned()) {
             this.serverAiStep();
         }
 
@@ -579,11 +642,13 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
             this.level().broadcastEntityEvent(this, (byte)90);
             this.stunTicks = this.getEffect(effect).getDuration();
             this.isStunned = true;
+            this.entityData.set(IS_STUNNED, true);
         }
 
-        if (stunTicks > 0) {
+        if (!this.level().isClientSide() && stunTicks > 0) {
             if(--stunTicks <= 0) {
                 this.isStunned = false;
+                this.entityData.set(IS_STUNNED, false);
                 this.level().broadcastEntityEvent(this, (byte)91);
             }
         }
@@ -602,12 +667,75 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         super.addAdditionalSaveData(pCompound);
         this.writeAttackInfo(pCompound);
         this.saveBossData(pCompound);
+        pCompound.putBoolean("HasSpawned", this.hasSpawned());
+        pCompound.putInt("SpawnTicks", this.getSpawnAnimationTicks());
+        pCompound.putInt("AnimationTicks", this.animationTicks);
+        pCompound.putInt("StunTicks", this.stunTicks);
+        pCompound.putBoolean("IsStunned", this.isStunned);
+        pCompound.putBoolean("Rushing", this.rushing);
+        pCompound.putBoolean("IsSummoning", this.summoning);
+        pCompound.putInt("RushPrepareTicks", this.rushPrepareTicks);
+        pCompound.putInt("RushTicks", this.rushTicks);
+        pCompound.putInt("SummoningTicks", this.summonTicks);
+        pCompound.putBoolean("BossInitialized", this.bossInitialized);
+        if (this.currentPhase instanceof BossPhase bossPhase) {
+            pCompound.putBoolean("PhaseTransitioned", bossPhase.playedSound);
+        }
+
+        if (this.rushDirection != null) {
+            pCompound.putDouble("RushDirX", this.rushDirection.x);
+            pCompound.putDouble("RushDirY", this.rushDirection.y);
+            pCompound.putDouble("RushDirZ", this.rushDirection.z);
+        }
     }
 
     public void readAdditionalSaveData(CompoundTag pCompound){
         super.readAdditionalSaveData(pCompound);
         this.readAttackInfo(pCompound);
         this.readBossData(pCompound);
+        if(pCompound.contains("HasSpawned")){
+            this.setSpawned(pCompound.getBoolean("HasSpawned"));
+        } else {
+            this.setSpawned(true);
+        }
+
+        if(pCompound.contains("SpawnTicks")){
+            this.setSpawnAnimationTicks(pCompound.getInt("SpawnTicks"));
+        }
+
+        this.animationTicks = pCompound.getInt("AnimationTicks");
+        this.stunTicks = pCompound.getInt("StunTicks");
+        this.isStunned = pCompound.getBoolean("IsStunned");
+        this.summoning = pCompound.getBoolean("IsSummoning");
+        this.entityData.set(IS_STUNNED, this.isStunned);
+        this.entityData.set(IS_SUMMONING, this.summoning);
+        this.rushPrepareTicks = pCompound.getInt("RushPrepareTicks");
+        this.rushTicks = pCompound.getInt("RushTicks");
+        this.summonTicks = pCompound.getInt("SummoningTicks");
+        if (pCompound.contains("RushDirX") && pCompound.contains("RushDirY") && pCompound.contains("RushDirZ")) {
+            this.rushDirection = new Vec3(pCompound.getDouble("RushDirX"), pCompound.getDouble("RushDirY"), pCompound.getDouble("RushDirZ"));
+        } else {
+            this.rushDirection = null;
+        }
+
+        this.rushing = pCompound.getBoolean("Rushing") && this.rushDirection != null;
+        this.entityData.set(IS_RUSHING, this.rushing);
+        boolean phaseTransitioned = pCompound.getBoolean("PhaseTransitioned");
+        if (this.currentPhase instanceof BossPhase bossPhase) {
+            bossPhase.playedSound = phaseTransitioned;
+        }
+
+        this.entityData.set(PHASE_TRANSITIONED, phaseTransitioned);
+        if (phaseTransitioned && !this.level().isClientSide()) {
+            amplifyStats();
+        }
+
+        if (pCompound.contains("BossInitialized")) {
+            this.bossInitialized = pCompound.getBoolean("BossInitialized");
+        } else {
+            this.bossInitialized = pCompound.contains("NearbyPlayers") || this.getPersistentData().getBoolean("NearbyPlayerHealthBonus");
+        }
+
         if(this.hasCustomName()){
             this.bossEvent.setName(this.getDisplayName());
         }
@@ -665,7 +793,7 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
 
     @Override
     public boolean isAlliedTo(Entity pEntity){
-        return super.isAlliedTo(pEntity) || pEntity instanceof Allied;
+        return super.isAlliedTo(pEntity) || pEntity instanceof Allied || pEntity.getPersistentData().getBoolean(MINION_TAG);
     }
 
     public boolean canAttack(LivingEntity pTarget){
@@ -674,11 +802,14 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
 
     @Override
     public boolean isInvulnerableTo(DamageSource pSource){
-        return super.isInvulnerableTo(pSource) && !(animationTicks > 0 || pSource.getEntity() instanceof Allied || this.tickCount < 140);
+        return super.isInvulnerableTo(pSource) && !(animationTicks > 0 || pSource.getEntity() instanceof Allied || !this.hasSpawned());
     }
 
     @Override
     public boolean hurt(DamageSource source, float amount){
+        if (source.getEntity() != null && source.getEntity().getPersistentData().getBoolean(MINION_TAG)) {
+            return false;
+        }
         if(source.getDirectEntity() instanceof Player player){
             UUID playerUUID = player.getUUID();
             getDamageMap().put(playerUUID, getDamageMap().getOrDefault(playerUUID, 0.0f) + amount);
@@ -713,11 +844,15 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
         currentAttack = attackInstance;
     }
 
+    @Override
     public void onAddedToLevel() {
         super.onAddedToLevel();
-        getNearbyPlayers().clear();
-        initializeNearbyPlayers(this.level(), this);
-        applyBonusHealth(this);
+        if (!this.level().isClientSide && !this.bossInitialized) {
+            getNearbyPlayers().clear();
+            initializeNearbyPlayers(this.level(), this);
+            applyBonusHealth(this);
+            this.bossInitialized = true;
+        }
     }
 
     @Override
@@ -750,10 +885,112 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
          * Updates look
          */
         public void tick() {
-            if (!Firron.this.isStunned && tickCount > 160) {
+            if (!Firron.this.isStunned && !Firron.this.summoning && Firron.this.hasSpawned()) {
                 super.tick();
             }
         }
     }
 
+    @Override
+    public boolean hasSpawned() {
+        return this.entityData.get(HAS_SPAWNED);
+    }
+
+    @Override
+    public void setSpawned(boolean spawned) {
+        this.entityData.set(HAS_SPAWNED, spawned);
+    }
+
+    @Override
+    public int getSpawnAnimationTicks() {
+        return this.entityData.get(SPAWN_TICKS);
+    }
+
+    @Override
+    public void setSpawnAnimationTicks(int ticks) {
+        this.entityData.set(SPAWN_TICKS, ticks);
+    }
+
+    @Override
+    public int getMaxSpawnAnimationTicks() {
+        return 120;
+    }
+
+    @Override
+    public boolean shouldPlayCutscene() {
+        return true;
+    }
+
+    @Override
+    public void playSpawnCutscene() {
+        if(this.level().isClientSide()){
+            playCutscene();
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private void playCutscene() {
+        if(!this.hasSpawned() && !CutsceneManager.active){
+            this.lookAt(Anchor.EYES, Valoria.proxy.getPlayer().position().add(0, 2, 0));
+            Seq<CutsceneNode> nodes = Seq.with();
+            Vec3 tablePos = this.position();
+            Vec3 playerPos = Valoria.proxy.getPlayer().position().add(0, 2, 0);
+            Vec3 targetFacePos = this.position().add(0, 2, 0);
+
+            Vec3 forward = playerPos.subtract(targetFacePos).normalize();
+            Vec3 flatForward = new Vec3(forward.x, 0, forward.z).normalize();
+
+            Vec3 right = new Vec3(-flatForward.z, 0, flatForward.x).normalize();
+            double distanceInFront = 3.5;
+            Vec3 cameraFrontPos = targetFacePos.add(flatForward.scale(distanceInFront));
+
+            Vec3 end = cameraFrontPos
+            .add(right.scale(3))
+            .add(0, -2, 0)
+            .add(flatForward.scale(5));
+
+            Vec3 approachPos = cameraFrontPos
+            .add(right.scale(3))
+            .add(0, -1.5, 0)
+            .add(flatForward.scale(3));
+
+            Vec3 mid = cameraFrontPos
+            .add(right.scale(-3))
+            .add(0, 4, 0)
+            .add(flatForward.scale(-3));
+
+            nodes.add(new CutsceneNode(approachPos, Interp.smooth, 15)
+            .yawToTarget(tablePos)
+            .pitch(-60)
+            .setFov(60)
+            .fade(0.0f, 10)
+            .playSound(SoundEvents.PORTAL_TRIGGER, 0.25f, 1.3f)
+            );
+
+            nodes.add(new CutsceneNode(mid, Interp.pow5, 35)
+            .yawToTarget(targetFacePos)
+            .pitchToTarget(targetFacePos)
+            .setFov(90)
+            );
+
+            nodes.add(new CutsceneNode(end, Interp.smooth, 15)
+            .yawToTarget(tablePos)
+            .pitchToTarget(tablePos)
+            .setFov(75)
+            .playSound(SoundEvents.WARDEN_HEARTBEAT, 1.5f, 0.8f)
+            );
+
+            nodes.add(new CutsceneNode(end, Interp.smooth, 50)
+            .yawToTarget(tablePos)
+            .pitchToTarget(tablePos)
+            .setFov(60)
+
+            .playSound(SoundEvents.WARDEN_ROAR, 2.0f, 0.8f)
+            .addScreenShake(new ScreenshakeInstance(30).intensity(1.5f).interp(Interp.sine))
+            .fadeOut(1.0f, 25)
+            );
+
+            CutsceneManager.start(nodes);
+        }
+    }
 }

@@ -24,19 +24,19 @@ public class SoulCollectorItem extends Item implements OverlayRenderItem, ISoulI
     public static final ResourceLocation BAR = Valoria.loc("textures/gui/overlay/soul_collector.png");
 
     public SoulCollectorItem(Properties pProperties){
-        super(pProperties.durability(5));
+        super(pProperties.stacksTo(1));
         this.max = 50;
         this.base = 0;
     }
 
     public SoulCollectorItem(int max, Properties pProperties){
-        super(pProperties.durability(5));
+        super(pProperties.stacksTo(1));
         this.max = max;
         this.base = 0;
     }
 
     public SoulCollectorItem(int max, int base, Properties pProperties){
-        super(pProperties.durability(5));
+        super(pProperties.stacksTo(1));
         this.max = max;
         this.base = base;
     }

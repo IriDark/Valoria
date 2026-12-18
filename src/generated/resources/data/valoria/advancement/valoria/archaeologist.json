@@ -1,0 +1,77 @@
+{
+  "parent": "valoria:valoria/prospector",
+  "criteria": {
+    "use_on_ice": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "valoria:suspicious_ice"
+                ]
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "valoria:prospectors_pick"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    },
+    "use_on_tombstone": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "valoria:suspicious_tombstone"
+                ]
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "valoria:prospectors_pick"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.valoria.archaeologist.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "valoria:suspicious_tombstone"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.valoria.archaeologist.title"
+    }
+  },
+  "requirements": [
+    [
+      "use_on_tombstone",
+      "use_on_ice"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

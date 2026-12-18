@@ -3,13 +3,13 @@ package com.idark.valoria.client.render.entity;
 import com.idark.valoria.*;
 import com.idark.valoria.client.model.entity.*;
 import com.idark.valoria.registries.entity.living.elemental.*;
-import com.idark.valoria.util.*;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.layers.*;
 import net.minecraft.resources.*;
 import pro.komaru.tridot.client.model.render.entity.*;
+import pro.komaru.tridot.util.*;
 
 public class DevilRenderer extends MobRenderer<Devil, DevilModel<Devil>>{
     protected static final ResourceLocation TEXTURE = Valoria.loc("textures/entity/devil.png");
@@ -20,9 +20,9 @@ public class DevilRenderer extends MobRenderer<Devil, DevilModel<Devil>>{
         this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
         this.addLayer(new LuminescentLayer.Builder<>(this)
                 .setTexture(Valoria.loc("textures/entity/devil_eyes.png"))
-                .setColor(Pal.diamond.toJava())
-                .setAlpha(0.8f)
-                .setBloom(1.25f)
+                .setColor(Col.red.toJava())
+                .setAlpha(0.75f)
+                .setBloom()
                 .build());
     }
 

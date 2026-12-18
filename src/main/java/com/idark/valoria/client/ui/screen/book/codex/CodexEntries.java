@@ -34,7 +34,7 @@ public class CodexEntries{
     public static Chapter MAIN_CHAPTER, PAGES_CHAPTER, TREASURES_CHAPTER, MEDICINE_CHAPTER, SURVIVAL, COMBAT, CRAFTING,
 
     PICK, HEAVY_WORKBENCH, KEG, KILN, JEWELER_TABLE, ALCHEMY_STATION, ELEMENTAL_MANIPULATOR, NETHER_ALCHEMY, ELEMENTAL_ALCHEMY, VALORIA_ALCHEMY, STONE_CRUSHER,
-    NIHILITY_MONITOR, VALORIA_PORTAL, SHADE_BLOSSOM,
+    NIHILITY_MONITOR, RESPIRATOR, VALORIA_PORTAL, SHADE_BLOSSOM, CLEANSING_ORB, CLEANSING_ANCHOR,
 
     LITHIC_RUNES, RUNES, VOID_SLATE_RUNES,
     WARRIOR_ARSENAL, KATANAS, SCYTHES, SPEARS, HAMMERS,
@@ -172,6 +172,11 @@ public class CodexEntries{
         new GeneralPage().addTitle("codex.valoria.nihility_monitor.name").addText("codex.valoria.nihility_monitor"),
         new GeneralPage().addRecipe(ItemsRegistry.nihilityMonitor.get().getDefaultInstance()));
 
+        RESPIRATOR = new Chapter(
+        "codex.valoria.respirator.name",
+        new GeneralPage("codex.valoria.respirator"),
+        new GeneralPage().addRecipe(ItemsRegistry.respirator.get().getDefaultInstance()).addSpace(12).addRecipe(ItemsRegistry.gasMask.get().getDefaultInstance()));
+
         VALORIA_PORTAL = new Chapter(
         "codex.valoria.valoria_portal.name",
         new GeneralPage("codex.valoria.valoria_portal"),
@@ -272,6 +277,17 @@ public class CodexEntries{
         new GeneralPage().addItem(BlockRegistry.shadeBlossom.get().asItem().getDefaultInstance(), false, 10, 10, 100),
         new GeneralPage().addItem(ItemsRegistry.shadeBlossomSeeds.get().asItem().getDefaultInstance(), false, 10, 0, 50).addText("codex.valoria.shade_blossom_seeds"),
         new GeneralPage().addItem(ItemsRegistry.shadeBlossomLeaf.get().asItem().getDefaultInstance(), false, 10, 10, 100));
+
+        CLEANSING_ORB = new Chapter(
+        "codex.valoria.cleansing_orb.name",
+        new GeneralPage("codex.valoria.cleansing_orb"),
+        new GeneralPage().addRecipe(ItemsRegistry.cleansingOrb.get().getDefaultInstance()));
+
+        CLEANSING_ANCHOR = new Chapter(
+        "codex.valoria.cleansing_anchor.name",
+        new GeneralPage("codex.valoria.cleansing_anchor"),
+        new GeneralPage().addItem(BlockRegistry.cleansingAnchor.get().asItem().getDefaultInstance(), false, 25, 10, 50).addRecipe(BlockRegistry.cleansingAnchor.get().asItem().getDefaultInstance()),
+        new GeneralPage().addText("codex.valoria.cleansing_anchor"));
 
         ALCHEMY_STATION = new Chapter(
         "codex.valoria.alchemy_station.name",
@@ -760,9 +776,13 @@ public class CodexEntries{
                 .addHintsDescription(Component.translatable("codex.valoria.valoria_portal.hint").withStyle(DotStyle.of().color(Col.gray).effect(PulseAlphaFX.of(1f))))
                 .addChild(new ChapterNode(SURVIVAL, ItemsRegistry.gasMask.get(), Style.IRON, RegisterUnlockables.valoriaVisit)
                     .addHintsDescription(Component.translatable("codex.valoria.valoria_dimension.hint").withStyle(DotStyle.of().color(Col.gray).effect(PulseAlphaFX.of(1f))))
-                .addChild(new ChapterNode(NIHILITY_MONITOR, ItemsRegistry.nihilityMonitor.get(), Style.GOLD, true))
+                .addChild(new ChapterNode(NIHILITY_MONITOR, ItemsRegistry.nihilityMonitor.get(), Style.GOLD, true)
+                    .addChild(new ChapterNode(RESPIRATOR, ItemsRegistry.respirator.get(), Style.GOLD, true)))
                 .addChild(new ChapterNode(SHADE_BLOSSOM, ItemsRegistry.shadeBlossomLeaf.get(), Style.DIAMOND, RegisterUnlockables.shadeBlossom)
-                    .addHintsDescription(Component.translatable("codex.valoria.shade_blossom.hint").withStyle(DotStyle.of().color(Col.gray).effect(PulseAlphaFX.of(1f)))))
+                    .addHintsDescription(Component.translatable("codex.valoria.shade_blossom.hint").withStyle(DotStyle.of().color(Col.gray).effect(PulseAlphaFX.of(1f))))
+                    .addChild(new ChapterNode(CLEANSING_ORB, ItemsRegistry.cleansingOrb.get(), Style.GOLD, true))
+                        .addChild(new ChapterNode(CLEANSING_ANCHOR, BlockRegistry.cleansingAnchor.get().asItem(), Style.DIAMOND, true))
+                    )
                 )
 
                 .addChild(new ChapterNode(NIHILITY, ItemsRegistry.nihilityShard.get(), Style.CRYPT, RegisterUnlockables.nihility)

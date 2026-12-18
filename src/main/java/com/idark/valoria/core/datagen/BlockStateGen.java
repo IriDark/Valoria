@@ -119,10 +119,12 @@ public class BlockStateGen extends CoreStateGen {
         simpleBlockWithItem(BlockRegistry.polishedAmbaneStone.get());
         slabWithItem((SlabBlock) BlockRegistry.polishedAmbaneStoneSlab.get(), BlockRegistry.polishedAmbaneStone.get());
         stairsWithItem((StairBlock) BlockRegistry.polishedAmbaneStoneStairs.get(), BlockRegistry.polishedAmbaneStone.get());
+        wallWithItem((WallBlock) BlockRegistry.polishedAmbaneStoneWall.get(), BlockRegistry.polishedAmbaneStone.get());
 
         simpleBlockWithItem(BlockRegistry.polishedLimestone.get());
         slabWithItem((SlabBlock) BlockRegistry.polishedLimestoneSlab.get(), BlockRegistry.polishedLimestone.get());
         stairsWithItem((StairBlock) BlockRegistry.polishedLimestoneStairs.get(), BlockRegistry.polishedLimestone.get());
+        wallWithItem((WallBlock) BlockRegistry.polishedLimestoneWall.get(), BlockRegistry.polishedLimestone.get());
 
         simpleBlockWithItem(BlockRegistry.tombstoneBricks.get());
         slabWithItem((SlabBlock) BlockRegistry.tombstoneBricksSlab.get(), BlockRegistry.tombstoneBricks.get());
@@ -148,12 +150,29 @@ public class BlockStateGen extends CoreStateGen {
         stairsWithItem((StairBlock) BlockRegistry.voidCrackedBrickStairs.get(), BlockRegistry.voidCrackedBrick.get());
         wallWithItem((WallBlock) BlockRegistry.voidCrackedBrickWall.get(), BlockRegistry.voidCrackedBrick.get());
 
-        simpleBlockWithItem(BlockRegistry.voidCutSandstone.get());
-        slabWithItem((SlabBlock) BlockRegistry.voidCutSandstoneSlab.get(), BlockRegistry.voidCutSandstone.get());
+        ResourceLocation sandstoneSide = blockTexture(BlockRegistry.voidSandstone.get());
+        ResourceLocation sandstoneBottom = modLoc("block/void_sandstone_bottom");
+        ResourceLocation sandstoneTop = modLoc("block/void_sandstone_top");
 
-        simpleBlockWithItem(BlockRegistry.voidSandstone.get());
-        slabWithItem((SlabBlock) BlockRegistry.voidSandstoneSlab.get(), BlockRegistry.voidSandstone.get());
-        stairsWithItem((StairBlock) BlockRegistry.voidSandstoneStairs.get(), BlockRegistry.voidSandstone.get());
+        simpleBlockWithItem(BlockRegistry.voidCutSandstone.get(),
+                models().cubeBottomTop(name(BlockRegistry.voidCutSandstone.get()), blockTexture(BlockRegistry.voidCutSandstone.get()), sandstoneTop, sandstoneTop));
+        slabBlock((SlabBlock) BlockRegistry.voidCutSandstoneSlab.get(),
+                modLoc("block/" + name(BlockRegistry.voidCutSandstone.get())),
+                blockTexture(BlockRegistry.voidCutSandstone.get()), sandstoneTop, sandstoneTop);
+        simpleBlockItem(BlockRegistry.voidCutSandstoneSlab.get(),
+                models().getExistingFile(modLoc("block/" + name(BlockRegistry.voidCutSandstoneSlab.get()))));
+
+        simpleBlockWithItem(BlockRegistry.voidSandstone.get(),
+                models().cubeBottomTop(name(BlockRegistry.voidSandstone.get()), sandstoneSide, sandstoneBottom, sandstoneTop));
+        slabBlock((SlabBlock) BlockRegistry.voidSandstoneSlab.get(),
+                modLoc("block/" + name(BlockRegistry.voidSandstone.get())),
+                sandstoneSide, sandstoneBottom, sandstoneTop);
+        simpleBlockItem(BlockRegistry.voidSandstoneSlab.get(),
+                models().getExistingFile(modLoc("block/" + name(BlockRegistry.voidSandstoneSlab.get()))));
+        stairsBlock((StairBlock) BlockRegistry.voidSandstoneStairs.get(),
+                sandstoneSide, sandstoneBottom, sandstoneTop);
+        simpleBlockItem(BlockRegistry.voidSandstoneStairs.get(),
+                models().getExistingFile(modLoc("block/" + name(BlockRegistry.voidSandstoneStairs.get()))));
         wallWithItem((WallBlock) BlockRegistry.voidSandstoneWall.get(), BlockRegistry.voidSandstone.get());
 
         randomRotationBlock(BlockRegistry.voidStone.get(), "void_stone", "void_stone_mirrored");
@@ -218,7 +237,7 @@ public class BlockStateGen extends CoreStateGen {
         simpleItem(BlockRegistry.dreadwoodHangingSign.get(), modLoc("item/" + name(BlockRegistry.dreadwoodHangingSign.get())));
 
         buttonBlock((ButtonBlock)BlockRegistry.dreadwoodButton.get(), modLoc("block/" + name(BlockRegistry.dreadwoodPlanks.get())));
-        simpleBlockItem(BlockRegistry.dreadwoodButton.get(), models().getExistingFile(modLoc("block/" + name(BlockRegistry.dreadwoodButton.get()))));
+        itemModels().buttonInventory(name(BlockRegistry.dreadwoodButton.get()), modLoc("block/" + name(BlockRegistry.dreadwoodPlanks.get())));
 
         pressurePlateBlock((PressurePlateBlock)BlockRegistry.dreadwoodPressurePlate.get(), modLoc("block/" + name(BlockRegistry.dreadwoodPlanks.get())));
         simpleBlockItem(BlockRegistry.dreadwoodPressurePlate.get(), models().getExistingFile(modLoc("block/" + name(BlockRegistry.dreadwoodPressurePlate.get()))));
@@ -346,6 +365,8 @@ public class BlockStateGen extends CoreStateGen {
         simpleBlockItem(BlockRegistry.voidSand.get(), voidSandModel);
         simpleBlockWithItem(BlockRegistry.pyratiteOre.get());
         simpleBlockWithItem(BlockRegistry.abyssalLantern.get());
+        simpleBlockWithItem(BlockRegistry.abyssalCoreLantern.get());
+        createCleansingAnchor();
         simpleBlockWithItem(BlockRegistry.amberBlock.get());
         simpleBlockWithItem(BlockRegistry.amethystBlock.get());
         simpleBlockWithItem(BlockRegistry.aquariusBlock.get());
@@ -471,6 +492,8 @@ public class BlockStateGen extends CoreStateGen {
         pottedPlantBlock(BlockRegistry.pottedDriedRoots.get(), "potted_dried_roots");
         pottedPlantBlock(BlockRegistry.pottedFalseflower.get(), "potted_falseflower");
         pottedPlantBlock(BlockRegistry.pottedFalseflowerSmall.get(), "potted_falseflower_small");
+        simpleItem(BlockRegistry.falseFlower.get(), modLoc("block/falseflower"));
+        simpleItem(BlockRegistry.falseFlowerSmall.get(), modLoc("block/falseflower_small"));
         pottedPlantBlock(BlockRegistry.pottedVoidvine.get(), "potted_voidvine");
         pottedPlantBlock(BlockRegistry.pottedSoulroot.get(), "potted_crimson_soulroot");
         pottedPlantBlock(BlockRegistry.pottedSoulFlower.get(), "soulflower");
@@ -496,7 +519,11 @@ public class BlockStateGen extends CoreStateGen {
         simpleBlockWithItem(BlockRegistry.umbralBlock.get());
         simpleBlockWithItem(BlockRegistry.unchargedShardBlock.get());
         simpleBlockWithItem(BlockRegistry.voidChiseledBrick.get());
-        simpleBlockWithItem(BlockRegistry.voidChiseledSandstone.get());
+        simpleBlockWithItem(BlockRegistry.voidChiseledSandstone.get(),
+                models().cubeBottomTop(name(BlockRegistry.voidChiseledSandstone.get()),
+                        blockTexture(BlockRegistry.voidChiseledSandstone.get()),
+                        modLoc("block/void_sandstone_top"),
+                        modLoc("block/void_sandstone_top")));
         getVariantBuilder(BlockRegistry.voidSerpents.get()).partialState().addModels(new ConfiguredModel(
             models().withExistingParent(name(BlockRegistry.voidSerpents.get()), "valoria:block/tinted_glowing_plant")
                 .texture("tinted", modLoc("block/void_serpents_tint"))
@@ -519,7 +546,7 @@ public class BlockStateGen extends CoreStateGen {
         axisBlock((RotatedPillarBlock) BlockRegistry.voidPillar.get(), blockTexture(BlockRegistry.voidPillar.get()), modLoc("block/void_pillar_end"));
         axisBlock((RotatedPillarBlock) BlockRegistry.voidPillarAmethyst.get(), models().getExistingFile(modLoc("block/void_pillar_amethyst")), models().getExistingFile(modLoc("block/void_pillar_amethyst_horizontal")));
         simpleBlockItem(BlockRegistry.voidPillarAmethyst.get(), models().getExistingFile(modLoc("block/void_pillar_amethyst")));
-        axisBlock((RotatedPillarBlock) BlockRegistry.meatPillar.get(), blockTexture(BlockRegistry.meatPillar.get()), blockTexture(BlockRegistry.meatPillar.get()));
+        axisBlock((RotatedPillarBlock) BlockRegistry.meatPillar.get(), blockTexture(BlockRegistry.meatPillar.get()), blockTexture(BlockRegistry.meatPillar.get()).withSuffix("_end"));
 
         plantBlock(BlockRegistry.magmaroot.get(), modLoc("block/" + name(BlockRegistry.magmaroot.get())));
         plantBlock(BlockRegistry.goldy.get(), modLoc("block/" + name(BlockRegistry.goldy.get())));
@@ -528,7 +555,7 @@ public class BlockStateGen extends CoreStateGen {
 
         createBrushableBlock(BlockRegistry.suspiciousTombstone.get());
         variantBlock(BlockRegistry.voidRoots.get(), "void_roots", "void_roots_1");
-
+        simpleItem(BlockRegistry.voidRoots.get(), modLoc("block/void_roots"));
         for (Block doublePlant : new Block[]{BlockRegistry.doubleSoulroot.get(), BlockRegistry.doubleMagmaroot.get(), BlockRegistry.doubleGoldy.get(), BlockRegistry.voidthorn.get(), BlockRegistry.gaibRoots.get(), BlockRegistry.karusakanRoots.get()}) {
             String bName = name(doublePlant);
             ModelFile lowerModel = models().cross(bName, modLoc("block/" + bName)).renderType("cutout");
@@ -723,6 +750,28 @@ public class BlockStateGen extends CoreStateGen {
         simpleBlockItem(gate, models().getExistingFile(modLoc("block/" + name(gate))));
     }
 
+    private void createCleansingAnchor() {
+        Block block = BlockRegistry.cleansingAnchor.get();
+        String baseName = name(block);
+        ResourceLocation bottom = modLoc("block/cleansing_anchor_top_off");
+        ResourceLocation topOff = modLoc("block/cleansing_anchor_top_off");
+        ResourceLocation topOn = modLoc("block/cleansing_anchor_top");
+
+        ModelFile[] chargeModels = new ModelFile[5];
+        for (int i = 0; i < 5; i++) {
+            ResourceLocation side = modLoc("block/cleansing_anchor_side" + (i == 0 ? "" : i));
+            ResourceLocation top = i == 0 ? topOff : topOn;
+            chargeModels[i] = models().cubeBottomTop(baseName + "_" + i, side, bottom, top);
+        }
+
+        getVariantBuilder(block).forAllStates(state -> {
+            int charge = state.getValue(CleansingAnchorBlock.CHARGE);
+            return ConfiguredModel.builder().modelFile(chargeModels[charge]).build();
+        });
+
+        simpleBlockItem(block, chargeModels[0]);
+    }
+
     private void woodset(Block log, Block strippedLog, Block planks, Block leaves,
                          DoorBlock door, TrapDoorBlock trapdoor,
                          StandingSignBlock sign, WallSignBlock wallSign,
@@ -747,7 +796,7 @@ public class BlockStateGen extends CoreStateGen {
         simpleItem(hangingSign, modLoc("item/" + name(hangingSign)));
 
         buttonBlock(button, modLoc("block/" + name(planks)));
-        simpleBlockItem(button, models().getExistingFile(modLoc("block/" + name(button))));
+        itemModels().buttonInventory(name(button), modLoc("block/" + name(planks)));
 
         pressurePlateBlock(pressurePlate, modLoc("block/" + name(planks)));
         simpleBlockItem(pressurePlate, models().getExistingFile(modLoc("block/" + name(pressurePlate))));

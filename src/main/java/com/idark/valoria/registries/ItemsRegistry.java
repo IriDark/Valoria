@@ -15,7 +15,6 @@ import com.idark.valoria.registries.item.types.curio.*;
 import com.idark.valoria.registries.item.types.curio.charm.*;
 import com.idark.valoria.registries.item.types.curio.charm.rune.*;
 import com.idark.valoria.registries.item.types.curio.hands.*;
-import com.idark.valoria.registries.item.types.curio.pet.*;
 import com.idark.valoria.registries.item.types.elemental.*;
 import com.idark.valoria.registries.item.types.ranged.*;
 import com.idark.valoria.registries.item.types.ranged.bows.*;
@@ -94,7 +93,7 @@ public class ItemsRegistry{
     // materials
     wornFabric, rawCobalt, runicDust, amberGem, amethystGem, rubyGem, sapphireGem, wickedAmethyst, soulShard, unchargedShard, spiderFang, spiderChitin, remains, crimtaneIngot,
     natureGift, oceanicShell, oceanicPearl, infernalStone, rottenBone, marshCloth, painCrystal, nihilityShard, illusionStone, elementalCrystal,
-    natureCore, aquariusCore, infernalCore, voidCore, unstableCore,
+    natureCore, aquariusCore, infernalCore, voidCore, unstableCore, cleansingOrb,
     valoriaPortalFrameShard, blackGoldUpgrade, natureUpgrade, aquariusUpgrade, infernalUpgrade, voidUpgrade,
     gaibRoot, karusakanRoot, shadeBlossomLeaf, shadeBlossomSeeds, aloePiece, crabClaw, crabShell,
     dunestoneBrick, tombstoneBrick, ambaneStoneBrick, limestoneBrick, crystalStoneBrick, voidStoneBrick,
@@ -159,7 +158,7 @@ public class ItemsRegistry{
     leatherGloves, ironGloves, goldenGloves, diamondGloves, netheriteGloves,
     voidCrystal, amberTotem, amberWinglet, amberGazer, emeraldTotem, emeraldWinglet, emeraldGazer, amethystTotem, amethystWinglet, amethystGazer, rubyTotem, rubyWinglet, rubyGazer,
     theFallenCollectorCrown, brokenMonocle, monocle, jewelryBag, pickNecklace,
-    bandage, devilHeart, harmonyHeart, medicatedDevilHeart, medicatedHarmonyHeart, elementalCharm,
+    bandage, harmonyHeart, depthHeart, devilHeart, nihiltiyHeart, medicatedHarmonyHeart, medicatedDepthHeart, medicatedDevilHeart, medicatedNihilityHeart, elementalHeart, elementalCharm,
     skeletalVambrace, magmaticVambrace, magmaticGauntlet,
     natureGolemCore, riverGolemCore, magmaticGolemCore, elementalGolemCore,
 
@@ -182,7 +181,7 @@ public class ItemsRegistry{
     draugrShield, bronzeShield, natureShield, aquariusShield, infernalShield, voidShield, phantasmShield, crimtaneShield, spiderShield, pyratiteShield, crabBuckler, wickedShield,
 
     // spawn eggs
-    pumpkinContract, goblin, firron, pixie, entMob, natureGolem, dryador, riverGolem, kingCrab, draugr, swampWanderer, scourge, maggot, sorcerer, necromancer, undead, magmaticGolem, devil, troll, shadeSpider, scavenger, scorpion, corruptedTroll, corrupted, fleshSentinel, wickedCrystal, crystal, mannequin;
+    pumpkinContract, goblin, firron, pixie, entMob, natureGolem, dryador, riverGolem, kingCrab, draugr, swampWanderer, scourge, maggot, sorcerer, necromancer, undead, magmaticGolem, devil, warmonger, warper, troll, shadeSpider, scavenger, scorchling, scorcher, scorpion, corruptedTroll, corrupted, fleshSentinel, wickedCrystal, crystal, mannequin;
 
     public static void load(IEventBus eventBus){
         blackGoldHelmet = registerItem("black_gold_helmet", () -> new PercentageArmorItem(ArmorRegistry.BLACK_GOLD.material(), Type.HELMET, new Properties().durability(Type.HELMET.getDurability(55))));
@@ -312,6 +311,7 @@ public class ItemsRegistry{
         infernalCore = registerItem("infernal_core", () -> new CoreItem(ParticleRegistry.SPHERE, new Item.Properties().fireResistant().rarity(RarityRegistry.INFERNAL), 1, Pal.infernalBright, Pal.magmatic, "infernal_core"));
         voidCore = registerItem("void_core", () -> new CoreItem(ParticleRegistry.SPHERE, new Item.Properties().fireResistant().rarity(RarityRegistry.VOID), 1, Pal.softMagenta, Pal.softMagenta, "void_core"));
         unstableCore = registerItem("unstable_core", () -> new UnstableCore(ParticleRegistry.SPHERE, new Item.Properties().fireResistant().rarity(RarityRegistry.ELEMENTAL), "unstable_core"));
+        cleansingOrb = registerItem("cleansing_orb");
 
         valoriaPortalFrameShard = registerItem("valoria_portal_frame_shard");
         blackGoldUpgrade = registerItem("black_gold_upgrade_smithing_template", () -> new ElementalSmithingTemplateItem(new Item.Properties()));
@@ -943,7 +943,7 @@ public class ItemsRegistry{
         emptyTotem = registerItem("empty_totem", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
         emptyWinglet = registerItem("empty_winglet", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
 
-        voidCrystal = registerItem("void_crystal", () -> new VoidCrystalItem.Builder(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)).put(Attributes.MAX_HEALTH, -4).put(AttributeReg.NIHILITY_RESISTANCE, 25).build());
+        voidCrystal = registerItem("void_crystal", () -> new VoidCrystalItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
         nihilityMonitor = registerItem("nihility_monitor", () -> new NihilityMonitorItem(new Item.Properties().stacksTo(1).rarity(RarityRegistry.VOID)));
         respirator = registerItem("respirator", () -> new RespiratorItem(new Item.Properties().stacksTo(1).durability(300).rarity(RarityRegistry.VOID)));
         gasMask = registerItem("gas_mask", () -> new GasMaskItem(new Item.Properties().stacksTo(1).durability(1200).rarity(RarityRegistry.VOID)));
@@ -984,29 +984,23 @@ public class ItemsRegistry{
         jewelryBag = registerItem("jewelry_bag", () -> new JewelryBagItem(new Item.Properties().stacksTo(1)));
 
         bandage = registerItem("bandage", () -> new ValoriaCurioItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
-        devilHeart = registerItem("devil_heart", () -> new TimedMagmaImmunityItem(10, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
-        harmonyHeart = registerItem("harmony_heart", () -> new ValoriaCurioItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
-        medicatedDevilHeart = registerItem("medicated_devil_heart", () -> new TimedMagmaImmunityItem(10, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
-        medicatedHarmonyHeart = registerItem("medicated_harmony_heart", () -> new ValoriaCurioItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+        harmonyHeart = registerItem("harmony_heart", () -> new ValoriaCurioItem(new Item.Properties().stacksTo(1).rarity(RarityRegistry.NATURE)));
+        depthHeart = registerItem("depth_heart", () -> new ValoriaCurioItem(new Item.Properties().stacksTo(1).rarity(RarityRegistry.AQUARIUS)));
+        devilHeart = registerItem("devil_heart", () -> new TimedMagmaImmunityItem(10, new Item.Properties().stacksTo(1).rarity(RarityRegistry.INFERNAL)));
+        nihiltiyHeart = registerItem("nihility_heart", () -> new NihilityHeartItem(new Item.Properties().stacksTo(1).rarity(RarityRegistry.VOID)));
+        medicatedHarmonyHeart = registerItem("medicated_harmony_heart", () -> new ValoriaCurioItem(new Item.Properties().stacksTo(1).rarity(RarityRegistry.NATURE)));
+        medicatedDepthHeart = registerItem("medicated_depth_heart", () -> new ValoriaCurioItem(new Item.Properties().stacksTo(1).rarity(RarityRegistry.AQUARIUS)));
+        medicatedDevilHeart = registerItem("medicated_devil_heart", () -> new TimedMagmaImmunityItem(10, new Item.Properties().stacksTo(1).rarity(RarityRegistry.INFERNAL)));
+        medicatedNihilityHeart = registerItem("medicated_nihility_heart", () -> new NihilityHeartItem(new Item.Properties().stacksTo(1).rarity(RarityRegistry.VOID)));
         elementalCharm = registerItem("elemental_charm", () -> new TimedMagmaImmunityItem(10, new Item.Properties().stacksTo(1).rarity(RarityRegistry.ELEMENTAL)));
-        natureGolemCore = registerItem("nature_golem_core", () -> new GolemCoreItem(
-                GolemCoreItem.Type.NATURE,
-                new Item.Properties().stacksTo(1).rarity(RarityRegistry.NATURE)
-        ));
-        riverGolemCore = registerItem("river_golem_core", () -> new GolemCoreItem(
-                GolemCoreItem.Type.RIVER,
-                new Item.Properties().stacksTo(1).rarity(RarityRegistry.AQUARIUS)
-        ));
-        magmaticGolemCore = registerItem("magmatic_golem_core", () -> new GolemCoreItem(
-                GolemCoreItem.Type.MAGMATIC,
-                new Item.Properties().stacksTo(1).fireResistant().rarity(RarityRegistry.INFERNAL)
-        ));
-        elementalGolemCore = registerItem("elemental_golem_core", () -> new GolemCoreItem(
-                GolemCoreItem.Type.ELEMENTAL,
-                new Item.Properties().stacksTo(1).fireResistant().rarity(RarityRegistry.ELEMENTAL)
-        ));
+        elementalHeart = registerItem("elemental_heart", () -> new ElementalHeartItem(25, new Item.Properties().stacksTo(1).rarity(RarityRegistry.ELEMENTAL)));
 
-        pixiePet = registerItem("pixie_pet", () -> new PixiePetItem(new Item.Properties().stacksTo(1).rarity(Rarity.COMMON)));
+        natureGolemCore = registerItem("nature_golem_core", () -> new GolemCoreItem(GolemCoreItem.Type.NATURE, new Item.Properties().stacksTo(1).rarity(RarityRegistry.NATURE)));
+        riverGolemCore = registerItem("river_golem_core", () -> new GolemCoreItem(GolemCoreItem.Type.RIVER, new Item.Properties().stacksTo(1).rarity(RarityRegistry.AQUARIUS)));
+        magmaticGolemCore = registerItem("magmatic_golem_core", () -> new GolemCoreItem(GolemCoreItem.Type.MAGMATIC, new Item.Properties().stacksTo(1).fireResistant().rarity(RarityRegistry.INFERNAL)));
+        elementalGolemCore = registerItem("elemental_golem_core", () -> new GolemCoreItem(GolemCoreItem.Type.ELEMENTAL, new Item.Properties().stacksTo(1).fireResistant().rarity(RarityRegistry.ELEMENTAL)));
+
+        //pixiePet = registerItem("pixie_pet", () -> new PixiePetItem(new Item.Properties().stacksTo(1).rarity(Rarity.COMMON)));
 
         lithicRune = registerItem("lithic_rune", () -> new EmptyRuneItem(new Item.Properties().stacksTo(16).rarity(Rarity.COMMON)));
         lithicRuneVision = registerItem("lithic_rune_of_vision", () -> new CurioVision(new Item.Properties().stacksTo(1).rarity(Rarity.COMMON),  1200));
@@ -1090,11 +1084,11 @@ public class ItemsRegistry{
         pumpkinContract = registerItem("pumpkin_contract", () -> new TexturedSpawnEggItem(EntityTypeRegistry.HAUNTED_MERCHANT, new Item.Properties()));
         mannequin = registerItem("mannequin_spawn_egg", () -> new MannequinSpawnItem(new Item.Properties()));
         goblin = registerItem("goblin_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.GOBLIN, Col.hexToDecimal("185b36"), Col.hexToDecimal("6BB447"), new Item.Properties()));
-        swampWanderer = registerItem("swamp_wanderer_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.SWAMP_WANDERER, Col.hexToDecimal("4d5030"), Col.hexToDecimal("b8b377"), new Item.Properties()));
+        swampWanderer = registerItem("swamp_wanderer_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.SWAMP_WANDERER, Col.hexToDecimal("3c4524"), Col.hexToDecimal("d8cf4c"), new Item.Properties()));
         scourge = registerItem("scourge_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.SCOURGE, Col.hexToDecimal("5D5F36"), Col.hexToDecimal("bdae86"), new Item.Properties()));
-        maggot = registerItem("maggot_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.MAGGOT, Col.hexToDecimal("6F5B45"), Col.hexToDecimal("e3d0cc"), new Item.Properties()));
-        troll = registerItem("troll_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.TROLL, Col.hexToDecimal("232b3a"), Col.hexToDecimal("43596a"), new Item.Properties()));
-        draugr = registerItem("draugr_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.DRAUGR, Col.hexToDecimal("61523f"), Col.hexToDecimal("beb4aa"), new Item.Properties()));
+        maggot = registerItem("maggot_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.MAGGOT, Col.hexToDecimal("e3d0cc"), Col.hexToDecimal("8c736b"), new Item.Properties()));
+        troll = registerItem("troll_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.TROLL, Col.hexToDecimal("232b3a"), Col.hexToDecimal("6e6155"), new Item.Properties()));
+        draugr = registerItem("draugr_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.DRAUGR, Col.hexToDecimal("4f463a"), Col.hexToDecimal("d6b256"), new Item.Properties()));
         sorcerer = registerItem("sorcerer_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.SORCERER, Col.hexToDecimal("6e4e3f"), Col.hexToDecimal("e09f59"), new Item.Properties()));
         undead = registerItem("undead_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.UNDEAD, Col.hexToDecimal("7d7266"), Col.hexToDecimal("d6d0c9"), new Item.Properties()));
         necromancer = registerItem("necromancer_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.NECROMANCER, Col.hexToDecimal("4b4857"), Col.hexToDecimal("958fb7"), new Item.Properties()));
@@ -1104,14 +1098,18 @@ public class ItemsRegistry{
         pixie = registerItem("pixie_spawn_egg", () -> new TexturedSpawnEggItem(EntityTypeRegistry.PIXIE, new Item.Properties()));
         dryador = registerItem("dryador_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.DRYADOR, Col.hexToDecimal("5f4a2b"), Col.hexToDecimal("7ede3d"), new Item.Properties()));
         kingCrab = registerItem("king_crab_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.KING_CRAB, Col.hexToDecimal("c82613"), Col.hexToDecimal("7a464b"), new Item.Properties()));
-        magmaticGolem = registerItem("magmatic_golem_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.MAGMATIC_GOLEM, Col.hexToDecimal("ffe568"), Col.hexToDecimal("643431"), new Item.Properties()));
+        magmaticGolem = registerItem("magmatic_golem_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.MAGMATIC_GOLEM, Col.hexToDecimal("643431"), Col.hexToDecimal("ff9424"), new Item.Properties()));
         devil = registerItem("devil_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.DEVIL, Col.hexToDecimal("b64841"), Col.hexToDecimal("3a3b62"), new Item.Properties()));
+        warmonger = registerItem("warmonger_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.WARMONGER, Col.hexToDecimal("861f24"), Col.hexToDecimal("b89c68"), new Item.Properties()));
+        warper = registerItem("warper_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.WARPER, Col.hexToDecimal("1c1626"), Col.hexToDecimal("b34dff"), new Item.Properties()));
         firron = registerItem("firron_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.FIRRON, Col.hexToDecimal("993131"), Col.hexToDecimal("fbf236"), new Item.Properties()));
         wickedCrystal = registerItem("wicked_crystal_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.WICKED_CRYSTAL, Col.hexToDecimal("562a8a"), Col.hexToDecimal("ff62f8"), new Item.Properties()));
         crystal = registerItem("crystal_spawn_egg", () -> new TexturedSpawnEggItem(EntityTypeRegistry.CRYSTAL, new Item.Properties()));
         shadeSpider = registerItem("shadewood_spider_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.SHADEWOOD_SPIDER, Col.hexToDecimal("373C53"), Col.hexToDecimal("6EABB7"), new Item.Properties()));
-        scavenger = registerItem("scavenger_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.SCAVENGER, Col.hexToDecimal("88896d"), Col.hexToDecimal("74608f"), new Item.Properties()));
-        scorpion = registerItem("wicked_scorpion_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.WICKED_SCORPION, Col.hexToDecimal("29282b"), Col.hexToDecimal("74608f"), new Item.Properties()));
+        scavenger = registerItem("scavenger_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.SCAVENGER, Col.hexToDecimal("726d5c"), Col.hexToDecimal("3a3240"), new Item.Properties()));
+        scorchling = registerItem("scorchling_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.SCORCHLING, Col.hexToDecimal("1d181a"), Col.hexToDecimal("ff8c1a"), new Item.Properties()));
+        scorcher = registerItem("scorcher_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.SCORCHER, Col.hexToDecimal("2f3344"), Col.hexToDecimal("f79721"), new Item.Properties()));
+        scorpion = registerItem("wicked_scorpion_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.WICKED_SCORPION, Col.hexToDecimal("29282b"), Col.hexToDecimal("9438a7"), new Item.Properties()));
         corruptedTroll = registerItem("corrupted_troll_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.CORRUPTED_TROLL, Col.hexToDecimal("41273E"), Col.hexToDecimal("884f72"), new Item.Properties()));
         corrupted = registerItem("corrupted_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.CORRUPTED, Col.hexToDecimal("b32b17"), Col.hexToDecimal("560000"), new Item.Properties()));
         fleshSentinel = registerItem("flesh_sentinel_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.FLESH_SENTINEL, Col.hexToDecimal("720706"), Col.hexToDecimal("ffc650"), new Item.Properties()));

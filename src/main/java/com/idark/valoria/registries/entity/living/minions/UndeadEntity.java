@@ -68,12 +68,12 @@ public class UndeadEntity extends AbstractMinionEntity{
     protected void registerGoals(){
         super.registerGoals();
         this.targetSelector.addGoal(0, new FocusOwnerTargetGoal(this));
-        this.targetSelector.addGoal(1, new FollowOwnerGoal(this, 1, 28, 6, true));
         this.targetSelector.addGoal(0, new CopyOwnerTargetGoal(this));
         this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, Player.class, true));
         this.goalSelector.addGoal(0, new UndeadEntityRandomMoveGoal());
         this.goalSelector.addGoal(1, new UndeadEntity.UndeadChargeAttackGoal());
-        this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Mob.class, 8.0F));
+        this.goalSelector.addGoal(2, new FollowOwnerGoal(this, 1, 28, 6, true));
+        this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Mob.class, 8.0F));
         this.targetSelector.addGoal(1, (new HurtByTargetGoal(this, NecromancerEntity.class)).setAlertOthers());
     }
 

@@ -32,6 +32,11 @@ public class RushAttack extends AttackInstance{
     }
 
     @Override
+    public boolean isFinished() {
+        return !this.entity.isRushing();
+    }
+
+    @Override
     public void start(AttackSystemMob systemMob){
         super.start(systemMob);
         mob.setAggressive(true);

@@ -126,7 +126,7 @@ public abstract class CoreStateGen extends BlockStateProvider {
     public void tintedPlantBlock(Block block) {
         ModelFile model = models().singleTexture(name(block), mcLoc("block/tinted_cross"), "cross", blockTexture(block)).renderType("cutout");
         getVariantBuilder(block).partialState().addModels(new ConfiguredModel(model));
-        simpleBlockItem(block, model);
+        simpleItem(block, blockTexture(block));
     }
 
     public void plantBlock(DeferredHolder<Block, Block> blockRegistryObject) {

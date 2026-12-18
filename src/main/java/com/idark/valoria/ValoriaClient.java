@@ -248,6 +248,8 @@ public class ValoriaClient{
             event.registerEntityRenderer(EntityTypeRegistry.LOCATOR.get(), ThrownItemRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.CLAW.get(), ClawRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.SCAVENGER.get(), ScavengerRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.SCORCHLING.get(), ScorchlingRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.SCORCHER.get(), ScorcherRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.WICKED_SCORPION.get(), WickedScorpionRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.ACID_SPIT.get(), AcidSpitRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.CORRUPTED.get(), CorruptedRenderer::new);
@@ -278,6 +280,8 @@ public class ValoriaClient{
             event.registerEntityRenderer(EntityTypeRegistry.SPEAR.get(), ThrownSpearRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.SHADEWOOD_SPIDER.get(), ShadewoodSpiderRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.DEVIL.get(), DevilRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.WARMONGER.get(), WarmongerRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.WARPER.get(), WarperRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.TROLL.get(), m -> new TrollRenderer(m, false));
             event.registerEntityRenderer(EntityTypeRegistry.CORRUPTED_TROLL.get(), m -> new TrollRenderer(m, true));
             event.registerEntityRenderer(EntityTypeRegistry.SORCERER.get(), SorcererRenderer::new);
@@ -290,6 +294,7 @@ public class ValoriaClient{
             event.registerEntityRenderer(EntityTypeRegistry.PYRATITE_SHARD.get(), PyratiteShardRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.ENT.get(), EntRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.LASER.get(), LaserRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.SPARK.get(), SparkProjectileRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.MAGGOT.get(), MaggotRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.DRYADOR.get(), DryadorRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.ACORN.get(), AcornRenderer::new);

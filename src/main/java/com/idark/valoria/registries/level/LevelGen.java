@@ -4,6 +4,7 @@ import com.idark.valoria.*;
 import com.idark.valoria.registries.level.configurations.*;
 import com.idark.valoria.registries.level.feature.*;
 import com.idark.valoria.registries.level.modifier.*;
+import com.idark.valoria.registries.level.tree.*;
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
 import net.minecraft.core.*;
@@ -15,6 +16,8 @@ import net.minecraft.world.level.dimension.*;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.*;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.*;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.*;
 import net.minecraft.world.level.levelgen.placement.*;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.neoforged.bus.api.*;
@@ -26,11 +29,20 @@ import java.util.*;
 public class LevelGen{
     public static void init(IEventBus eventBus){
         FEATURES.register(eventBus);
+        TRUNK_PLACERS.register(eventBus);
+        FOLIAGE_PLACERS.register(eventBus);
         BIOME_MODIFIER_SERIALIZERS.register(eventBus);
         PLACEMENT_MODIFIERS.register(eventBus);
     }
 
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, Valoria.ID);
+    public static final DeferredRegister<TrunkPlacerType<?>> TRUNK_PLACERS = DeferredRegister.create(Registries.TRUNK_PLACER_TYPE, Valoria.ID);
+    public static final DeferredRegister<FoliagePlacerType<?>> FOLIAGE_PLACERS = DeferredRegister.create(Registries.FOLIAGE_PLACER_TYPE, Valoria.ID);
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<EldritchTrunkPlacer>> ELDRITCH_TRUNK_PLACER = TRUNK_PLACERS.register("eldritch_trunk_placer", () -> new TrunkPlacerType<>(EldritchTrunkPlacer.CODEC));
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<DreadTrunkPlacer>> DREAD_TRUNK_PLACER = TRUNK_PLACERS.register("dread_trunk_placer", () -> new TrunkPlacerType<>(DreadTrunkPlacer.CODEC));
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<ShadeTrunkPlacer>> SHADE_TRUNK_PLACER = TRUNK_PLACERS.register("shade_trunk_placer", () -> new TrunkPlacerType<>(ShadeTrunkPlacer.CODEC));
+    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<EldritchFoliagePlacer>> ELDRITCH_FOLIAGE_PLACER = FOLIAGE_PLACERS.register("eldritch_foliage_placer", () -> new FoliagePlacerType<>(EldritchFoliagePlacer.CODEC));
+    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<ShadeFoliagePlacer>> SHADE_FOLIAGE_PLACER = FOLIAGE_PLACERS.register("shade_foliage_placer", () -> new FoliagePlacerType<>(ShadeFoliagePlacer.CODEC));
     public static DeferredRegister<MapCodec<? extends BiomeModifier>> BIOME_MODIFIER_SERIALIZERS = DeferredRegister.create(NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, Valoria.ID);
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_MODIFIERS = DeferredRegister.create(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE.key(), Valoria.ID);
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<BiomeTagFilter>> BIOME_TAG = PLACEMENT_MODIFIERS.register("biome_tag", () -> typeConvert(BiomeTagFilter.CODEC));
@@ -57,8 +69,8 @@ public class LevelGen{
     public static ResourceKey<ConfiguredFeature<?, ?>> FANCY_SHADEWOOD_TREE = registerKey(Registries.CONFIGURED_FEATURE, "fancy_shade_tree");
     public static ResourceKey<ConfiguredFeature<?, ?>> ELDRITCH_TREE = registerKey(Registries.CONFIGURED_FEATURE, "eldritch_tree");
     public static ResourceKey<ConfiguredFeature<?, ?>> FANCY_ELDRITCH_TREE = registerKey(Registries.CONFIGURED_FEATURE, "fancy_eldritch_tree");
-    public static ResourceKey<ConfiguredFeature<?, ?>> DREADWOOD_TREE = registerKey(Registries.CONFIGURED_FEATURE, "dreadwood_tree");
-    public static ResourceKey<ConfiguredFeature<?, ?>> FANCY_DREADWOOD_TREE = registerKey(Registries.CONFIGURED_FEATURE, "fancy_dreadwood_tree");
+    public static ResourceKey<ConfiguredFeature<?, ?>> DREADWOOD_TREE = registerKey(Registries.CONFIGURED_FEATURE, "dread_tree");
+    public static ResourceKey<ConfiguredFeature<?, ?>> FANCY_DREADWOOD_TREE = registerKey(Registries.CONFIGURED_FEATURE, "fancy_dread_tree");
 
     public static final ResourceKey<LevelStem> VALORIA = registerKey(Registries.LEVEL_STEM, "the_valoria");
     public static final ResourceKey<Level> VALORIA_KEY = registerKey(Registries.DIMENSION, "the_valoria");
@@ -81,6 +93,7 @@ public class LevelGen{
     public static final ResourceKey<Structure> CRYPT = registerKey(Registries.STRUCTURE, "crypt");
     public static final ResourceKey<Structure> NECROMANCER_CRYPT = registerKey(Registries.STRUCTURE, "necromancer_crypt");
     public static final ResourceKey<Structure> VALORIA_FORTRESS = registerKey(Registries.STRUCTURE, "fortress");
+    public static final ResourceKey<Structure> MAGMATIC_HALLS = registerKey(Registries.STRUCTURE, "magmatic_halls");
 
     public static DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<AddFeaturesByFilterBiomeModifier>> ADD_FEATURES_BY_FILTER = BIOME_MODIFIER_SERIALIZERS.register("add_features_by_filter", () ->
             RecordCodecBuilder.mapCodec(builder -> builder.group(

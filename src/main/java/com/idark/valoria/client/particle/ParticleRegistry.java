@@ -25,6 +25,7 @@ public class ParticleRegistry{
     public static DeferredHolder<ParticleType<?>, GenericParticleType> SMASH_CIRCLE = PARTICLES.register("smash_circle", FlatGenericParticleType::new);
     public static DeferredHolder<ParticleType<?>, GenericParticleType> INWARD_CIRCLE = PARTICLES.register("inward_circle", FlatGenericParticleType::new);
     public static DeferredHolder<ParticleType<?>, GenericParticleType> CRUSHED_GROUND = PARTICLES.register("crushed_ground", FlatGenericParticleType::new);
+    public static DeferredHolder<ParticleType<?>, GenericParticleType> SOUL_TRAIL = PARTICLES.register("soul_trail", GenericParticleType::new);
 
     public static DeferredHolder<ParticleType<?>, GenericParticleType> TRANSFORM_PARTICLE = PARTICLES.register("transform", GenericParticleType::new);
     public static DeferredHolder<ParticleType<?>, LeavesParticleType> SHADEWOOD_LEAF_PARTICLE = PARTICLES.register("shade_leaf", LeavesParticleType::new);
@@ -39,6 +40,7 @@ public class ParticleRegistry{
         event.registerSpriteSet(ParticleRegistry.DUST.get(), GenericParticleType.Factory::new);
         event.registerSpriteSet(ParticleRegistry.SMOKE.get(), GenericParticleType.Factory::new);
         event.registerSpriteSet(ParticleRegistry.SPHERE.get(), GenericParticleType.Factory::new);
+        event.registerSpriteSet(ParticleRegistry.SOUL_TRAIL.get(), GenericParticleType.Factory::new);
         event.registerSpriteSet(ParticleRegistry.TRANSFORM_PARTICLE.get(), GenericParticleType.Factory::new);
         event.registerSpriteSet(ParticleRegistry.SHADEWOOD_LEAF_PARTICLE.get(), LeavesParticleType.Factory::new);
         event.registerSpriteSet(ParticleRegistry.CHOMP.get(), ChompParticle.Factory::new);
