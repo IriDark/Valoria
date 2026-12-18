@@ -4,11 +4,13 @@ import com.idark.valoria.registries.entity.ai.goals.*;
 import com.mojang.logging.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.*;
+import net.minecraft.nbt.*;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
 import net.minecraft.util.*;
+import net.minecraft.world.*;
 import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.*;
@@ -23,6 +25,7 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.gameevent.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.*;
+import org.jetbrains.annotations.*;
 import pro.komaru.tridot.api.entity.ai.goals.*;
 
 public class ScourgeEntity extends SwampWandererEntity{
@@ -71,7 +74,19 @@ public class ScourgeEntity extends SwampWandererEntity{
         if(pId == 4){
             this.attackAnimationState.start(this.tickCount);
         }
+
         super.handleEntityEvent(pId);
+    }
+
+    @Override
+    public boolean isBaby(){
+        return false;
+    }
+
+    @Override
+    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData){
+        this.setBaby(false); // prevent jockeys
+        return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData);
     }
 
     protected void addBehaviourGoals(){

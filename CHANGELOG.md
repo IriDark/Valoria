@@ -89,8 +89,11 @@
 - Buffed Devils, changed health from 35 to 40
 - Nerfed Firron movement speed
 - Buffed Firron health from 1250 to 1500
+- Adjusted Scourge hitbox
 
 # **Fixed**
+- Fixed Scourge can be spawned as a jockey riding a Chicken
+- Fixed Scourge crashing the game when damaged
 - Fixed Double Nether Plants generation
 - Fixed Packet hack in Firron Triple Sweep Attack
 - Fixed Corrupted Well generation

@@ -18,7 +18,7 @@ import pro.komaru.tridot.common.registry.entity.misc.*;
 
 public class EntityTypeRegistry{
     public static DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, Valoria.ID);
-    public static final DeferredHolder<EntityType<?>, EntityType<ScourgeEntity>> SCOURGE = register("scourge", EntityType.Builder.of(ScourgeEntity::new, MobCategory.MONSTER).sized(0.6f, 1.95f).clientTrackingRange(8));
+    public static final DeferredHolder<EntityType<?>, EntityType<ScourgeEntity>> SCOURGE = register("scourge", EntityType.Builder.of(ScourgeEntity::new, MobCategory.MONSTER).sized(0.6f, 1.55f).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<SwampWandererEntity>> SWAMP_WANDERER = register("swamp_wanderer", EntityType.Builder.of(SwampWandererEntity::new, MobCategory.MONSTER).sized(0.6f, 1.95f).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Goblin>> GOBLIN = register("goblin", EntityType.Builder.of(Goblin::new, MobCategory.CREATURE).sized(0.6f, 1.25f).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Devil>> DEVIL = register("devil", EntityType.Builder.of(Devil::new, MobCategory.MONSTER).fireImmune().sized(0.6f, 2.0f).clientTrackingRange(8));
