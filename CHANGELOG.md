@@ -115,6 +115,10 @@
 - Fixed Laser projectile losing its damage value on chunk unload or world reload
 - Fixed Spell projectile losing its ignite state, fire duration, and client-synced color on chunk unload or world reload
 
+## 1.21.1 Specific
+# **Fixed**
+- Fixed accessories crashing on break
+
 # 1.1.3
 **Requires Tridot 1.1.3 - 1.1.5**
 
