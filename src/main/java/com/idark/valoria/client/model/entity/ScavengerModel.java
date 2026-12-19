@@ -37,5 +37,23 @@ public class ScavengerModel extends GeoModel<Scavenger> {
                 head.setRotY(head.getRotY() + entityData.netHeadYaw() * Mth.DEG_TO_RAD);
             }
         }
+
+        boolean saddled = animatable.isSaddled();
+        boolean ridden = saddled && animatable.isVehicle();
+
+        setBoneHidden("saddle", !saddled);
+        setBoneHidden("head_saddle", !saddled);
+        setBoneHidden("left_saddle_line", !ridden);
+        setBoneHidden("right_saddle_line", !ridden);
+
+        setBoneHidden("left_chest", !animatable.hasChest());
+        setBoneHidden("right_chest", !animatable.hasChest());
+    }
+
+    private void setBoneHidden(String boneName, boolean hidden) {
+        CoreGeoBone bone = getAnimationProcessor().getBone(boneName);
+        if (bone != null) {
+            bone.setHidden(hidden);
+        }
     }
 }

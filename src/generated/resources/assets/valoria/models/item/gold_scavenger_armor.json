@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "valoria:item/gold_scavenger_armor"
+  }
+}

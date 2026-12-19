@@ -255,6 +255,7 @@ public class RecipeGen extends RecipeProvider implements IConditionBuilder {
         valoriaNetheriteSmithing(pWriter, ItemsRegistry.goldenChain.get(), RecipeCategory.MISC, ItemsRegistry.netheriteChain.get());
         valoriaNetheriteSmithing(pWriter, ItemsRegistry.diamondGloves.get(), RecipeCategory.MISC, ItemsRegistry.netheriteGloves.get());
         valoriaNetheriteSmithing(pWriter, ItemsRegistry.goldenRing.get(), RecipeCategory.MISC, ItemsRegistry.netheriteRing.get());
+        valoriaNetheriteSmithing(pWriter, ItemsRegistry.diamondScavengerArmor.get(), RecipeCategory.MISC, ItemsRegistry.netheriteScavengerArmor.get());
 
         stainedGlassPaneFromStainedGlass(pWriter, BlockRegistry.bronzeGlassPane.get(), BlockRegistry.bronzeGlass.get());
 

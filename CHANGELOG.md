@@ -90,6 +90,12 @@
 - Nerfed Firron movement speed
 - Buffed Firron health from 1250 to 1500
 - Adjusted Scourge hitbox
+- Added Leather scavenger armor
+- Added Iron scavenger armor
+- Added Golden scavenger armor
+- Added Diamond scavenger armor
+- Added Netherite scavenger armor
+- Added Scavenger taming & riding (2 players, can float)
 
 # **Fixed**
 - Fixed Scourge can be spawned as a jockey riding a Chicken
@@ -114,6 +120,7 @@
 - Fixed summon minions (`Crystal`, `Flesh Sentinel`, `Undead`) having `FollowOwnerGoal` registered in `targetSelector` instead of `goalSelector`
 - Fixed Laser projectile losing its damage value on chunk unload or world reload
 - Fixed Spell projectile losing its ignite state, fire duration, and client-synced color on chunk unload or world reload
+- Fixed Hammer texture preventing mipmap generation
 
 # 1.1.3
 **Requires Tridot 1.1.3 - 1.1.5**

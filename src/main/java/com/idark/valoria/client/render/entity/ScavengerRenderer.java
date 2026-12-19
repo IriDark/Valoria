@@ -2,6 +2,7 @@ package com.idark.valoria.client.render.entity;
 
 import com.idark.valoria.*;
 import com.idark.valoria.client.model.entity.*;
+import com.idark.valoria.client.render.layers.*;
 import com.idark.valoria.registries.entity.living.elemental.*;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.renderer.*;
@@ -15,6 +16,7 @@ public class ScavengerRenderer extends GeoEntityRenderer<Scavenger> {
     public ScavengerRenderer(EntityRendererProvider.Context context) {
         super(context, new ScavengerModel());
         this.shadowRadius = 0.75f;
+        this.addRenderLayer(new ScavengerArmorLayer(this));
     }
 
     @Override
