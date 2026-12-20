@@ -22,6 +22,7 @@ import java.util.*;
 import java.util.function.*;
 
 public class LootTableSubprovider extends BlockLootSubProvider {
+    protected static final LootItemCondition.Builder HAS_SHEARS_OR_SILK_TOUCH = HAS_SHEARS.or(HAS_SILK_TOUCH);
     public final List<Block> blocks = new ArrayList<>();
 
     public LootTableSubprovider() {
@@ -53,6 +54,15 @@ public class LootTableSubprovider extends BlockLootSubProvider {
 
     private void dropItem(Block block, ItemLike item) {
         this.add(block, ignored -> createSingleItemTable(item));
+    }
+
+    protected static LootTable.Builder createShearsOrSilkTouchOnlyDrop(ItemLike pItem) {
+        return LootTable.lootTable().withPool(
+            LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .when(HAS_SHEARS_OR_SILK_TOUCH)
+                .add(LootItem.lootTableItem(pItem))
+        );
     }
 
     protected LootTable.Builder createCrystalDrop(Block crystalBlock, ItemLike gem) {
@@ -103,9 +113,7 @@ public class LootTableSubprovider extends BlockLootSubProvider {
         BlockRegistry.shadeBranchVine.get(),
         BlockRegistry.fleshCyst.get(),
         BlockRegistry.aloe.get(),
-        BlockRegistry.soulFlower.get(),
-        BlockRegistry.violetSprout.get(),
-        BlockRegistry.violetSproutPlant.get()
+        BlockRegistry.soulFlower.get()
     );
 
     @Override
@@ -199,12 +207,13 @@ public class LootTableSubprovider extends BlockLootSubProvider {
             return LootTable.lootTable().apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 6.0F))).withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).when(ExplosionCondition.survivesExplosion()).add(LootItem.lootTableItem(ItemsRegistry.gaibRoot.get()).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER)))));
         });
 
-        this.dropItem(BlockRegistry.abyssalGlowfernPlant.get(), BlockRegistry.abyssalGlowfern.get());
-        this.dropItem(BlockRegistry.bloodVinePlant.get(), BlockRegistry.bloodVine.get());
-        this.dropItem(BlockRegistry.caveRootPlant.get(), BlockRegistry.caveRoot.get());
-        this.dropItem(BlockRegistry.glowVioletSproutPlant.get(), BlockRegistry.glowVioletSprout.get());
-        this.dropItem(BlockRegistry.driedPlant.get(), Items.STICK);
-        this.dropItem(BlockRegistry.driedRoots.get(), Items.STICK);
+        this.add(BlockRegistry.abyssalGlowfernPlant.get(), b -> createShearsOrSilkTouchOnlyDrop(BlockRegistry.abyssalGlowfern.get()));
+        this.add(BlockRegistry.bloodVinePlant.get(), b -> createShearsOrSilkTouchOnlyDrop(BlockRegistry.bloodVine.get()));
+        this.add(BlockRegistry.caveRootPlant.get(), b -> createShearsOrSilkTouchOnlyDrop(BlockRegistry.caveRoot.get()));
+        this.add(BlockRegistry.glowVioletSproutPlant.get(), b -> createShearsOrSilkTouchOnlyDrop(BlockRegistry.glowVioletSprout.get()));
+        this.add(BlockRegistry.violetSproutPlant.get(), b -> createShearsOrSilkTouchOnlyDrop(BlockRegistry.violetSprout.get()));
+        this.add(BlockRegistry.driedPlant.get(), b -> createShearsDispatchTable(b, this.applyExplosionDecay(b, LootItem.lootTableItem(Items.STICK))));
+        this.add(BlockRegistry.driedRoots.get(), b -> createShearsDispatchTable(b, this.applyExplosionDecay(b, LootItem.lootTableItem(Items.STICK))));
 
         for (RegistryObject<Block> entry : BlockRegistry.BLOCK.getEntries()) {
             Block block = entry.get();
@@ -218,7 +227,7 @@ public class LootTableSubprovider extends BlockLootSubProvider {
                 } else if (block instanceof DoorBlock door) {
                     this.add(door, b -> createDoorTable(b));
                 } else if (block instanceof LeavesBlock leaves) {
-                    this.add(leaves, b -> createSingleItemTable(b));
+                    this.add(leaves, LootTableSubprovider::createShearsOrSilkTouchOnlyDrop);
                 } else if (block instanceof FlowerPotBlock pot) {
                     if (pot.getContent() != null && pot.getContent() != Blocks.AIR) {
                         this.add(pot, b -> createPotFlowerItemTable(pot.getContent()));
@@ -226,7 +235,17 @@ public class LootTableSubprovider extends BlockLootSubProvider {
                         this.dropSelf(pot);
                     }
                 } else if (block instanceof DoublePlantBlock plant) {
-                    this.add(plant, b -> LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).when(ExplosionCondition.survivesExplosion()).add(LootItem.lootTableItem(b).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER))))));
+                    this.add(plant, b -> LootTable.lootTable().withPool(
+                        LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1.0F))
+                            .when(HAS_SHEARS_OR_SILK_TOUCH)
+                            .add(LootItem.lootTableItem(b).when(
+                                LootItemBlockStatePropertyCondition.hasBlockStateProperties(b)
+                                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER))
+                            ))
+                    ));
+                } else if ((block instanceof BushBlock && !(block instanceof SaplingBlock)) || block instanceof GrowingPlantBlock || block instanceof VineBlock) {
+                    this.add(block, LootTableSubprovider::createShearsOrSilkTouchOnlyDrop);
                 } else if (block instanceof AlchemyStationBlock station) {
                     this.add(station, b -> createSinglePropConditionTable(b, AlchemyStationBlock.PART, WorkbenchPart.BOTTOM_RIGHT));
                 } else if (block instanceof HeavyWorkbenchBlock workbench) {

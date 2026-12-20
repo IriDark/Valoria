@@ -28,4 +28,6 @@ public class ValoriaLayers{
     public static ModelResourceLocation SPHERE = new ModelResourceLocation(Valoria.ID, "elemental_sphere", "");
     public static ModelResourceLocation CYST = new ModelResourceLocation(Valoria.ID, "cyst", "");
     public static ModelLayerLocation THE_FALLEN_COLLECTOR_ARMOR_LAYER = addLayer(Valoria.ID, "the_fallen_collector_armor_layer");
+    public static final ModelLayerLocation CORRUPTED_GAR_LAYER = new ModelLayerLocation(Valoria.loc("corrupted_gar"), "main");
+    public static final ModelLayerLocation CORRUPTED_GAR_PATTERN_LAYER = new ModelLayerLocation(Valoria.loc("corrupted_gar_pattern"), "main");
 }

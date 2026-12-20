@@ -40,6 +40,7 @@ import net.minecraft.world.item.ArmorItem.*;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.*;
+import net.minecraft.world.level.material.*;
 import net.minecraft.world.phys.*;
 import net.minecraftforge.api.distmarker.*;
 import net.minecraftforge.common.*;
@@ -176,12 +177,13 @@ public class ItemsRegistry{
 
     // consumables
     healingVial, healingFlask, healingElixir, cleansingVial, cleansingFlask, cleansingElixir, clarityVial, halloweenElixir,
-    applePie, eyeChunk, taintedBerries, scavengerMeat, scavengerCookedMeat, cookedGlowVioletSprout, cookedAbyssalGlowfern, goblinMeat, cookedGoblinMeat, crabLeg, cookedCrablLeg, devilMeat, cookedDevilMeat, cup, cacaoCup, coffeeCup, teaCup, greenTeaCup, woodenCup, beerCup, rumCup, bottle, kvassBottle, wineBottle, akvavitBottle, sakeBottle, liquorBottle, rumBottle, meadBottle, cognacBottle, whiskeyBottle, cokeBottle, toxinsBottle,
+    applePie, eyeChunk, taintedBerries, scavengerMeat, scavengerCookedMeat, cookedGlowVioletSprout, cookedAbyssalGlowfern, goblinMeat, cookedGoblinMeat, crabLeg, cookedCrablLeg, devilMeat, cookedDevilMeat, corruptedGar, cookedCorruptedGar, cup, cacaoCup, coffeeCup, teaCup, greenTeaCup, woodenCup, beerCup, rumCup, bottle, kvassBottle, wineBottle, akvavitBottle, sakeBottle, liquorBottle, rumBottle, meadBottle, cognacBottle, whiskeyBottle, cokeBottle, toxinsBottle,
 
     necromancerMusicDisc,
     draugrShield, bronzeShield, natureShield, aquariusShield, infernalShield, voidShield, phantasmShield, crimtaneShield, spiderShield, pyratiteShield, crabBuckler, wickedShield,
 
     // spawn eggs
+    corruptedGarBucket,
     pumpkinContract, goblin, firron, pixie, entMob, natureGolem, dryador, riverGolem, kingCrab, draugr, swampWanderer, scourge, maggot, sorcerer, necromancer, undead, magmaticGolem, devil, warmonger, warper, troll, shadeSpider, scavenger, scorchling, scorcher, scorpion, corruptedTroll, corrupted, fleshSentinel, wickedCrystal, crystal, mannequin;
 
     public static void load(IEventBus eventBus){
@@ -1059,6 +1061,8 @@ public class ItemsRegistry{
         cookedCrablLeg = registerItem("cooked_crab_leg", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().meat().nutrition(8).saturationMod(0.4f).build())));
         devilMeat = registerItem("devil_meat", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().meat().nutrition(6).saturationMod(0.3f).effect(new MobEffectInstance(MobEffects.HUNGER, 40), 0.35f).build())));
         cookedDevilMeat = registerItem("cooked_devil_meat", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().meat().nutrition(8).saturationMod(0.6f).build())));
+        corruptedGar = registerItem("corrupted_gar", () -> new ValoriaFood(1, new Item.Properties().food(new FoodProperties.Builder().meat().nutrition(3).saturationMod(0.1f).effect(new MobEffectInstance(MobEffects.HUNGER, 40), 0.35f).build())));
+        cookedCorruptedGar = registerItem("cooked_corrupted_gar", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().meat().nutrition(8).saturationMod(0.6f).build())));
         eyeChunk = registerItem("eye_chunk", () -> new ValoriaFood(3, new Item.Properties().food(new FoodProperties.Builder().meat().effect(new MobEffectInstance(MobEffects.POISON, 100), 0.4f).effect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300), 1f).nutrition(1).saturationMod(0.1f).fast().build())));
         taintedBerries = registerItem("tainted_berries", () -> new ValoriaFood(1, new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.1f).fast().build())));
         scavengerMeat = registerItem("scavenger_meat", () -> new ValoriaFood(3, new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationMod(0.3f).fast().build())));
@@ -1088,6 +1092,8 @@ public class ItemsRegistry{
         necromancerMusicDisc = registerItem("music_disc_necromancer", () -> new RecordItem(15, SoundsRegistry.MUSIC_NECROMANCER, (new Properties()).stacksTo(1).rarity(Rarity.RARE), 1940));
 
         // spawn eggs
+        corruptedGarBucket = registerItem("corrupted_gar_bucket", () -> new MobBucketItem(EntityTypeRegistry.CORRUPTED_GAR, () -> Fluids.WATER, () -> SoundEvents.BUCKET_EMPTY_FISH, (new Item.Properties()).stacksTo(1)));
+
         pumpkinContract = registerItem("pumpkin_contract", () -> new TexturedSpawnEggItem(EntityTypeRegistry.HAUNTED_MERCHANT, new Item.Properties()));
         mannequin = registerItem("mannequin_spawn_egg", () -> new MannequinSpawnItem(new Item.Properties()));
         goblin = registerItem("goblin_spawn_egg", () -> new ForgeSpawnEggItem(EntityTypeRegistry.GOBLIN, Col.hexToDecimal("185b36"), Col.hexToDecimal("6BB447"), new Item.Properties()));

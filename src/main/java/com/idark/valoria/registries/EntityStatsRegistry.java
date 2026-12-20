@@ -3,6 +3,7 @@ package com.idark.valoria.registries;
 import com.idark.valoria.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.monster.*;
 import pro.komaru.tridot.api.entity.*;
 import pro.komaru.tridot.util.*;
@@ -58,6 +59,7 @@ public class EntityStatsRegistry{
 
     //animals - valoria
     public static AttributeSupplier SCAVENGER = register(25, 5).add(Attributes.FOLLOW_RANGE, 15).build();
+    public static AttributeSupplier CORRUPTED_GAR = AbstractFish.createAttributes().add(Attributes.MAX_HEALTH, 8.0D).add(Attributes.ATTACK_DAMAGE, 3.0D).add(Attributes.FOLLOW_RANGE, 16.0D).build();
 
     //minions - valoria
     public static AttributeSupplier FLESH_SENTINEL = registerFlying(20, 4, 0.85).add(Attributes.FOLLOW_RANGE, 8).build();

@@ -96,8 +96,8 @@ public class Scavenger extends TamableAnimal implements NeutralMob, GeoEntity, A
     public Scavenger(EntityType<? extends Scavenger> pEntityType, Level pLevel){
         super(pEntityType, pLevel);
         this.setMaxUpStep(1.0F);
-        this.setPathfindingMalus(BlockPathTypes.DAMAGE_FIRE, -1.0F);
-        this.setPathfindingMalus(BlockPathTypes.LAVA, 8.0F);
+        this.setPathfindingMalus(BlockPathTypes.LAVA, -1.0F);
+        this.setPathfindingMalus(BlockPathTypes.DAMAGE_FIRE, 8.0F);
         this.setPathfindingMalus(BlockPathTypes.DAMAGE_OTHER, 8.0F);
         this.setPathfindingMalus(BlockPathTypes.POWDER_SNOW, 8.0F);
 

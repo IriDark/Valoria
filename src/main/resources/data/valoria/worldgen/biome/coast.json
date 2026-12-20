@@ -46,7 +46,14 @@
       }
     ],
     "underground_water_creature": [],
-    "water_ambient": [],
+    "water_ambient": [
+      {
+        "type": "valoria:corrupted_gar",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 5
+      }
+    ],
     "water_creature": []
   },
   "spawn_costs": {},

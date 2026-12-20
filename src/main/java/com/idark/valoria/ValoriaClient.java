@@ -5,10 +5,12 @@ import com.idark.valoria.client.color.*;
 import com.idark.valoria.client.model.*;
 import com.idark.valoria.client.model.armor.*;
 import com.idark.valoria.client.model.curio.*;
+import com.idark.valoria.client.model.entity.fish.*;
 import com.idark.valoria.client.particle.*;
 import com.idark.valoria.client.render.*;
 import com.idark.valoria.client.render.curio.*;
 import com.idark.valoria.client.render.entity.*;
+import com.idark.valoria.client.render.entity.fish.*;
 import com.idark.valoria.client.render.item.*;
 import com.idark.valoria.client.render.tile.*;
 import com.idark.valoria.client.shaders.*;
@@ -317,6 +319,7 @@ public class ValoriaClient{
             event.registerEntityRenderer(EntityTypeRegistry.NATURE_GOLEM.get(), NatureGolemRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.RIVER_GOLEM.get(), RiverGolemRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.MAGMATIC_GOLEM.get(), MagmaticGolemRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.CORRUPTED_GAR.get(), CorruptedGarRenderer::new);
 
             // BLOCK ENTITIES
             event.registerBlockEntityRenderer(BlockEntitiesRegistry.WICKED_ALTAR.get(), (trd) -> new AltarBlockEntityRenderer());
@@ -413,6 +416,8 @@ public class ValoriaClient{
             event.registerLayerDefinition(ValoriaLayers.INFERNAL_ARMOR_OUTER, () -> LayerDefinition.create(InfernalArmorModel.addPieces(LayerDefinitions.OUTER_ARMOR_DEFORMATION), 64, 32));
             event.registerLayerDefinition(ValoriaLayers.VOID_ARMOR_INNER, () -> LayerDefinition.create(VoidArmorModel.addPieces(LayerDefinitions.INNER_ARMOR_DEFORMATION), 64, 32));
             event.registerLayerDefinition(ValoriaLayers.VOID_ARMOR_OUTER, () -> LayerDefinition.create(VoidArmorModel.addPieces(LayerDefinitions.OUTER_ARMOR_DEFORMATION), 64, 32));
+            event.registerLayerDefinition(ValoriaLayers.CORRUPTED_GAR_LAYER, CorruptedGarModel::createBodyLayer);
+            event.registerLayerDefinition(ValoriaLayers.CORRUPTED_GAR_PATTERN_LAYER, () -> CorruptedGarModel.createBodyLayer(0.008F));
         }
 
         @SubscribeEvent
