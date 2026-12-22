@@ -60,6 +60,14 @@
 - Added Corrupted Gar (`valoria:corrupted_gar`), a predatory Valoria fish that hunts other fish, featuring 5 glowing pattern variants × 16 colors (80 variations) and spawning in `ocean_wastes`, `river`, `coast`, and `void_shore`
 - Added Bucket of Corrupted Gar (`valoria:corrupted_gar_bucket`), preserving pattern and color variants
 - Added Corrupted gar food items
+- Added Leather scavenger armor
+- Added Iron scavenger armor
+- Added Golden scavenger armor
+- Added Diamond scavenger armor
+- Added Netherite scavenger armor
+- Added Scavenger taming & riding (2 players, can float)
+- Added Ash lantern
+- Added Imps
 
 # **Changed**
 - Nerfed Dryador Movement speed...
@@ -93,14 +101,7 @@
 - Nerfed Firron movement speed
 - Buffed Firron health from 1250 to 1500
 - Adjusted Scourge hitbox
-- Added Leather scavenger armor
-- Added Iron scavenger armor
-- Added Golden scavenger armor
-- Added Diamond scavenger armor
-- Added Netherite scavenger armor
-- Added Scavenger taming & riding (2 players, can float)
-- Added Ash lantern
-- Added Imps
+- Updated GeckoLib version and min required version since it's way better
 
 # **Fixed**
 - Fixed Nether plants can be set on fire
