@@ -47,7 +47,8 @@ public class EntityStatsRegistry{
 
     //monsters - nether
     public static AttributeSupplier DEVIL = register(40, 1).add(Attributes.FOLLOW_RANGE, 18).build();
-    public static AttributeSupplier WARMONGER = register(50, 6).add(Attributes.FOLLOW_RANGE, 15).build();
+    public static AttributeSupplier IMP = register(30, 4, 0.25).add(Attributes.FOLLOW_RANGE, 24).build();
+    public static AttributeSupplier WARMONGER = register(50, 6).add(Attributes.FOLLOW_RANGE, 16).build();
     public static AttributeSupplier WARPER = register(60, 3).add(Attributes.FOLLOW_RANGE, 20).build();
 
     //monsters - valoria

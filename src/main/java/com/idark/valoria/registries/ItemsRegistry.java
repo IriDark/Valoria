@@ -184,7 +184,7 @@ public class ItemsRegistry{
 
     // spawn eggs
     corruptedGarBucket,
-    pumpkinContract, goblin, firron, pixie, entMob, natureGolem, dryador, riverGolem, kingCrab, draugr, swampWanderer, scourge, maggot, sorcerer, necromancer, undead, magmaticGolem, devil, warmonger, warper, troll, shadeSpider, scavenger, scorchling, scorcher, scorpion, corruptedTroll, corrupted, fleshSentinel, wickedCrystal, crystal, mannequin;
+    pumpkinContract, goblin, firron, pixie, entMob, natureGolem, dryador, riverGolem, kingCrab, draugr, swampWanderer, scourge, maggot, sorcerer, necromancer, undead, magmaticGolem, devil, imp, warmonger, warper, troll, shadeSpider, scavenger, scorchling, scorcher, scorpion, corruptedTroll, corrupted, fleshSentinel, wickedCrystal, crystal, mannequin;
 
     public static void load(IEventBus eventBus){
         blackGoldHelmet = registerItem("black_gold_helmet", () -> new PercentageArmorItem(ArmorRegistry.BLACK_GOLD, Type.HELMET, new Properties()));
@@ -1113,6 +1113,7 @@ public class ItemsRegistry{
         kingCrab = registerItem("king_crab_spawn_egg", () -> new ForgeSpawnEggItem(EntityTypeRegistry.KING_CRAB, Col.hexToDecimal("c82613"), Col.hexToDecimal("7a464b"), new Item.Properties()));
         magmaticGolem = registerItem("magmatic_golem_spawn_egg", () -> new ForgeSpawnEggItem(EntityTypeRegistry.MAGMATIC_GOLEM, Col.hexToDecimal("643431"), Col.hexToDecimal("ff9424"), new Item.Properties()));
         devil = registerItem("devil_spawn_egg", () -> new ForgeSpawnEggItem(EntityTypeRegistry.DEVIL, Col.hexToDecimal("b64841"), Col.hexToDecimal("3a3b62"), new Item.Properties()));
+        imp = registerItem("imp_spawn_egg", () -> new ForgeSpawnEggItem(EntityTypeRegistry.IMP, Col.hexToDecimal("9e2620"), Col.hexToDecimal("ff912d"), new Item.Properties()));
         warmonger = registerItem("warmonger_spawn_egg", () -> new ForgeSpawnEggItem(EntityTypeRegistry.WARMONGER, Col.hexToDecimal("861f24"), Col.hexToDecimal("b89c68"), new Item.Properties()));
         warper = registerItem("warper_spawn_egg", () -> new ForgeSpawnEggItem(EntityTypeRegistry.WARPER, Col.hexToDecimal("1c1626"), Col.hexToDecimal("b34dff"), new Item.Properties()));
         firron = registerItem("firron_spawn_egg", () -> new ForgeSpawnEggItem(EntityTypeRegistry.FIRRON, Col.hexToDecimal("993131"), Col.hexToDecimal("fbf236"), new Item.Properties()));

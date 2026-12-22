@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "valoria:block/ash_lantern"
+    },
+    "hanging=true": {
+      "model": "valoria:block/hanging_ash_lantern"
+    }
+  }
+}

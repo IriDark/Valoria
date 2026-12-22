@@ -1,3 +1,6 @@
 {
-  "parent": "valoria:block/crypt_lantern"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "valoria:item/crypt_lantern"
+  }
 }

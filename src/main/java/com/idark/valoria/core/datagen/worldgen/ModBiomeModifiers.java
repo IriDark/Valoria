@@ -39,9 +39,13 @@ public class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_ENT = registerKey("add_spawn_ent");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_NATURE_GOLEM = registerKey("add_spawn_nature_golem");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_RIVER_GOLEM = registerKey("add_spawn_river_golem");
+    public static final ResourceKey<BiomeModifier> ADD_SPAWN_MAGMATIC_GOLEM = registerKey("add_spawn_magmatic_golem");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_SCOURGE = registerKey("add_spawn_scourge");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_SWAMP_WANDERER = registerKey("add_spawn_swamp_wanderer");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_DEVIL = registerKey("add_spawn_devil");
+    public static final ResourceKey<BiomeModifier> ADD_SPAWN_IMP = registerKey("add_spawn_imp");
+    public static final ResourceKey<BiomeModifier> ADD_SPAWN_WARMONGER = registerKey("add_spawn_warmonger");
+    public static final ResourceKey<BiomeModifier> ADD_SPAWN_WARPER = registerKey("add_spawn_warper");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_GOBLIN = registerKey("add_spawn_goblin");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_TROLL = registerKey("add_spawn_troll");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_SORCERER = registerKey("add_spawn_sorcerer");
@@ -175,7 +179,23 @@ public class ModBiomeModifiers {
         ));
         context.register(ADD_SPAWN_DEVIL, new ForgeBiomeModifiers.AddSpawnsBiomeModifier(
                 biomes.getOrThrow(BiomeTags.IS_NETHER),
-                List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.DEVIL.get(), 15, 1, 2))
+                List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.DEVIL.get(), 10, 1, 2))
+        ));
+        context.register(ADD_SPAWN_IMP, new ForgeBiomeModifiers.AddSpawnsBiomeModifier(
+                biomes.getOrThrow(BiomeTags.IS_NETHER),
+                List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.IMP.get(), 15, 2, 3))
+        ));
+        context.register(ADD_SPAWN_WARMONGER, new ForgeBiomeModifiers.AddSpawnsBiomeModifier(
+                biomes.getOrThrow(BiomeTags.IS_NETHER),
+                List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.WARMONGER.get(), 8, 1, 2))
+        ));
+        context.register(ADD_SPAWN_WARPER, new ForgeBiomeModifiers.AddSpawnsBiomeModifier(
+                biomes.getOrThrow(BiomeTags.IS_NETHER),
+                List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.WARPER.get(), 2, 1, 2))
+        ));
+        context.register(ADD_SPAWN_MAGMATIC_GOLEM, new ForgeBiomeModifiers.AddSpawnsBiomeModifier(
+                biomes.getOrThrow(BiomeTags.IS_NETHER),
+                List.of(new MobSpawnSettings.SpawnerData(EntityTypeRegistry.MAGMATIC_GOLEM.get(), 5, 1, 2))
         ));
         context.register(ADD_SPAWN_GOBLIN, new ForgeBiomeModifiers.AddSpawnsBiomeModifier(
                 biomes.getOrThrow(TagsRegistry.GOBLIN_SPAWNABLE),

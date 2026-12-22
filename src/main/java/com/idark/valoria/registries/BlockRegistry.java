@@ -56,7 +56,7 @@ public class BlockRegistry{
     dunestone, dunestoneStairs, dunestoneSlab, dunestoneWall, dunestoneBricks, dunestoneBricksStairs, dunestoneBricksSlab, dunestoneBricksWall, cutDunestone, polishedDunestone, //other varities?
     ash, ashStairs, ashSlab, ashWall, ashBricks, ashBricksStairs, ashBricksSlab, ashBricksWall, ashTiles,
     polishedAsh, polishedAshStairs, polishedAshSlab, polishedAshWall, polishedAshBricks, polishedAshBricksStairs, polishedAshBricksSlab, polishedAshBricksWall, polishedAshTiles,
-    smoothAsh, smoothAshStairs, smoothAshSlab, smoothAshWall,
+    smoothAsh, smoothAshStairs, smoothAshSlab, smoothAshWall, ashLantern,
 
     // crafting stations
     heavyWorkbench, alchemyStationTier1, alchemyStationTier2, alchemyStationTier3, alchemyStationTier4, stoneCrusher, jewelerTable, keg, soulInfuser, elementalManipulator, kiln,
@@ -307,6 +307,7 @@ public class BlockRegistry{
         smoothAshStairs = registerBlock("smooth_ash_stairs", () -> new StairBlock(() -> BlockRegistry.smoothAsh.get().defaultBlockState(), props(Blocks.STONE_BRICK_STAIRS, MapColor.COLOR_GRAY).requiresCorrectToolForDrops()));
         smoothAshSlab = registerBlock("smooth_ash_slab", () -> new SlabBlock(props(Blocks.STONE_BRICK_SLAB, MapColor.COLOR_GRAY).requiresCorrectToolForDrops()));
         smoothAshWall = registerBlock("smooth_ash_wall", () -> new WallBlock(props(Blocks.STONE_BRICK_WALL, MapColor.COLOR_GRAY).requiresCorrectToolForDrops()));
+        ashLantern = registerBlock("ash_lantern", () -> new AshLantern(BlockBehaviour.Properties.copy(Blocks.LANTERN).lightLevel(Utils.Blocks.light(12))));
 
         eyeStone = registerBlock("eye_stone", () -> new Block(props(Blocks.DEEPSLATE, MapColor.COLOR_PURPLE).requiresCorrectToolForDrops().strength(6f, 6f)));
         voidStone = registerBlock("void_stone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE).mapColor(MapColor.COLOR_PURPLE).requiresCorrectToolForDrops().strength(3f, 6f).sound(SoundsRegistry.VOID_STONE)));
@@ -601,39 +602,39 @@ public class BlockRegistry{
         pottedDriedRoots = BLOCK.register("potted_dried_roots", () -> new FlowerPotBlock(BlockRegistry.driedRoots.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
         cattail = registerBlock("cattail", () -> new TallWaterFlowerBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
         soulroot = registerBlock("soulroot", () -> new RootsBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)));
-        pottedSoulroot = BLOCK.register("potted_soulroot", () -> new FlowerPotBlock(BlockRegistry.soulroot.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
+        pottedSoulroot = BLOCK.register("potted_soulroot", () -> new FlowerPotBlock(BlockRegistry.soulroot.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_CRIMSON_ROOTS).instabreak().noOcclusion()));
         crimsonSoulroot = registerBlock("crimson_soulroot", () -> new RootsBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)));
-        pottedCrimsonSoulroot = BLOCK.register("potted_crimson_soulroot", () -> new FlowerPotBlock(BlockRegistry.crimsonSoulroot.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
+        pottedCrimsonSoulroot = BLOCK.register("potted_crimson_soulroot", () -> new FlowerPotBlock(BlockRegistry.crimsonSoulroot.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_CRIMSON_ROOTS).instabreak().noOcclusion()));
         doubleSoulroot = registerBlock("double_crimson_soulroot", () -> new TallNetherFlowerBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)));
         magmaroot = registerBlock("crimson_magmaroot", () -> new RootsBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)));
-        pottedMagmaroot = BLOCK.register("potted_crimson_magmaroot", () -> new FlowerPotBlock(BlockRegistry.magmaroot.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
-        doubleMagmaroot = registerBlock("double_crimson_magmaroot", () -> new TallNetherFlowerBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
+        pottedMagmaroot = BLOCK.register("potted_crimson_magmaroot", () -> new FlowerPotBlock(BlockRegistry.magmaroot.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_CRIMSON_ROOTS).instabreak().noOcclusion()));
+        doubleMagmaroot = registerBlock("double_crimson_magmaroot", () -> new TallNetherFlowerBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)));
         goldy = registerBlock("crimson_goldy", () -> new RootsBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)));
-        pottedGoldy = BLOCK.register("potted_crimson_goldy", () -> new FlowerPotBlock(BlockRegistry.goldy.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
-        doubleGoldy = registerBlock("double_crimson_goldy", () -> new TallNetherFlowerBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
+        pottedGoldy = BLOCK.register("potted_crimson_goldy", () -> new FlowerPotBlock(BlockRegistry.goldy.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_CRIMSON_ROOTS).instabreak().noOcclusion()));
+        doubleGoldy = registerBlock("double_crimson_goldy", () -> new TallNetherFlowerBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)));
         bloodroot = registerBlock("bloodroot", () -> new RootsBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)));
-        pottedBloodroot = BLOCK.register("potted_bloodroot", () -> new FlowerPotBlock(BlockRegistry.bloodroot.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
+        pottedBloodroot = BLOCK.register("potted_bloodroot", () -> new FlowerPotBlock(BlockRegistry.bloodroot.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_CRIMSON_ROOTS).instabreak().noOcclusion()));
         rajush = registerBlock("crimson_rajush", () -> new RootsBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)){
             protected boolean mayPlaceOn(BlockState pState, BlockGetter pLevel, BlockPos pPos){
                 return pState.is(TagsRegistry.MEAT) || pState.is(BlockTags.NYLIUM) || pState.is(Blocks.SOUL_SOIL) || super.mayPlaceOn(pState, pLevel, pPos);
             }
         });
 
-        pottedRajush = BLOCK.register("potted_crimson_rajush", () -> new FlowerPotBlock(BlockRegistry.rajush.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
+        pottedRajush = BLOCK.register("potted_crimson_rajush", () -> new FlowerPotBlock(BlockRegistry.rajush.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_CRIMSON_ROOTS).instabreak().noOcclusion()));
         falseFlower = registerBlock("falseflower", () -> new VoidFlowerBlock(() -> MobEffects.POISON, 2, BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_MAGENTA)));
-        pottedFalseflower = BLOCK.register("potted_falseflower", () -> new FlowerPotBlock(BlockRegistry.falseFlower.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
+        pottedFalseflower = BLOCK.register("potted_falseflower", () -> new FlowerPotBlock(BlockRegistry.falseFlower.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_CRIMSON_ROOTS).instabreak().noOcclusion()));
         falseFlowerSmall = registerBlock("falseflower_small", () -> new VoidFlowerBlock(() -> MobEffects.POISON, 2, BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_MAGENTA)));
-        pottedFalseflowerSmall = BLOCK.register("potted_falseflower_small", () -> new FlowerPotBlock(BlockRegistry.falseFlowerSmall.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
+        pottedFalseflowerSmall = BLOCK.register("potted_falseflower_small", () -> new FlowerPotBlock(BlockRegistry.falseFlowerSmall.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_CRIMSON_ROOTS).instabreak().noOcclusion()));
         soulFlower = registerBlock("soulflower", () -> new VoidFlowerBlock(() -> MobEffects.NIGHT_VISION, 5, BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_MAGENTA)));
-        pottedSoulFlower = BLOCK.register("potted_soulflower", () -> new FlowerPotBlock(BlockRegistry.soulFlower.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
+        pottedSoulFlower = BLOCK.register("potted_soulflower", () -> new FlowerPotBlock(BlockRegistry.soulFlower.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_CRIMSON_ROOTS).instabreak().noOcclusion()));
         voidRoots = registerBlock("void_roots", () -> new VoidRootsBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_MAGENTA)));
-        pottedVoidRoots = BLOCK.register("potted_void_roots", () -> new FlowerPotBlock(BlockRegistry.voidRoots.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
+        pottedVoidRoots = BLOCK.register("potted_void_roots", () -> new FlowerPotBlock(BlockRegistry.voidRoots.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_CRIMSON_ROOTS).instabreak().noOcclusion()));
         voidSerpents = registerBlock("void_serpents", () -> new VoidRootsBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_MAGENTA)));
-        pottedVoidSerpents = BLOCK.register("potted_void_serpents", () -> new FlowerPotBlock(BlockRegistry.voidSerpents.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
+        pottedVoidSerpents = BLOCK.register("potted_void_serpents", () -> new FlowerPotBlock(BlockRegistry.voidSerpents.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_CRIMSON_ROOTS).instabreak().noOcclusion()));
         voidvine = registerBlock("voidvine", () -> new VoidvineBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_MAGENTA)), () -> new TaintTransformBlockItem(BlockRegistry.voidvine.get(), new Item.Properties()));
-        doubleVoidvine = registerBlock("double_voidvine", () -> new TallVoidvineBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER).mapColor(MapColor.COLOR_MAGENTA)), () -> new TaintTransformBlockItem(BlockRegistry.doubleVoidvine.get(), new Item.Properties()));
-        voidthorn = registerBlock("voidthorn", () -> new VoidthornBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
-        blightedGrass = registerBlock("blighted_grass", () -> new VoidvineBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
+        doubleVoidvine = registerBlock("double_voidvine", () -> new TallVoidvineBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS).mapColor(MapColor.COLOR_MAGENTA)), () -> new TaintTransformBlockItem(BlockRegistry.doubleVoidvine.get(), new Item.Properties()));
+        voidthorn = registerBlock("voidthorn", () -> new VoidthornBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)));
+        blightedGrass = registerBlock("blighted_grass", () -> new VoidvineBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)));
         pottedBlightedGrass = BLOCK.register("potted_blighted_grass", () -> new FlowerPotBlock(BlockRegistry.blightedGrass.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
 
         pottedVoidvine = BLOCK.register("potted_voidvine", () -> new FlowerPotBlock(BlockRegistry.voidvine.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));

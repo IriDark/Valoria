@@ -294,6 +294,8 @@ public class ValoriaClient{
             event.registerEntityRenderer(EntityTypeRegistry.SPEAR.get(), ThrownSpearRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.SHADEWOOD_SPIDER.get(), ShadewoodSpiderRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.DEVIL.get(), DevilRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.IMP.get(), ImpRenderer::new);
+            event.registerEntityRenderer(EntityTypeRegistry.IMP_FIREBALL.get(), ImpFireballRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.WARMONGER.get(), WarmongerRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.WARPER.get(), WarperRenderer::new);
             event.registerEntityRenderer(EntityTypeRegistry.TROLL.get(), m -> new TrollRenderer(m, false));
