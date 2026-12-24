@@ -1846,5 +1846,15 @@
   "itemGroup.valoriaSpawnEggsModTab": "Valoria - Spawn Eggs",
   "advancements.valoria.ghostbuster.title": "Ghostbuster",
   "advancements.valoria.ghostbuster.description": "Slay a creature while holding a Soul Collector.",
-  "codex.valoria.cleansing_anchor.name": "Cleansing Anchor"
+  "codex.valoria.cleansing_anchor.name": "Cleansing Anchor",
+  "block.valoria.ash_lantern": "Ash Lantern",
+  "item.valoria.imp_spawn_egg": "Imp Spawn Egg",
+  "item.valoria.leather_scavenger_armor": "Leather Scavenger Armor",
+  "item.valoria.iron_scavenger_armor": "Iron Scavenger Armor",
+  "item.valoria.gold_scavenger_armor": "Gold Scavenger Armor",
+  "item.valoria.diamond_scavenger_armor": "Diamond Scavenger Armor",
+  "item.valoria.netherite_scavenger_armor": "Netherite Scavenger Armor",
+  "item.valoria.corrupted_gar_bucket": "Bucket of Corrupted Gar",
+  "item.valoria.corrupted_gar": "Corrupted Gar",
+  "item.valoria.cooked_corrupted_gar": "Cooked Corrupted Gar"
 }
