@@ -175,11 +175,7 @@ public class ImpFireball extends Projectile{
     protected boolean canHitEntity(Entity target){
         if(!super.canHitEntity(target)) return false;
         Entity owner = this.getOwner();
-        if(owner != null && (target == owner || target.isAlliedTo(owner) || (owner instanceof Enemy && target instanceof Enemy))){
-            return false;
-        }
-
-        return true;
+        return owner == null || (target != owner && !target.isAlliedTo(owner) && (!(owner instanceof Enemy) || !(target instanceof Enemy)));
     }
 
     @Override
@@ -209,11 +205,6 @@ public class ImpFireball extends Projectile{
             this.playSound(SoundEvents.FIRECHARGE_USE, 0.85F, 0.9F + this.random.nextFloat() * 0.2F);
             this.discard();
         }
-    }
-
-    @Override
-    public boolean isPickable(){
-        return false;
     }
 
     @Override
