@@ -17,6 +17,8 @@ public class SoundsRegistry{
     public static final RegistryObject<SoundEvent> ARRIVING = registerSound("music.valoria.arriving");
     public static final RegistryObject<SoundEvent> BLOOD_POLE = registerSound("music.valoria.blood_pole");
     public static final RegistryObject<SoundEvent> CARRION = registerSound("music.valoria.carrion");
+    public static final RegistryObject<SoundEvent> HOPE = registerSound("music.valoria.hope");
+    public static final RegistryObject<SoundEvent> HUMMING = registerSound("music.valoria.humming");
 
     public static final RegistryObject<SoundEvent> VALORIA_ADDITIONS = registerSound("ambient.valoria.additions");
     public static final RegistryObject<SoundEvent> VALORIA_MOOD = registerSound("ambient.valoria.mood");

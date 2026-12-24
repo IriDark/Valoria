@@ -1066,6 +1066,10 @@
       {
         "name": "valoria:music/old_times",
         "stream": true
+      },
+      {
+        "name": "valoria:music/hope",
+        "stream": true
       }
     ]
   },
@@ -1138,6 +1142,68 @@
       {
         "name": "valoria:music/singing_skies",
         "stream": true
+      },
+      {
+        "name": "valoria:music/hope",
+        "stream": true
+      }
+    ]
+  },
+  "music.valoria.hope": {
+    "sounds": [
+      {
+        "name": "valoria:music/hope",
+        "stream": true,
+        "weight": 2
+      },
+      {
+        "name": "valoria:music/singing_skies",
+        "stream": true
+      },
+      {
+        "name": "valoria:music/arriving",
+        "stream": true
+      },
+      {
+        "name": "valoria:music/old_times",
+        "stream": true
+      },
+      {
+        "name": "valoria:music/explore",
+        "stream": true
+      },
+      {
+        "name": "valoria:music/rising",
+        "stream": true
+      }
+    ]
+  },
+  "music.valoria.humming": {
+    "sounds": [
+      {
+        "name": "valoria:music/humming",
+        "stream": true,
+        "weight": 2
+      },
+      {
+        "name": "valoria:music/old_times",
+        "stream": true
+      },
+      {
+        "name": "valoria:music/enduring",
+        "stream": true
+      },
+      {
+        "name": "valoria:music/shaded_lands",
+        "stream": true
+      },
+      {
+        "name": "valoria:music/explore",
+        "stream": true
+      },
+      {
+        "name": "valoria:music/arriving",
+        "stream": true
       }
     ]
   },
@@ -1161,6 +1227,10 @@
       },
       {
         "name": "valoria:music/singing_skies",
+        "stream": true
+      },
+      {
+        "name": "valoria:music/humming",
         "stream": true
       }
     ]
@@ -1189,6 +1259,10 @@
       },
       {
         "name": "valoria:music/old_times",
+        "stream": true
+      },
+      {
+        "name": "valoria:music/humming",
         "stream": true
       }
     ]

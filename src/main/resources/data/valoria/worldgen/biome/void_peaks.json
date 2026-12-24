@@ -21,10 +21,10 @@
       "tick_delay": 6000
     },
     "music": {
-      "max_delay": 24000,
+      "sound": "valoria:music.valoria.rising",
       "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.overworld.stony_peaks"
+      "max_delay": 24000,
+      "replace_current_music": false
     }
   },
   "features": [
