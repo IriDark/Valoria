@@ -14,19 +14,15 @@
       "offset": 0,
       "height": {
         "type": "minecraft:uniform",
-        "value": {
-          "min_inclusive": 2,
-          "max_inclusive": 3
-        }
+        "min_inclusive": 2,
+        "max_inclusive": 3
       },
       "corner_hole_chance": 0.38,
       "hanging_strand_chance": 0.38,
       "max_strand_length": {
         "type": "minecraft:uniform",
-        "value": {
-          "min_inclusive": 2,
-          "max_inclusive": 4
-        }
+        "min_inclusive": 2,
+        "max_inclusive": 4
       }
     },
     "foliage_provider": {
@@ -56,10 +52,8 @@
       "split_chance": 1.0,
       "branch_count": {
         "type": "minecraft:uniform",
-        "value": {
-          "min_inclusive": 0,
-          "max_inclusive": 1
-        }
+        "min_inclusive": 0,
+        "max_inclusive": 1
       },
       "shelf_count": 0,
       "hook_chance": 0.65,

@@ -43,10 +43,8 @@
       "shifted_chance": 0.15,
       "spire_count": {
         "type": "minecraft:uniform",
-        "value": {
-          "min_inclusive": 3,
-          "max_inclusive": 4
-        }
+        "min_inclusive": 3,
+        "max_inclusive": 4
       },
       "root_count": 4
     },

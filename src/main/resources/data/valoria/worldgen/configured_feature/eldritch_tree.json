@@ -21,10 +21,8 @@
       "type": "valoria:eldritch_foliage_placer",
       "radius": {
         "type": "minecraft:uniform",
-        "value": {
-          "min_inclusive": 2,
-          "max_inclusive": 3
-        }
+        "min_inclusive": 2,
+        "max_inclusive": 3
       },
       "offset": 0,
       "height": 2,
@@ -32,10 +30,8 @@
       "hanging_strand_chance": 0.4,
       "max_strand_length": {
         "type": "minecraft:uniform",
-        "value": {
-          "min_inclusive": 2,
-          "max_inclusive": 4
-        }
+        "min_inclusive": 2,
+        "max_inclusive": 4
       }
     },
     "foliage_provider": {
@@ -65,25 +61,19 @@
       "split_chance": 0.0,
       "branch_count": {
         "type": "minecraft:uniform",
-        "value": {
-          "min_inclusive": 2,
-          "max_inclusive": 3
-        }
+        "min_inclusive": 2,
+        "max_inclusive": 3
       },
       "shelf_count": {
         "type": "minecraft:uniform",
-        "value": {
-          "min_inclusive": 1,
-          "max_inclusive": 2
-        }
+        "min_inclusive": 1,
+        "max_inclusive": 2
       },
       "hook_chance": 0.85,
       "root_count": {
         "type": "minecraft:uniform",
-        "value": {
-          "min_inclusive": 3,
-          "max_inclusive": 4
-        }
+        "min_inclusive": 3,
+        "max_inclusive": 4
       }
     }
   }

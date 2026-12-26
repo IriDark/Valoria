@@ -42,17 +42,13 @@
       "trunk_thickness": 2,
       "bough_count": {
         "type": "minecraft:uniform",
-        "value": {
-          "min_inclusive": 4,
-          "max_inclusive": 5
-        }
+        "min_inclusive": 4,
+        "max_inclusive": 5
       },
       "root_count": {
         "type": "minecraft:uniform",
-        "value": {
-          "min_inclusive": 4,
-          "max_inclusive": 6
-        }
+        "min_inclusive": 4,
+        "max_inclusive": 6
       }
     },
     "trunk_provider": {
