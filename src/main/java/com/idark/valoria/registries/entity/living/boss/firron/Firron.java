@@ -107,6 +107,7 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
     private record MinionPoolEntry(Supplier<EntityType<? extends Mob>> type, int maxCount, int weight) {}
     private static final List<MinionPoolEntry> MINION_POOL = List.of(
         new MinionPoolEntry(() -> EntityType.PIGLIN, 8, 50),
+        new MinionPoolEntry(EntityTypeRegistry.IMP::get, 6, 35),
         new MinionPoolEntry(EntityTypeRegistry.WARMONGER::get, 4, 30),
         new MinionPoolEntry(EntityTypeRegistry.DEVIL::get, 3, 12),
         new MinionPoolEntry(EntityTypeRegistry.WARPER::get, 2, 8)
@@ -565,11 +566,6 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
     }
 
     @Override
-    public boolean isEffectiveAi(){
-        return super.isEffectiveAi() || !this.hasSpawned() || animationTicks > 0;
-    }
-
-    @Override
     protected boolean isImmobile(){
         return super.isImmobile() || isStunned || summoning || !this.hasSpawned() || animationTicks > 0;
     }
@@ -963,7 +959,7 @@ public class Firron extends Monster implements Enemy, BossEntity, Allied, Attack
 
     @Override
     public int getMaxSpawnAnimationTicks() {
-        return 120;
+        return 80;
     }
 
     @Override

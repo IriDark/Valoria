@@ -48,8 +48,8 @@ public class Imp extends PathfinderMob implements GeoEntity, AttackSystemMob, En
         this.setPathfindingMalus(PathType.DAMAGE_FIRE, 0.0F);
         this.xpReward = 10;
 
-        this.getAttackSelector().addAttack(new ImpClawAttack(this, 1.1F, 2.0F, 19, 40, 25));
-        this.getAttackSelector().addAttack(new ImpDoubleClawAttack(this, 1.1F, 2.0F, 22, 50, 50));
+        this.getAttackSelector().addAttack(new ImpClawAttack(this, 1.1F, 2.35F, 19, 40, 25));
+        this.getAttackSelector().addAttack(new ImpDoubleClawAttack(this, 1.1F, 2.35F, 22, 50, 50));
         this.getAttackSelector().addAttack(new ImpTailPierceAttack(this, 1.1F, 4.0F, 11, 40, 120));
         this.getAttackSelector().addAttack(new ImpFireballAttack(this, 7.0F, 16.0F, 45, 25, 130));
     }

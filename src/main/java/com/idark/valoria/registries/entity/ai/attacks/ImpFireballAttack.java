@@ -14,7 +14,7 @@ import software.bernie.geckolib.animatable.*;
 
 public class ImpFireballAttack extends AttackInstance{
     private static final int SPAWN_TICK = 10;
-    private static final float MIN_RANGE = 2.25F;
+    private static final float MIN_RANGE = 4F;
 
     private final float damage;
     private int elapsedTicks = 0;
@@ -54,8 +54,7 @@ public class ImpFireballAttack extends AttackInstance{
     public boolean canUse(LivingEntity target){
         if(target == null || !target.isAlive()) return false;
         double distSqr = mob.distanceToSqr(target);
-        boolean isCurrent = mob instanceof AttackSystemMob asm && asm.getActiveAttack() == this;
-        if(isCurrent){
+        if(mob instanceof AttackSystemMob asm && asm.getActiveAttack() == this){
             return distSqr <= (range + 4.0F) * (range + 4.0F);
         }
 
