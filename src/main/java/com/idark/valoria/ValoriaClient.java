@@ -219,6 +219,7 @@ public class ValoriaClient{
             event.register((stack, tintIndex) -> FastColor.ARGB32.opaque(11301619), BlockRegistry.voidGrass.get(), BlockRegistry.voidTaint.get(), BlockRegistry.voidRoots.get());
             event.register((p_92708_, p_92709_) -> p_92709_ > 0 ? -1 : DyedItemColor.getOrDefault(p_92708_, DyedItemColor.LEATHER_COLOR), ItemsRegistry.leatherGloves.get()); // PORT NOTE: DyeableLeatherItem -> DYED_COLOR component
             event.register((p_92708_, p_92709_) -> p_92709_ > 0 ? -1 : DyedItemColor.getOrDefault(p_92708_, DyedItemColor.LEATHER_COLOR), ItemsRegistry.jewelryBag.get());
+            event.register((stack, tintIndex) -> tintIndex > 0 ? -1 : FastColor.ARGB32.opaque(DyedItemColor.getOrDefault(stack, DyedItemColor.LEATHER_COLOR)), ItemsRegistry.leatherScavengerArmor.get());
             event.register((p_92708_, p_92709_) -> p_92709_ > 0 ? -1 : Col.fromHex("dfff30").pack(), BlockRegistry.aloe.get(), BlockRegistry.aloeSmall.get());
         }
 

@@ -4062,6 +4062,44 @@
 				}
 			}
 		},
+		"RUN": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"body": {
+					"rotation": ["3.0 + math.cos(query.anim_time * 720) * 1.0", "math.sin(query.anim_time * 360) * 2.5", "-math.cos(query.anim_time * 360) * 1.5"],
+					"position": [0, "-0.35 + math.sin(query.anim_time * 720) * 0.35", 0]
+				},
+				"head": {
+					"rotation": ["-3.0 - math.cos(query.anim_time * 720 - 45) * 1.2", "math.sin(query.anim_time * 360 - 40) * 1.0", "-math.cos(query.anim_time * 360 - 40) * 0.5"],
+					"position": [
+						"-math.sin(query.anim_time * 360) * 0.733 - math.cos(query.anim_time * 360) * 0.087 - math.sin(query.anim_time * 360 - 20) * 0.184 + math.cos(query.anim_time * 360 - 20) * 0.09",
+						"0.714 + math.sin(query.anim_time * 720) * 0.35 + math.cos(query.anim_time * 720) * 0.293 + math.cos(query.anim_time * 720 - 25) * 0.147",
+						"0.494 - math.cos(query.anim_time * 720) * 0.058 + math.cos(query.anim_time * 720 - 25) * 0.135 - math.cos(query.anim_time * 720 - 45) * 0.35"
+					]
+				},
+				"tail": {
+					"rotation": ["-2.0 - math.cos(query.anim_time * 720 - 35) * 2.0", "-math.sin(query.anim_time * 360 - 35) * 3.5", 0]
+				},
+				"bone2": {
+					"rotation": ["math.cos(query.anim_time * 720 - 20) * 1.5", 0, "-4.0 - math.sin(query.anim_time * 720 - 20) * 2.0"]
+				},
+				"bone": {
+					"rotation": ["math.cos(query.anim_time * 720 - 20) * 1.5", 0, "4.0 + math.sin(query.anim_time * 720 - 20) * 2.0"]
+				},
+				"left_leg": {
+					"rotation": ["math.cos(query.anim_time * 360) * 13.0 - math.sin(query.anim_time * 360) * 3.0", 0, 0],
+					"position": [0, "math.max(0, -math.sin(query.anim_time * 360)) * 2.5", "-math.cos(query.anim_time * 360) * 4.8"]
+				},
+				"right_leg": {
+					"rotation": ["math.cos(query.anim_time * 360 + 180) * 13.0 - math.sin(query.anim_time * 360 + 180) * 3.0", 0, 0],
+					"position": [0, "math.max(0, -math.sin(query.anim_time * 360 + 180)) * 2.5", "-math.cos(query.anim_time * 360 + 180) * 4.8"]
+				},
+				"neck": {
+					"position": [0, 0, 0]
+				}
+			}
+		},
 		"AGRESSIVE": {
 			"loop": true,
 			"animation_length": 3,

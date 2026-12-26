@@ -162,6 +162,8 @@ public class ItemsRegistry{
     skeletalVambrace, magmaticVambrace, magmaticGauntlet,
     natureGolemCore, riverGolemCore, magmaticGolemCore, elementalGolemCore,
 
+    leatherScavengerArmor, ironScavengerArmor, goldScavengerArmor, diamondScavengerArmor, netheriteScavengerArmor,
+
     nihilityMonitor, respirator, gasMask,
 
     // pets
@@ -1001,6 +1003,12 @@ public class ItemsRegistry{
         elementalGolemCore = registerItem("elemental_golem_core", () -> new GolemCoreItem(GolemCoreItem.Type.ELEMENTAL, new Item.Properties().stacksTo(1).fireResistant().rarity(RarityRegistry.ELEMENTAL)));
 
         //pixiePet = registerItem("pixie_pet", () -> new PixiePetItem(new Item.Properties().stacksTo(1).rarity(Rarity.COMMON)));
+
+        leatherScavengerArmor = registerItem("leather_scavenger_armor", () -> new DyeableScavengerArmorItem(3, "leather_scavenger_armor", new Item.Properties().stacksTo(1).rarity(Rarity.COMMON)));
+        ironScavengerArmor = registerItem("iron_scavenger_armor", () -> new ScavengerArmorItem(5, "iron_scavenger_armor", new Item.Properties().stacksTo(1).rarity(Rarity.COMMON)));
+        goldScavengerArmor = registerItem("gold_scavenger_armor", () -> new ScavengerArmorItem(7, "golden_scavenger_armor", new Item.Properties().stacksTo(1).rarity(Rarity.COMMON)));
+        diamondScavengerArmor = registerItem("diamond_scavenger_armor", () -> new ScavengerArmorItem(11, "diamond_scavenger_armor", new Item.Properties().stacksTo(1).rarity(Rarity.COMMON)));
+        netheriteScavengerArmor = registerItem("netherite_scavenger_armor", () -> new ScavengerArmorItem(19, 3.0D, 1.0D, "netherite_scavenger_armor", new Item.Properties().stacksTo(1).rarity(Rarity.COMMON)));
 
         lithicRune = registerItem("lithic_rune", () -> new EmptyRuneItem(new Item.Properties().stacksTo(16).rarity(Rarity.COMMON)));
         lithicRuneVision = registerItem("lithic_rune_of_vision", () -> new CurioVision(new Item.Properties().stacksTo(1).rarity(Rarity.COMMON),  1200));
