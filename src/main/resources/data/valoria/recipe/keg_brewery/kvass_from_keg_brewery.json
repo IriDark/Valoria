@@ -10,7 +10,7 @@
     }
   ],
   "output": {
-    "count": 1,
-    "item": "valoria:kvass_bottle"
+    "id": "valoria:kvass_bottle",
+    "count": 1
   }
 }

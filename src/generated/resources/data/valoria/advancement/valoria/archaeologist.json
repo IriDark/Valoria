@@ -8,18 +8,14 @@
             "condition": "minecraft:location_check",
             "predicate": {
               "block": {
-                "blocks": [
-                  "valoria:suspicious_ice"
-                ]
+                "blocks": "valoria:suspicious_ice"
               }
             }
           },
           {
             "condition": "minecraft:match_tool",
             "predicate": {
-              "items": [
-                "valoria:prospectors_pick"
-              ]
+              "items": "valoria:prospectors_pick"
             }
           }
         ]
@@ -33,18 +29,14 @@
             "condition": "minecraft:location_check",
             "predicate": {
               "block": {
-                "blocks": [
-                  "valoria:suspicious_tombstone"
-                ]
+                "blocks": "valoria:suspicious_tombstone"
               }
             }
           },
           {
             "condition": "minecraft:match_tool",
             "predicate": {
-              "items": [
-                "valoria:prospectors_pick"
-              ]
+              "items": "valoria:prospectors_pick"
             }
           }
         ]
@@ -53,16 +45,13 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.archaeologist.description"
     },
-    "frame": "task",
-    "hidden": false,
     "icon": {
-      "item": "valoria:suspicious_tombstone"
+      "count": 1,
+      "id": "valoria:suspicious_tombstone"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.archaeologist.title"
     }

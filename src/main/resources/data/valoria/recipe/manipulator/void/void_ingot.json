@@ -1,8 +1,8 @@
 {
   "type": "valoria:manipulator",
   "output": {
-    "count": 1,
-    "item": "valoria:void_ingot"
+    "id": "valoria:void_ingot",
+    "count": 1
   },
   "core": "void_core",
   "cores": 1,

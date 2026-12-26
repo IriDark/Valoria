@@ -13,7 +13,6 @@ import org.jetbrains.annotations.*;
 import pro.komaru.tridot.common.registry.block.entity.*;
 import pro.komaru.tridot.common.registry.book.*;
 
-// PORT NOTE: BlockEntity sync methods carry a HolderLookup.Provider in 1.21.
 public class PedestalBlockEntity extends BlockSimpleInventory implements TickableBlockEntity{
     public BookComponent bookComponent = null;
     public PedestalBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state){

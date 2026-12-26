@@ -1,8 +1,8 @@
 {
   "type": "valoria:jewelry",
   "output": {
-    "count": 1,
-    "item": "valoria:amethyst_golden_winglet"
+    "id": "valoria:amethyst_golden_winglet",
+    "count": 1
   },
   "time": 100,
   "ingredients": [

@@ -102,7 +102,7 @@ public class CrusherRecipe implements Recipe<ContainerRecipeInput>{
 
         private static final StreamCodec<RegistryFriendlyByteBuf, CrusherRecipe> STREAM_CODEC = StreamCodec.composite(
             ResourceLocation.STREAM_CODEC, r -> r.output,
-            RecipeCodecs.INGREDIENT_LIST_STREAM, r -> r.inputs,
+            Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), r -> r.inputs,
             CrusherRecipe::new
         );
 

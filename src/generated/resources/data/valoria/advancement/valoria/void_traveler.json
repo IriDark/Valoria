@@ -9,7 +9,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:barren_ecotone"
+                "biomes": "valoria:barren_ecotone"
               }
             }
           }
@@ -25,7 +25,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:coast"
+                "biomes": "valoria:coast"
               }
             }
           }
@@ -41,7 +41,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:ecotone"
+                "biomes": "valoria:ecotone"
               }
             }
           }
@@ -57,7 +57,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:meaty_caves"
+                "biomes": "valoria:meaty_caves"
               }
             }
           }
@@ -73,7 +73,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:meaty_lands"
+                "biomes": "valoria:meaty_lands"
               }
             }
           }
@@ -89,7 +89,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:ocean_wastes"
+                "biomes": "valoria:ocean_wastes"
               }
             }
           }
@@ -105,7 +105,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:river"
+                "biomes": "valoria:river"
               }
             }
           }
@@ -121,7 +121,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:shade_forest"
+                "biomes": "valoria:shade_forest"
               }
             }
           }
@@ -137,7 +137,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:shaded_barrens"
+                "biomes": "valoria:shaded_barrens"
               }
             }
           }
@@ -153,7 +153,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:shaded_ecotone"
+                "biomes": "valoria:shaded_ecotone"
               }
             }
           }
@@ -169,7 +169,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:void_barren"
+                "biomes": "valoria:void_barren"
               }
             }
           }
@@ -185,7 +185,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:void_desert"
+                "biomes": "valoria:void_desert"
               }
             }
           }
@@ -201,7 +201,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:void_hills"
+                "biomes": "valoria:void_hills"
               }
             }
           }
@@ -217,7 +217,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:void_peaks"
+                "biomes": "valoria:void_peaks"
               }
             }
           }
@@ -233,7 +233,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biome": "valoria:void_shore"
+                "biomes": "valoria:void_shore"
               }
             }
           }
@@ -243,17 +243,14 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.void_traveler.description"
     },
     "frame": "challenge",
-    "hidden": false,
     "icon": {
-      "item": "valoria:awakened_void_boots",
-      "nbt": "{Damage:0}"
+      "count": 1,
+      "id": "valoria:awakened_void_boots"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.void_traveler.title"
     }

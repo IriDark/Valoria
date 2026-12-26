@@ -13,7 +13,7 @@ import java.util.*;
 
 public interface HeavyWorkbenchRecipeSchema{
     RecipeKey<List<Pair<Ingredient, RecipeData>>> INGREDIENTS = ValoriaRecipeComponents.COUNTED_INGREDIENT.instance().asList().inputKey("ingredients");
-    RecipeKey<ItemStack> RESULT = ValoriaRecipeComponents.ITEM_STACK.instance().outputKey("result");
+    RecipeKey<ItemStack> RESULT = ItemStackComponent.ITEM_STACK.outputKey("result");
     RecipeKey<String> GROUP = StringComponent.STRING.otherKey("group");
 
     RecipeSchema SCHEMA = new RecipeSchema(RESULT, INGREDIENTS, GROUP).uniqueId(RESULT);

@@ -2,11 +2,21 @@
   "group": "tools",
   "type": "valoria:heavy_workbench",
   "ingredients": [
-    { "ingredient": { "item": "valoria:ancient_ingot" }, "count": 2 },
-    { "ingredient": { "item": "minecraft:stick" }, "count": 2 }
+    {
+      "ingredient": {
+        "item": "valoria:ancient_ingot"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:stick"
+      },
+      "count": 2
+    }
   ],
   "result": {
-    "item": "valoria:samurai_shovel",
+    "id": "valoria:samurai_shovel",
     "count": 1
   }
 }

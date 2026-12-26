@@ -88,12 +88,12 @@ public class KegRecipe implements Recipe<ContainerRecipeInput>{
 
         private static final MapCodec<KegRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(r -> r.inputs),
-            RecipeCodecs.ITEM_STACK.fieldOf("output").forGetter(r -> r.output),
+            ItemStack.STRICT_CODEC.fieldOf("output").forGetter(r -> r.output),
             Codec.INT.fieldOf("time").forGetter(r -> r.time)
         ).apply(i, KegRecipe::new));
 
         private static final StreamCodec<RegistryFriendlyByteBuf, KegRecipe> STREAM_CODEC = StreamCodec.composite(
-            RecipeCodecs.INGREDIENT_LIST_STREAM, r -> r.inputs,
+            Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), r -> r.inputs,
             ItemStack.STREAM_CODEC, r -> r.output,
             ByteBufCodecs.VAR_INT, r -> r.time,
             KegRecipe::new

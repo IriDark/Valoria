@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:prospectors_pick"
-            ]
+            "items": "valoria:prospectors_pick"
           }
         ]
       },
@@ -15,17 +13,13 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.prospector.description"
     },
-    "frame": "task",
-    "hidden": false,
     "icon": {
-      "item": "valoria:prospectors_pick",
-      "nbt": "{Damage:0}"
+      "count": 1,
+      "id": "valoria:prospectors_pick"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.prospector.title"
     }

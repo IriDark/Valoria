@@ -117,15 +117,15 @@ public class AlchemyUpgradeRecipe implements Recipe<ContainerRecipeInput> {
         public static final ResourceLocation ID = Valoria.loc("alchemy_upgrade");
 
         private static final MapCodec<AlchemyUpgradeRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            RecipeCodecs.ITEM_STACK.fieldOf("result").forGetter(r -> r.result),
+            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(r -> r.result),
             Codec.STRING.optionalFieldOf("group", "").forGetter(r -> r.group),
-            RecipeCodecs.COUNTED_INGREDIENT.listOf().fieldOf("ingredients").forGetter(r -> r.inputs)
+            RecipeData.PAIR_CODEC.listOf().fieldOf("ingredients").forGetter(r -> r.inputs)
         ).apply(i, AlchemyUpgradeRecipe::new));
 
         private static final StreamCodec<RegistryFriendlyByteBuf, AlchemyUpgradeRecipe> STREAM_CODEC = StreamCodec.composite(
             ItemStack.STREAM_CODEC, r -> r.result,
             ByteBufCodecs.STRING_UTF8, r -> r.group,
-            RecipeCodecs.COUNTED_INGREDIENT_LIST_STREAM, r -> r.inputs,
+            RecipeData.PAIR_STREAM_CODEC.apply(ByteBufCodecs.list()), r -> r.inputs,
             AlchemyUpgradeRecipe::new
         );
 

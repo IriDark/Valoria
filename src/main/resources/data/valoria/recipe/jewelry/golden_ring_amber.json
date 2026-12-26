@@ -1,8 +1,8 @@
 {
   "type": "valoria:jewelry",
   "output": {
-    "count": 1,
-    "item": "valoria:golden_ring_amber"
+    "id": "valoria:golden_ring_amber",
+    "count": 1
   },
   "time": 200,
   "ingredients": [

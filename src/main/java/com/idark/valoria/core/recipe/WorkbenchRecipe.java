@@ -123,14 +123,14 @@ public class WorkbenchRecipe implements Recipe<ContainerRecipeInput> {
 
         private static final MapCodec<WorkbenchRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.STRING.optionalFieldOf("group", "").forGetter(r -> r.group),
-            RecipeCodecs.ITEM_STACK.fieldOf("result").forGetter(r -> r.result),
-            RecipeCodecs.COUNTED_INGREDIENT.listOf().fieldOf("ingredients").forGetter(r -> r.inputs)
+            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(r -> r.result),
+            RecipeData.PAIR_CODEC.listOf().fieldOf("ingredients").forGetter(r -> r.inputs)
         ).apply(i, WorkbenchRecipe::new));
 
         private static final StreamCodec<RegistryFriendlyByteBuf, WorkbenchRecipe> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8, r -> r.group,
             ItemStack.STREAM_CODEC, r -> r.result,
-            RecipeCodecs.COUNTED_INGREDIENT_LIST_STREAM, r -> r.inputs,
+            RecipeData.PAIR_STREAM_CODEC.apply(ByteBufCodecs.list()), r -> r.inputs,
             WorkbenchRecipe::new
         );
 

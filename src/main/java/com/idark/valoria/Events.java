@@ -372,7 +372,7 @@ public class Events{
         float totalBonus = 0f;
         if(!(attacker instanceof Player && target instanceof Player)){
             for(ElementalType type : ElementalTypes.ELEMENTALS){
-                AttributeInstance attackAttr = attacker.getAttribute(type.damageAttr()); // PORT NOTE: getAttribute takes a Holder
+                AttributeInstance attackAttr = attacker.getAttribute(type.damageAttr());
                 AttributeInstance resistAttr = target.getAttribute(type.resistAttr());
                 if(attackAttr != null){
                     totalBonus = applyAttackBonus(attackAttr, resistAttr, target, totalBonus);
@@ -473,7 +473,7 @@ public class Events{
         }
 
         if(entity instanceof Player plr){
-            if(pSource.is(net.minecraft.world.damagesource.DamageTypes.EXPLOSION) || pSource.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_EXPLOSION)){ // PORT NOTE: qualified, Tags.DamageTypes is also in scope
+            if(pSource.is(net.minecraft.world.damagesource.DamageTypes.EXPLOSION) || pSource.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_EXPLOSION)){
                 if(SuitArmorItem.hasCorrectArmorOn(ArmorRegistry.PYRATITE.material(), plr)) event.setCanceled(true);
             }
         }
@@ -654,7 +654,7 @@ public class Events{
                         PacketHandler.sendToTracking(serverLevel, BlockPos.containing(pos), new SoulCollectParticlePacket(plr.getUUID(), pos.x(), pos.y(), pos.z()));
 
                         var event = new SoulEvent.Added(plr.getMainHandItem(), 1);
-                        if(!NeoForge.EVENT_BUS.post(event).isCanceled()){ // PORT NOTE: post() returns the event in NeoForge
+                        if(!NeoForge.EVENT_BUS.post(event).isCanceled()){
                             soul.addCount(event.count, itemStack, plr);
                         }
                     }

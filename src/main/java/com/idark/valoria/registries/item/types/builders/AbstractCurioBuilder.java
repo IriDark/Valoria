@@ -81,7 +81,7 @@ public abstract class AbstractCurioBuilder<T extends CurioAccessoryItem, B exten
         return self();
     }
 
-    public B addAttr(Holder<Attribute> attribute, AttributeData mod){ // PORT NOTE: attributes are Holders in 1.21
+    public B addAttr(Holder<Attribute> attribute, AttributeData mod){
         attributeMap.put(attribute, mod);
         return self();
     }

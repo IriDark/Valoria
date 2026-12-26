@@ -33,7 +33,7 @@ public class CuriosSetStackPacket extends RateLimitedPacket{
     public void execute(ServerPlayer player){
         ItemStack toEquip = ItemStack.EMPTY;
         for(ItemStack item : player.getInventory().items){
-            if(!item.isEmpty() && ItemStack.isSameItemSameComponents(item, this.stack)){ // PORT NOTE: Forge's ItemStack#equals(ItemStack, boolean) is gone
+            if(!item.isEmpty() && ItemStack.isSameItemSameComponents(item, this.stack)){
                 toEquip = item;
                 break;
             }

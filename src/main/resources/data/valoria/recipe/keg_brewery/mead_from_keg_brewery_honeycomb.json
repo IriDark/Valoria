@@ -10,7 +10,7 @@
     }
   ],
   "output": {
-    "count": 1,
-    "item": "valoria:mead_bottle"
+    "id": "valoria:mead_bottle",
+    "count": 1
   }
 }

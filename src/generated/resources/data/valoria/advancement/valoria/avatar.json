@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:elemental_golem_core"
-            ]
+            "items": "valoria:elemental_golem_core"
           }
         ]
       },
@@ -15,16 +13,14 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.avatar.description"
     },
     "frame": "challenge",
-    "hidden": false,
     "icon": {
-      "item": "valoria:elemental_golem_core"
+      "count": 1,
+      "id": "valoria:elemental_golem_core"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.avatar.title"
     }

@@ -5,24 +5,16 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:awakened_void_helmet"
-            ]
+            "items": "valoria:awakened_void_helmet"
           },
           {
-            "items": [
-              "valoria:awakened_void_chestplate"
-            ]
+            "items": "valoria:awakened_void_chestplate"
           },
           {
-            "items": [
-              "valoria:awakened_void_leggings"
-            ]
+            "items": "valoria:awakened_void_leggings"
           },
           {
-            "items": [
-              "valoria:awakened_void_boots"
-            ]
+            "items": "valoria:awakened_void_boots"
           }
         ]
       },
@@ -30,17 +22,14 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.hazmat.description"
     },
     "frame": "goal",
-    "hidden": false,
     "icon": {
-      "item": "valoria:awakened_void_chestplate",
-      "nbt": "{Damage:0}"
+      "count": 1,
+      "id": "valoria:awakened_void_chestplate"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.hazmat.title"
     }

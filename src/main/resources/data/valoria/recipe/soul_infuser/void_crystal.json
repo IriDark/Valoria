@@ -2,13 +2,12 @@
   "type": "valoria:soul_infuser",
   "category": "equipment",
   "output": {
-    "count": 1,
-    "item": "valoria:void_crystal"
+    "id": "valoria:void_crystal",
+    "count": 1
   },
-
   "time": 400,
   "ingredient": {
-    "count": 1,
-    "item": "valoria:void_crystal"
+    "id": "valoria:void_crystal",
+    "count": 1
   }
 }

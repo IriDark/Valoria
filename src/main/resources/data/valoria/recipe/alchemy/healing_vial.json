@@ -3,12 +3,27 @@
   "type": "valoria:alchemy",
   "level": 1,
   "ingredients": [
-    { "ingredient": { "item": "minecraft:glass_bottle" }, "count": 1 },
-    { "ingredient": { "item": "minecraft:nether_wart" }, "count": 2 },
-    { "ingredient": { "item": "minecraft:blaze_powder" }, "count": 1 }
+    {
+      "ingredient": {
+        "item": "minecraft:glass_bottle"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:nether_wart"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:blaze_powder"
+      },
+      "count": 1
+    }
   ],
   "result": {
-    "item": "valoria:healing_vial",
+    "id": "valoria:healing_vial",
     "count": 1
   }
 }

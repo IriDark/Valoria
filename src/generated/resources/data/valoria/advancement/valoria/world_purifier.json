@@ -8,9 +8,7 @@
             "condition": "minecraft:location_check",
             "predicate": {
               "block": {
-                "blocks": [
-                  "valoria:cleansing_anchor"
-                ],
+                "blocks": "valoria:cleansing_anchor",
                 "state": {
                   "charges": "4"
                 }
@@ -20,9 +18,7 @@
           {
             "condition": "minecraft:match_tool",
             "predicate": {
-              "items": [
-                "valoria:cleansing_orb"
-              ]
+              "items": "valoria:cleansing_orb"
             }
           }
         ]
@@ -31,16 +27,14 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.world_purifier.description"
     },
     "frame": "goal",
-    "hidden": false,
     "icon": {
-      "item": "valoria:cleansing_anchor"
+      "count": 1,
+      "id": "valoria:cleansing_anchor"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.world_purifier.title"
     }

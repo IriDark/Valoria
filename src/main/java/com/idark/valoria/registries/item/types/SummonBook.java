@@ -126,7 +126,7 @@ public class SummonBook extends Item {
             BlockPos spawnPos = BlockPos.containing(new Vec3(x, y, z));
             if(serverLevel.isEmptyBlock(blockpos)){
                 summoned.moveTo(spawnPos, 0.0F, 0.0F);
-                summoned.finalizeSpawn(serverLevel, player.level().getCurrentDifficultyAt(blockpos), MobSpawnType.MOB_SUMMONED, null); // PORT NOTE: finalizeSpawn lost the CompoundTag parameter
+                summoned.finalizeSpawn(serverLevel, player.level().getCurrentDifficultyAt(blockpos), MobSpawnType.MOB_SUMMONED, null);
                 summoned.setOwner(player);
                 summoned.setBoundOrigin(blockpos);
                 summoned.getPersistentData().putBoolean("PlayerSummoned", true);

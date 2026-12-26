@@ -6,16 +6,13 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.forged.description"
     },
-    "frame": "task",
-    "hidden": false,
     "icon": {
-      "item": "valoria:bronze_heavy_anvil"
+      "count": 1,
+      "id": "valoria:bronze_heavy_anvil"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.forged.title"
     }

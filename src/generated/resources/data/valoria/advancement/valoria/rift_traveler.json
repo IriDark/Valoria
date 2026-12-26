@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:rift_ring"
-            ]
+            "items": "valoria:rift_ring"
           }
         ]
       },
@@ -15,17 +13,14 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.rift_traveler.description"
     },
     "frame": "goal",
-    "hidden": false,
     "icon": {
-      "item": "valoria:rift_ring",
-      "nbt": "{Damage:0}"
+      "count": 1,
+      "id": "valoria:rift_ring"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.rift_traveler.title"
     }

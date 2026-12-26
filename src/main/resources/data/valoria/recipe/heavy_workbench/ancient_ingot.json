@@ -2,10 +2,15 @@
   "group": "materials",
   "type": "valoria:heavy_workbench",
   "ingredients": [
-    { "ingredient": { "item": "valoria:ancient_shard" }, "count": 4 }
+    {
+      "ingredient": {
+        "item": "valoria:ancient_shard"
+      },
+      "count": 4
+    }
   ],
   "result": {
-    "item": "valoria:ancient_ingot",
+    "id": "valoria:ancient_ingot",
     "count": 1
   }
 }

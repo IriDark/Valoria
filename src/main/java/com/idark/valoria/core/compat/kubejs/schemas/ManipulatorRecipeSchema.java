@@ -1,6 +1,5 @@
 package com.idark.valoria.core.compat.kubejs.schemas;
 
-import com.idark.valoria.core.compat.kubejs.*;
 import dev.latvian.mods.kubejs.recipe.*;
 import dev.latvian.mods.kubejs.recipe.component.*;
 import dev.latvian.mods.kubejs.recipe.schema.*;
@@ -15,7 +14,7 @@ public interface ManipulatorRecipeSchema {
     RecipeKey<Integer> TIME = NumberComponent.INT.otherKey("time");
 
     RecipeKey<List<Ingredient>> INGREDIENTS = IngredientComponent.INGREDIENT.instance().asList().inputKey("ingredients");
-    RecipeKey<ItemStack> OUTPUT = ValoriaRecipeComponents.ITEM_STACK.instance().outputKey("output");
+    RecipeKey<ItemStack> OUTPUT = ItemStackComponent.ITEM_STACK.outputKey("output");
 
     RecipeSchema SCHEMA = new RecipeSchema(OUTPUT, CORE, CORES, TIME, INGREDIENTS).uniqueId(OUTPUT);
 }

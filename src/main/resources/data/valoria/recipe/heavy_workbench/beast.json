@@ -2,10 +2,15 @@
   "group": "tools",
   "type": "valoria:heavy_workbench",
   "ingredients": [
-    { "ingredient": { "item": "valoria:remains" }, "count": 12 }
+    {
+      "ingredient": {
+        "item": "valoria:remains"
+      },
+      "count": 12
+    }
   ],
   "result": {
-    "item": "valoria:beast",
+    "id": "valoria:beast",
     "count": 1
   }
 }

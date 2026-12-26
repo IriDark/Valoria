@@ -1,8 +1,8 @@
 {
   "type": "valoria:jewelry",
   "output": {
-    "count": 1,
-    "item": "valoria:iron_ring_diamond"
+    "id": "valoria:iron_ring_diamond",
+    "count": 1
   },
   "time": 100,
   "ingredients": [

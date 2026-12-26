@@ -1,8 +1,8 @@
 {
   "type": "valoria:jewelry",
   "output": {
-    "count": 1,
-    "item": "valoria:ruby_golden_totem"
+    "id": "valoria:ruby_golden_totem",
+    "count": 1
   },
   "time": 100,
   "ingredients": [

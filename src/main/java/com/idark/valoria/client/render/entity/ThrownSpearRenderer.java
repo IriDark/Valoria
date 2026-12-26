@@ -26,7 +26,7 @@ public class ThrownSpearRenderer extends EntityRenderer<ThrownSpearEntity>{
         ms.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) + 90.0F));
         ms.mulPose(Axis.XP.rotationDegrees(180f));
         ms.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entityIn.xRotO, entityIn.getXRot()) + 40.0F));
-        ModelResourceLocation MODEL = ModelResourceLocation.inventory(BuiltInRegistries.ITEM.getKey(entityIn.getItem().getItem())); // PORT NOTE: ModelResourceLocation is a record; inventory() builds the "inventory" variant
+        ModelResourceLocation MODEL = ModelResourceLocation.inventory(BuiltInRegistries.ITEM.getKey(entityIn.getItem().getItem()));
         BakedModel spear = Minecraft.getInstance().getModelManager().getModel(MODEL);
         Minecraft.getInstance().getItemRenderer().render(entityIn.getItem(), ItemDisplayContext.FIXED, false, ms, buffers, light, OverlayTexture.NO_OVERLAY, spear.applyTransform(ItemDisplayContext.NONE, ms, false));
         ms.popPose();

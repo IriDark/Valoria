@@ -3,13 +3,33 @@
   "type": "valoria:alchemy",
   "level": 2,
   "ingredients": [
-    { "ingredient": { "item": "valoria:healing_vial" }, "count": 1 },
-    { "ingredient": { "item": "minecraft:magma_cream" }, "count": 2 },
-    { "ingredient": { "item": "minecraft:melon_slice" }, "count": 4 },
-    { "ingredient": { "item": "valoria:gaib_root" }, "count": 1 }
+    {
+      "ingredient": {
+        "item": "valoria:healing_vial"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:magma_cream"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:melon_slice"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "valoria:gaib_root"
+      },
+      "count": 1
+    }
   ],
   "result": {
-    "item": "valoria:healing_flask",
+    "id": "valoria:healing_flask",
     "count": 1
   }
 }

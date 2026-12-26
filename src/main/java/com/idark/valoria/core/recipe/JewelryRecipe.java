@@ -90,7 +90,7 @@ public class JewelryRecipe implements Recipe<ContainerRecipeInput>{
         public static final ResourceLocation ID = Valoria.loc("jewelry");
 
         private static final MapCodec<JewelryRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            RecipeCodecs.ITEM_STACK.fieldOf("output").forGetter(r -> r.output),
+            ItemStack.STRICT_CODEC.fieldOf("output").forGetter(r -> r.output),
             Codec.INT.fieldOf("time").forGetter(r -> r.time),
             Ingredient.CODEC_NONEMPTY.listOf().fieldOf("ingredients").forGetter(r -> r.inputs)
         ).apply(i, JewelryRecipe::new));
@@ -98,7 +98,7 @@ public class JewelryRecipe implements Recipe<ContainerRecipeInput>{
         private static final StreamCodec<RegistryFriendlyByteBuf, JewelryRecipe> STREAM_CODEC = StreamCodec.composite(
             ItemStack.STREAM_CODEC, r -> r.output,
             ByteBufCodecs.VAR_INT, r -> r.time,
-            RecipeCodecs.INGREDIENT_LIST_STREAM, r -> r.inputs,
+            Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), r -> r.inputs,
             JewelryRecipe::new
         );
 

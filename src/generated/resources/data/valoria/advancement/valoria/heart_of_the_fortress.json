@@ -9,7 +9,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structure": "valoria:fortress"
+                "structures": "valoria:fortress"
               }
             }
           }
@@ -19,16 +19,14 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.heart_of_the_fortress.description"
     },
     "frame": "goal",
-    "hidden": false,
     "icon": {
-      "item": "valoria:void_brick"
+      "count": 1,
+      "id": "valoria:void_brick"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.heart_of_the_fortress.title"
     }

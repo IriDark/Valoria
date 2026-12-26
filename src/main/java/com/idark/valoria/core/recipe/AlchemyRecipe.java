@@ -129,16 +129,16 @@ public class AlchemyRecipe implements Recipe<ContainerRecipeInput> {
 
         private static final MapCodec<AlchemyRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.STRING.optionalFieldOf("group", "").forGetter(r -> r.group),
-            RecipeCodecs.ITEM_STACK.fieldOf("result").forGetter(r -> r.result),
+            ItemStack.STRICT_CODEC.fieldOf("result").forGetter(r -> r.result),
             Codec.INT.optionalFieldOf("level", 1).forGetter(r -> r.level),
-            RecipeCodecs.COUNTED_INGREDIENT.listOf().fieldOf("ingredients").forGetter(r -> r.inputs)
+            RecipeData.PAIR_CODEC.listOf().fieldOf("ingredients").forGetter(r -> r.inputs)
         ).apply(i, AlchemyRecipe::new));
 
         private static final StreamCodec<RegistryFriendlyByteBuf, AlchemyRecipe> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8, r -> r.group,
             ItemStack.STREAM_CODEC, r -> r.result,
             ByteBufCodecs.VAR_INT, r -> r.level,
-            RecipeCodecs.COUNTED_INGREDIENT_LIST_STREAM, r -> r.inputs,
+            RecipeData.PAIR_STREAM_CODEC.apply(ByteBufCodecs.list()), r -> r.inputs,
             AlchemyRecipe::new
         );
 

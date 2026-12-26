@@ -6,5 +6,8 @@
   "ingredient": {
     "item": "valoria:pearlium_ore"
   },
-  "result": "valoria:oceanic_pearl"
+  "result": {
+    "count": 1,
+    "id": "valoria:oceanic_pearl"
+  }
 }

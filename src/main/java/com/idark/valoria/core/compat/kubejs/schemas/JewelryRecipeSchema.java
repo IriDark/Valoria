@@ -9,7 +9,7 @@ import net.minecraft.world.item.crafting.*;
 import java.util.*;
 
 public interface JewelryRecipeSchema{
-    RecipeKey<ItemStack> OUTPUT = com.idark.valoria.core.compat.kubejs.ValoriaRecipeComponents.ITEM_STACK.instance().outputKey("output"); // PORT NOTE: lenient {"item"|"id","count"} codec
+    RecipeKey<ItemStack> OUTPUT = ItemStackComponent.ITEM_STACK.outputKey("output");
     RecipeKey<Integer> TIME = NumberComponent.INT.otherKey("time");
     RecipeKey<List<Ingredient>> INGREDIENTS = IngredientComponent.INGREDIENT.instance().asList().inputKey("ingredients");
 

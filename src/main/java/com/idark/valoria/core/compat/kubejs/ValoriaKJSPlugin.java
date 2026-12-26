@@ -12,7 +12,6 @@ public class ValoriaKJSPlugin implements KubeJSPlugin{
 
     @Override
     public void registerRecipeComponents(dev.latvian.mods.kubejs.recipe.component.RecipeComponentTypeRegistry registry) {
-        registry.register(ValoriaRecipeComponents.ITEM_STACK);
         registry.register(ValoriaRecipeComponents.COUNTED_INGREDIENT);
     }
 

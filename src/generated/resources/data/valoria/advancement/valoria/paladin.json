@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "valoria:hammers"
+            "items": "#valoria:hammers"
           }
         ]
       },
@@ -13,17 +13,13 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.paladin.description"
     },
-    "frame": "task",
-    "hidden": false,
     "icon": {
-      "item": "valoria:bronze_hammer",
-      "nbt": "{Damage:0}"
+      "count": 1,
+      "id": "valoria:bronze_hammer"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.paladin.title"
     }

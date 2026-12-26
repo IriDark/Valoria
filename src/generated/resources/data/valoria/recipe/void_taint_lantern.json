@@ -15,7 +15,7 @@
     "VGV"
   ],
   "result": {
+    "count": 1,
     "id": "valoria:void_taint_lantern"
-  },
-  "show_notification": true
+  }
 }

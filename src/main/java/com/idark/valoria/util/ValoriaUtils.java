@@ -1,8 +1,5 @@
 package com.idark.valoria.util;
 
-import com.google.common.collect.ImmutableList;
-import pro.komaru.tridot.api.EffectApplier;
-
 import com.google.common.collect.*;
 import com.idark.valoria.core.mixin.*;
 import com.idark.valoria.registries.*;
@@ -12,7 +9,6 @@ import net.minecraft.core.*;
 import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.nbt.*;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
@@ -30,7 +26,6 @@ import net.minecraft.world.level.storage.loot.*;
 import net.minecraft.world.level.storage.loot.entries.*;
 import net.minecraft.world.level.storage.loot.parameters.*;
 import net.minecraft.world.phys.*;
-import net.neoforged.api.distmarker.*;
 import org.joml.*;
 import pro.komaru.tridot.api.*;
 import pro.komaru.tridot.util.phys.*;
@@ -214,7 +209,7 @@ public class ValoriaUtils{
             addPlayerItem(level, player, addStack);
         } else if (stack.isEmpty()) {
             player.setItemInHand(hand, addStack.copy());
-        } else if (ItemStack.isSameItemSameComponents(stack, addStack) && (stack.getCount() + addStack.getCount() <= addStack.getMaxStackSize())) { // PORT NOTE: ItemHandlerHelper.canItemStacksStack removed
+        } else if (ItemStack.isSameItemSameComponents(stack, addStack) && (stack.getCount() + addStack.getCount() <= addStack.getMaxStackSize())) {
             stack.setCount(stack.getCount() + addStack.getCount());
             player.setItemInHand(hand, stack);
         } else {

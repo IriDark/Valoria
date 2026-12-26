@@ -45,16 +45,13 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.ghostbuster.description"
     },
-    "frame": "task",
-    "hidden": false,
     "icon": {
-      "item": "valoria:soul_collector"
+      "count": 1,
+      "id": "valoria:soul_collector"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.ghostbuster.title"
     }

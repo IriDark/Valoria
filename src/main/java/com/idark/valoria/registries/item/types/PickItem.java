@@ -24,15 +24,8 @@ import net.neoforged.api.distmarker.*;
 import pro.komaru.tridot.api.interfaces.*;
 import pro.komaru.tridot.api.render.animation.*;
 
-// PORT NOTE: Vanishable marker interface was removed in 1.21.
 public class PickItem extends Item implements ICustomAnimationItem{
     public static CrushingAnimation animation = new CrushingAnimation();
-    /**
-     * PORT NOTE: ServerGamePacketListenerImpl.MAX_INTERACTION_DISTANCE (36 = 6²) was replaced by the block interaction
-     * range attribute; this keeps the 1.20.1 value of sqrt(36) - 1 = 5 blocks.
-     */
-    @Deprecated
-    public static final double MAX_BRUSH_DISTANCE = 5.0D;
     public float excavationSpeed;
     public float attackDamageIn;
     public float attackSpeedIn;
@@ -118,7 +111,7 @@ public class PickItem extends Item implements ICustomAnimationItem{
     }
 
     private HitResult calculateHitResult(LivingEntity pEntity){
-        double range = pEntity instanceof Player player ? player.blockInteractionRange() - 1.0D : MAX_BRUSH_DISTANCE;
+        double range = pEntity instanceof Player player ? player.blockInteractionRange() - 1.0D : 5;
         return ProjectileUtil.getHitResultOnViewVector(pEntity, (p_281111_) -> !p_281111_.isSpectator() && p_281111_.isPickable(), range);
     }
 

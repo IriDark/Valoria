@@ -10,7 +10,7 @@
     }
   ],
   "output": {
-    "count": 1,
-    "item": "valoria:coke_bottle"
+    "id": "valoria:coke_bottle",
+    "count": 1
   }
 }

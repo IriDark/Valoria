@@ -13,7 +13,7 @@ import java.util.*;
 public record CountedIngredientComponent(RecipeComponentType<?> type) implements RecipeComponent<Pair<Ingredient, RecipeData>>{
     @Override
     public Codec<Pair<Ingredient, RecipeData>> codec(){
-        return RecipeCodecs.COUNTED_INGREDIENT;
+        return RecipeData.PAIR_CODEC;
     }
 
     @Override

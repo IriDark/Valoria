@@ -13,7 +13,7 @@ import pro.komaru.tridot.client.gfx.particle.data.*;
 import pro.komaru.tridot.client.render.*;
 import pro.komaru.tridot.util.*;
 
-public class SmokeParticlePacket implements CustomPacketPayload{ // PORT NOTE: SimpleChannel message -> CustomPacketPayload
+public class SmokeParticlePacket implements CustomPacketPayload{
     public static final CustomPacketPayload.Type<SmokeParticlePacket> TYPE = new CustomPacketPayload.Type<>(Valoria.loc("smoke_particle_packet"));
     public static final StreamCodec<RegistryFriendlyByteBuf, SmokeParticlePacket> STREAM_CODEC = StreamCodec.of((buf, msg) -> msg.encode(buf), SmokeParticlePacket::decode);
 

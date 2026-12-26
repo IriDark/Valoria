@@ -1,8 +1,8 @@
 {
   "type": "valoria:jewelry",
   "output": {
-    "count": 1,
-    "item": "valoria:netherite_necklace_sapphire"
+    "id": "valoria:netherite_necklace_sapphire",
+    "count": 1
   },
   "time": 300,
   "ingredients": [

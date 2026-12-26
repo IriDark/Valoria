@@ -2,8 +2,8 @@
   "type": "valoria:manipulator",
   "category": "equipment",
   "output": {
-    "count": 1,
-    "item": "valoria:nature_axe"
+    "id": "valoria:nature_axe",
+    "count": 1
   },
   "core": "nature_core",
   "cores": 1,

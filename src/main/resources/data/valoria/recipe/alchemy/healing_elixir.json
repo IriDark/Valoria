@@ -3,13 +3,33 @@
   "type": "valoria:alchemy",
   "level": 4,
   "ingredients": [
-    { "ingredient": { "item": "valoria:healing_flask" }, "count": 1 },
-    { "ingredient": { "item": "minecraft:blaze_powder" }, "count": 4 },
-    { "ingredient": { "item": "valoria:abyssal_glowfern" }, "count": 4 },
-    { "ingredient": { "item": "valoria:pain_crystal" }, "count": 1 }
+    {
+      "ingredient": {
+        "item": "valoria:healing_flask"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:blaze_powder"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "valoria:abyssal_glowfern"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "valoria:pain_crystal"
+      },
+      "count": 1
+    }
   ],
   "result": {
-    "item": "valoria:healing_elixir",
+    "id": "valoria:healing_elixir",
     "count": 1
   }
 }

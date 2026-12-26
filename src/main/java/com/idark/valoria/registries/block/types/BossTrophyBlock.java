@@ -125,7 +125,7 @@ public class BossTrophyBlock extends Block implements EntityBlock, SimpleWaterlo
         if(tile instanceof BossTrophyBlockEntity trophyBlockEntity){
             if(pPlayer.isCreative()){
                 if(heldStack.getItem() instanceof SpawnEggItem egg){
-                    trophyBlockEntity.setEntity(egg.getType(heldStack).create(pLevel)); // replacing entity with entity from spawn egg instead (PORT NOTE: getType(ItemStack) in 1.21)
+                    trophyBlockEntity.setEntity(egg.getType(heldStack).create(pLevel)); // replacing entity with entity from spawn egg instead
                     return InteractionResult.SUCCESS;
                 }
             }

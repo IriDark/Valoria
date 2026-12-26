@@ -9,7 +9,6 @@ public class ExhaustionEffect extends MobEffect{
         super(MobEffectCategory.HARMFUL, Col.hexToDecimal("c6223b"));
     }
 
-    // PORT NOTE: isDurationEffectTick -> shouldApplyEffectTickThisTick.
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier){
         return true;

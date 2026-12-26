@@ -80,7 +80,7 @@ public class AcidSpit extends AbstractProjectile{
     }
 
     @Override
-    public boolean canChangeDimensions(Level pOldLevel, Level pNewLevel) { // PORT NOTE: signature takes both levels in 1.21
+    public boolean canChangeDimensions(Level pOldLevel, Level pNewLevel) {
         return false;
     }
 

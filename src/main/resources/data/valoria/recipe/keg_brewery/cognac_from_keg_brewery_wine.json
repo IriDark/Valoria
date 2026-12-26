@@ -10,7 +10,7 @@
     }
   ],
   "output": {
-    "count": 1,
-    "item": "valoria:cognac_bottle"
+    "id": "valoria:cognac_bottle",
+    "count": 1
   }
 }

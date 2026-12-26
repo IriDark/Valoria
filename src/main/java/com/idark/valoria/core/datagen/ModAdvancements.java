@@ -184,7 +184,7 @@ public class ModAdvancements implements AdvancementProvider.AdvancementGenerator
         AdvancementHolder heart_of_the_fortress = Advancement.Builder.advancement()
             .parent(visit_the_valoria)
             .display(new ItemStack(BlockRegistry.voidBrick.get()), Component.translatable("advancements.valoria.heart_of_the_fortress.title"), Component.translatable("advancements.valoria.heart_of_the_fortress.description"), null, AdvancementType.GOAL, true, true, false)
-            .addCriterion("requirement", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(structures.getOrThrow(LevelGen.VALORIA_FORTRESS))))
+            .addCriterion("requirement", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(holderOrStandAlone(structures, LevelGen.VALORIA_FORTRESS))))
             .save(saver, Valoria.loc("valoria/heart_of_the_fortress"), existingFileHelper);
 
         AdvancementHolder key_chain = Advancement.Builder.advancement()
@@ -203,7 +203,6 @@ public class ModAdvancements implements AdvancementProvider.AdvancementGenerator
         AdvancementHolder lumberjack = Advancement.Builder.advancement()
             .parent(the_valoria)
             .display(new ItemStack(Items.IRON_AXE), Component.translatable("advancements.valoria.lumberjack.title"), Component.translatable("advancements.valoria.lumberjack.description"), null, AdvancementType.TASK, true, true, false)
-            // PORT NOTE: trigger instances are wrapped in Criterion via createCriterion and take Optional predicates in 1.21.
             .addCriterion("requirement", CriteriaTriggers.PLAYER_KILLED_ENTITY.createCriterion(new KilledTrigger.TriggerInstance(java.util.Optional.of(EntityPredicate.wrap(Builder.entity().equipment(EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(ItemTags.AXES))))), java.util.Optional.of(EntityPredicate.wrap(Builder.entity().of(EntityTypeRegistry.ENT.get()))), java.util.Optional.empty())))
             .save(saver, Valoria.loc("valoria/lumberjack"), existingFileHelper);
 
@@ -285,7 +284,7 @@ public class ModAdvancements implements AdvancementProvider.AdvancementGenerator
         AdvancementHolder magmatic_forgery = Advancement.Builder.advancement()
             .parent(pyratite)
             .display(new ItemStack(BlockRegistry.infernalHeavyAnvil.get()), Component.translatable("advancements.valoria.magmatic_forgery.title"), Component.translatable("advancements.valoria.magmatic_forgery.description"), null, AdvancementType.GOAL, true, true, false)
-            .addCriterion("requirement", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(structures.getOrThrow(LevelGen.MAGMATIC_HALLS))))
+            .addCriterion("requirement", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(holderOrStandAlone(structures, LevelGen.MAGMATIC_HALLS))))
             .save(saver, Valoria.loc("valoria/magmatic_forgery"), existingFileHelper);
 
         Advancement.Builder voidTravelerBuilder = Advancement.Builder.advancement()
@@ -297,7 +296,7 @@ public class ModAdvancements implements AdvancementProvider.AdvancementGenerator
                 LevelGen.VOID_DESERT, LevelGen.VOID_HILLS, LevelGen.VOID_PEAKS, LevelGen.VOID_SHORE,
                 LevelGen.BARREN_ECOTONE, LevelGen.ECOTONE, LevelGen.COAST, LevelGen.OCEAN_WASTES,
                 LevelGen.SHADED_BARRENS, LevelGen.SHADED_ECOTONE, LevelGen.SHADE_FOREST)) {
-            voidTravelerBuilder.addCriterion(biome.location().toString(), PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(biomes.getOrThrow(biome))));
+            voidTravelerBuilder.addCriterion(biome.location().toString(), PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inBiome(holderOrStandAlone(biomes, biome))));
         }
         AdvancementHolder void_traveler = voidTravelerBuilder.save(saver, Valoria.loc("valoria/void_traveler"), existingFileHelper);
 
@@ -350,7 +349,6 @@ public class ModAdvancements implements AdvancementProvider.AdvancementGenerator
         CompoundTag itemsNbt = new CompoundTag();
         itemsNbt.put("Items", new ListTag());
 
-        // PORT NOTE: LocationPredicate.Builder#setBlock takes the BlockPredicate.Builder in 1.21.
         BlockPredicate.Builder stoneCrusherBlock = BlockPredicate.Builder.block()
         .of(BlockRegistry.stoneCrusher.get())
         .hasNbt(itemsNbt);
@@ -370,5 +368,15 @@ public class ModAdvancements implements AdvancementProvider.AdvancementGenerator
         .addCriterion("use_stone_crusher", ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(LocationPredicate.Builder.location().setBlock(stoneCrusherBlock), ItemPredicate.Builder.item().of(TagsRegistry.STONE_CRUSHER_TOOL)))
         .save(saver, Valoria.loc("valoria/use_stone_crusher"), existingFileHelper);
     }
-}
 
+    private static <T> Holder<T> holderOrStandAlone(HolderLookup.RegistryLookup<T> lookup, ResourceKey<T> key) {
+        return lookup.get(key)
+        .<Holder<T>>map(h -> h)
+        .orElseGet(() -> Holder.Reference.createStandAlone(new HolderOwner<>() {
+            @Override
+            public boolean canSerializeIn(HolderOwner<T> owner) {
+                return true;
+            }
+        }, key));
+    }
+}

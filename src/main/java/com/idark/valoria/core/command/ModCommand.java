@@ -190,7 +190,7 @@ public class ModCommand{
     }
 
     public static void setCharges(ItemStack stack, int value){
-        stack.set(com.idark.valoria.registries.DataComponentsRegistry.CHARGE, value); // PORT NOTE: "charge" NBT -> valoria:charge component
+        stack.set(DataComponentsRegistry.CHARGE, value);
     }
 
     private static void setCharge(CommandSourceStack command, Collection<? extends ServerPlayer> targetPlayers, int pCharge, CommandContext p) throws CommandSyntaxException{

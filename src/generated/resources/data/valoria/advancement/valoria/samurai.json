@@ -5,24 +5,16 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:samurai_kabuto"
-            ]
+            "items": "valoria:samurai_kabuto"
           },
           {
-            "items": [
-              "valoria:samurai_chestplate"
-            ]
+            "items": "valoria:samurai_chestplate"
           },
           {
-            "items": [
-              "valoria:samurai_leggings"
-            ]
+            "items": "valoria:samurai_leggings"
           },
           {
-            "items": [
-              "valoria:samurai_boots"
-            ]
+            "items": "valoria:samurai_boots"
           }
         ]
       },
@@ -30,17 +22,14 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.samurai.description"
     },
     "frame": "goal",
-    "hidden": false,
     "icon": {
-      "item": "valoria:samurai_chestplate",
-      "nbt": "{Damage:0}"
+      "count": 1,
+      "id": "valoria:samurai_chestplate"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.samurai.title"
     }

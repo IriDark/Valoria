@@ -10,7 +10,7 @@
     }
   ],
   "output": {
-    "count": 1,
-    "item": "valoria:whiskey_bottle"
+    "id": "valoria:whiskey_bottle",
+    "count": 1
   }
 }

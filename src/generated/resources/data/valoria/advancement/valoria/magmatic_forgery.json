@@ -9,7 +9,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structure": "valoria:magmatic_halls"
+                "structures": "valoria:magmatic_halls"
               }
             }
           }
@@ -19,16 +19,14 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.magmatic_forgery.description"
     },
     "frame": "goal",
-    "hidden": false,
     "icon": {
-      "item": "valoria:infernal_heavy_anvil"
+      "count": 1,
+      "id": "valoria:infernal_heavy_anvil"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.magmatic_forgery.title"
     }

@@ -14,16 +14,13 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.brewery.description"
     },
-    "frame": "task",
-    "hidden": false,
     "icon": {
-      "item": "valoria:keg"
+      "count": 1,
+      "id": "valoria:keg"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.brewery.title"
     }

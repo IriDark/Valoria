@@ -11,9 +11,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:tombstone_pillar"
-            ]
+            "items": "valoria:tombstone_pillar"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_tombstone_pillar",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_tombstone_pillar"
     ]
   ],
   "rewards": {
     "recipes": [
       "valoria:wicked_tombstone_pillar_from_tombstone_pillar_stonecutting"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

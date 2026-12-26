@@ -35,7 +35,7 @@ public class WickedScorpion extends MultiAttackMob implements RangedAttackMob, E
 
     public WickedScorpion(EntityType<? extends WickedScorpion> pEntityType, Level pLevel){
         super(pEntityType, pLevel);
-        java.util.Objects.requireNonNull(this.getAttribute(Attributes.STEP_HEIGHT)).setBaseValue(1.0D); // PORT NOTE: setMaxUpStep -> STEP_HEIGHT attribute
+        java.util.Objects.requireNonNull(this.getAttribute(Attributes.STEP_HEIGHT)).setBaseValue(1.0D);
         this.xpReward = Enemy.XP_REWARD_HUGE;
     }
 

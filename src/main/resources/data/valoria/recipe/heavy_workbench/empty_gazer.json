@@ -2,10 +2,15 @@
   "group": "materials",
   "type": "valoria:heavy_workbench",
   "ingredients": [
-    { "ingredient": { "item": "valoria:relic_gold" }, "count": 8 }
+    {
+      "ingredient": {
+        "item": "valoria:relic_gold"
+      },
+      "count": 8
+    }
   ],
   "result": {
-    "item": "valoria:empty_gazer",
+    "id": "valoria:empty_gazer",
     "count": 1
   }
 }

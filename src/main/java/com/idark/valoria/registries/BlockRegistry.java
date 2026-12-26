@@ -733,7 +733,7 @@ public class BlockRegistry{
         };
     }
 
-    private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block, Supplier<? extends Item> item){ // PORT NOTE: DeferredRegister<Block>.register yields DeferredHolder<Block, T>
+    private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block, Supplier<? extends Item> item){
         DeferredHolder<Block, T> toReturn = BLOCK.register(name, block);
         BLOCK_ITEMS.register(name, item);
         return toReturn;

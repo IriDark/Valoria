@@ -118,10 +118,10 @@ public class SoulInfuserRecipe implements Recipe<ContainerRecipeInput>{
         public static final ResourceLocation ID = Valoria.loc("soul_infuser");
 
         private static final MapCodec<SoulInfuserRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            RecipeCodecs.ITEM_STACK.fieldOf("output").forGetter(r -> r.output),
+            ItemStack.STRICT_CODEC.fieldOf("output").forGetter(r -> r.output),
             Codec.INT.optionalFieldOf("souls", 0).forGetter(r -> r.souls),
             Codec.INT.fieldOf("time").forGetter(r -> r.time),
-            RecipeCodecs.ITEM_STACK.fieldOf("ingredient").forGetter(r -> r.ingredientStack)
+            ItemStack.STRICT_CODEC.fieldOf("ingredient").forGetter(r -> r.ingredientStack)
         ).apply(i, SoulInfuserRecipe::new));
 
         private static final StreamCodec<RegistryFriendlyByteBuf, SoulInfuserRecipe> STREAM_CODEC = StreamCodec.composite(

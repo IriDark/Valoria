@@ -10,7 +10,7 @@
     }
   ],
   "output": {
-    "count": 1,
-    "item": "valoria:beer_cup"
+    "id": "valoria:beer_cup",
+    "count": 1
   }
 }

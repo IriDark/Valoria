@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:polished_limestone"
-            ]
+            "items": "valoria:polished_limestone"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_polished_limestone",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_polished_limestone"
     ]
   ],
   "rewards": {
     "recipes": [
       "valoria:polished_limestone_wall_from_polished_limestone_stonecutting"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

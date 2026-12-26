@@ -2,8 +2,8 @@
   "type": "valoria:manipulator",
   "category": "equipment",
   "output": {
-    "count": 1,
-    "item": "valoria:awakened_void_chestplate"
+    "id": "valoria:awakened_void_chestplate",
+    "count": 1
   },
   "core": "void_core",
   "cores": 1,

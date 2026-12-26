@@ -1,8 +1,8 @@
 {
   "type": "valoria:manipulator",
   "output": {
-    "count": 1,
-    "item": "valoria:infernal_leggings"
+    "id": "valoria:infernal_leggings",
+    "count": 1
   },
   "core": "infernal_core",
   "cores": 1,

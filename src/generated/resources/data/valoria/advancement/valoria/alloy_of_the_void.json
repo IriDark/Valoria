@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:void_ingot"
-            ]
+            "items": "valoria:void_ingot"
           }
         ]
       },
@@ -15,16 +13,13 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.alloy_of_the_void.description"
     },
-    "frame": "task",
-    "hidden": false,
     "icon": {
-      "item": "valoria:void_ingot"
+      "count": 1,
+      "id": "valoria:void_ingot"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.alloy_of_the_void.title"
     }

@@ -2,8 +2,8 @@
   "type": "valoria:manipulator",
   "category": "equipment",
   "output": {
-    "count": 1,
-    "item": "valoria:depth_boots"
+    "id": "valoria:depth_boots",
+    "count": 1
   },
   "core": "aquarius_core",
   "cores": 1,

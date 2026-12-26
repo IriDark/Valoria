@@ -8,10 +8,6 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.*;
 
-/**
- * PORT NOTE: CustomRecipe lost its ResourceLocation id and crafting recipes take {@link CraftingInput} plus a
- * {@link HolderLookup.Provider} in 1.21. The poison state is the {@code valoria:poison_hits} component.
- */
 public class PoisonWeaponRecipe extends CustomRecipe{
     public PoisonWeaponRecipe(CraftingBookCategory pCategory) {
         super(pCategory);
@@ -21,7 +17,6 @@ public class PoisonWeaponRecipe extends CustomRecipe{
     public boolean matches(CraftingInput inv, Level world) {
         boolean foundWeapon = false;
         boolean foundPoison = false;
-
         for (int i = 0; i < inv.size(); i++) {
             ItemStack stack = inv.getItem(i);
             if (!stack.isEmpty()) {
@@ -36,6 +31,7 @@ public class PoisonWeaponRecipe extends CustomRecipe{
                 }
             }
         }
+
         return foundWeapon && foundPoison;
     }
 

@@ -179,7 +179,7 @@ public class Ent extends PathfinderMob implements NeutralMob, AttackSystemMob, I
             double d0 = d2;
             double d1 = Math.max(0.0D, 1.0D - d0);
             pEntity.setDeltaMovement(pEntity.getDeltaMovement().add(0.0D, (double)0.2F * d1, 0.0D));
-            if(this.level() instanceof ServerLevel serverLevel) EnchantmentHelper.doPostAttackEffects(serverLevel, pEntity, this.damageSources().mobAttack(this)); // PORT NOTE: doEnchantDamageEffects -> data-driven post-attack enchantment effects
+            if(this.level() instanceof ServerLevel serverLevel) EnchantmentHelper.doPostAttackEffects(serverLevel, pEntity, this.damageSources().mobAttack(this));
         }
 
         return flag;

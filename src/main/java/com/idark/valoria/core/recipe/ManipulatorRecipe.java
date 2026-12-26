@@ -111,7 +111,7 @@ public class ManipulatorRecipe implements Recipe<ContainerRecipeInput>{
         public static final ResourceLocation ID = Valoria.loc("manipulator");
 
         private static final MapCodec<ManipulatorRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            RecipeCodecs.ITEM_STACK.fieldOf("output").forGetter(r -> r.output),
+            ItemStack.STRICT_CODEC.fieldOf("output").forGetter(r -> r.output),
             Codec.STRING.optionalFieldOf("core", "empty").forGetter(r -> r.pCoreId),
             Codec.INT.optionalFieldOf("cores", 0).forGetter(r -> r.cores),
             Codec.INT.fieldOf("time").forGetter(r -> r.time),
@@ -123,7 +123,7 @@ public class ManipulatorRecipe implements Recipe<ContainerRecipeInput>{
             ByteBufCodecs.STRING_UTF8, r -> r.pCoreId,
             ByteBufCodecs.VAR_INT, r -> r.cores,
             ByteBufCodecs.VAR_INT, r -> r.time,
-            RecipeCodecs.INGREDIENT_LIST_STREAM, r -> r.inputs,
+            Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), r -> r.inputs,
             ManipulatorRecipe::new
         );
 

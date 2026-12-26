@@ -34,7 +34,7 @@ public class SamuraiArmorItem extends SuitArmorItem implements GeoItem{
 
     // prevents log spam
     public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel){
-        return ResourceLocation.withDefaultNamespace("textures/models/armor/diamond_layer_1.png"); // PORT NOTE: getArmorTexture returns a ResourceLocation and receives the material layer in 1.21
+        return ResourceLocation.withDefaultNamespace("textures/models/armor/diamond_layer_1.png");
     }
 
     @Override

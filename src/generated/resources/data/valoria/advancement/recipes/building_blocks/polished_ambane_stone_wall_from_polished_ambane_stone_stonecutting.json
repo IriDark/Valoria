@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:polished_ambane_stone"
-            ]
+            "items": "valoria:polished_ambane_stone"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_polished_ambane_stone",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_polished_ambane_stone"
     ]
   ],
   "rewards": {
     "recipes": [
       "valoria:polished_ambane_stone_wall_from_polished_ambane_stone_stonecutting"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

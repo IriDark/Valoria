@@ -36,7 +36,7 @@ import pro.komaru.tridot.util.math.*;
 import javax.annotation.*;
 
 public class SarcophagusBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock{
-    public static final MapCodec<SarcophagusBlock> CODEC = simpleCodec(SarcophagusBlock::new); // PORT NOTE: BlockBehaviour#codec() is abstract in 1.21
+    public static final MapCodec<SarcophagusBlock> CODEC = simpleCodec(SarcophagusBlock::new);
     @Override protected MapCodec<? extends SarcophagusBlock> codec(){ return CODEC; }
 
     public ArcRandom arcRandom = Tmp.rnd;
@@ -175,7 +175,7 @@ public class SarcophagusBlock extends HorizontalDirectionalBlock implements Simp
         return super.updateShape(pState, pDirection, pNeighborState, pLevel, pPos, pNeighborPos);
     }
 
-    public BlockState playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer){ // PORT NOTE: returns the (possibly changed) state in 1.21
+    public BlockState playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer){
         if(!pLevel.isClientSide && pPlayer.isCreative()){
             BedPart part = pState.getValue(PART);
             BlockPos pNeighborPos = pPos.relative(getNeighbourDirection(part, pState.getValue(FACING)));

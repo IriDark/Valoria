@@ -50,6 +50,6 @@ public class UnlockCodexPacket extends RateLimitedPacket{
     }
 
     public static boolean onClaim(Player player, Unlockable unlockable) {
-        return NeoForge.EVENT_BUS.post(new OnRewardClaim(player, unlockable)).isCanceled(); // PORT NOTE: post() returns the event in NeoForge
+        return NeoForge.EVENT_BUS.post(new OnRewardClaim(player, unlockable)).isCanceled();
     }
 }

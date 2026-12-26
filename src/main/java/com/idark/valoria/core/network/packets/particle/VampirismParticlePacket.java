@@ -21,7 +21,7 @@ import pro.komaru.tridot.util.math.*;
 import java.util.*;
 import java.util.function.*;
 
-public class VampirismParticlePacket implements CustomPacketPayload{ // PORT NOTE: SimpleChannel message -> CustomPacketPayload
+public class VampirismParticlePacket implements CustomPacketPayload{
     public static final CustomPacketPayload.Type<VampirismParticlePacket> TYPE = new CustomPacketPayload.Type<>(Valoria.loc("vampirism_particle_packet"));
     public static final StreamCodec<RegistryFriendlyByteBuf, VampirismParticlePacket> STREAM_CODEC = StreamCodec.of((buf, msg) -> msg.encode(buf), VampirismParticlePacket::decode);
 

@@ -19,7 +19,7 @@ import net.minecraft.world.phys.shapes.*;
 import net.neoforged.neoforge.common.*;
 
 public class TaintedRootsBlock extends BushBlock implements BonemealableBlock{
-    public static final MapCodec<TaintedRootsBlock> CODEC = simpleCodec(TaintedRootsBlock::new); // PORT NOTE: BlockBehaviour#codec() is abstract in 1.21
+    public static final MapCodec<TaintedRootsBlock> CODEC = simpleCodec(TaintedRootsBlock::new);
     @Override protected MapCodec<? extends TaintedRootsBlock> codec(){ return CODEC; }
 
     private static final VoxelShape MID_GROWTH_SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);

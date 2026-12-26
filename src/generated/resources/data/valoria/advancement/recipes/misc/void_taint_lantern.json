@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:void_taint"
-            ]
+            "items": "valoria:void_taint"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_item",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_item"
     ]
   ],
   "rewards": {
     "recipes": [
       "valoria:void_taint_lantern"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

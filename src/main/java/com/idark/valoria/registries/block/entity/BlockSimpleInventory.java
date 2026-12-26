@@ -31,7 +31,7 @@ public abstract class BlockSimpleInventory extends BlockEntity{
             addPlayerItem(level, player, addStack);
         } else if (stack.isEmpty()) {
             player.setItemInHand(hand, addStack.copy());
-        } else if (ItemStack.isSameItemSameComponents(stack, addStack) && (stack.getCount() + addStack.getCount() <= addStack.getMaxStackSize())) { // PORT NOTE: ItemHandlerHelper.canItemStacksStack removed
+        } else if (ItemStack.isSameItemSameComponents(stack, addStack) && (stack.getCount() + addStack.getCount() <= addStack.getMaxStackSize())) {
             stack.setCount(stack.getCount() + addStack.getCount());
             player.setItemInHand(hand, stack);
         } else {

@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:nihility_heart"
-            ]
+            "items": "valoria:nihility_heart"
           }
         ]
       },
@@ -15,16 +13,13 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.heart_of_abyss.description"
     },
-    "frame": "task",
-    "hidden": false,
     "icon": {
-      "item": "valoria:nihility_heart"
+      "count": 1,
+      "id": "valoria:nihility_heart"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.heart_of_abyss.title"
     }

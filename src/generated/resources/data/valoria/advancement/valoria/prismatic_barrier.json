@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:elemental_heart"
-            ]
+            "items": "valoria:elemental_heart"
           }
         ]
       },
@@ -15,16 +13,14 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.prismatic_barrier.description"
     },
     "frame": "goal",
-    "hidden": false,
     "icon": {
-      "item": "valoria:elemental_heart"
+      "count": 1,
+      "id": "valoria:elemental_heart"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.prismatic_barrier.title"
     }

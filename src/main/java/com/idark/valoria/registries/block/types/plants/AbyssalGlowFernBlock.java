@@ -1,6 +1,7 @@
 package com.idark.valoria.registries.block.types.plants;
 
 import com.idark.valoria.registries.*;
+import com.mojang.serialization.*;
 import net.minecraft.core.*;
 import net.minecraft.util.*;
 import net.minecraft.world.level.block.*;
@@ -8,8 +9,8 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.phys.shapes.*;
 
 public class AbyssalGlowFernBlock extends GrowingPlantHeadBlock{
-    public static final com.mojang.serialization.MapCodec<AbyssalGlowFernBlock> CODEC = simpleCodec(AbyssalGlowFernBlock::new); // PORT NOTE: BlockBehaviour#codec() is abstract in 1.21
-    @Override protected com.mojang.serialization.MapCodec<? extends AbyssalGlowFernBlock> codec(){ return CODEC; }
+    public static final MapCodec<AbyssalGlowFernBlock> CODEC = simpleCodec(AbyssalGlowFernBlock::new);
+    @Override protected MapCodec<? extends AbyssalGlowFernBlock> codec(){ return CODEC; }
 
     protected static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 9.0D, 16.0D);
 

@@ -2,10 +2,15 @@
   "group": "tools",
   "type": "valoria:heavy_workbench",
   "ingredients": [
-    { "ingredient": { "item": "valoria:remains" }, "count": 4 }
+    {
+      "ingredient": {
+        "item": "valoria:remains"
+      },
+      "count": 4
+    }
   ],
   "result": {
-    "item": "valoria:bone_shuriken",
+    "id": "valoria:bone_shuriken",
     "count": 8
   }
 }

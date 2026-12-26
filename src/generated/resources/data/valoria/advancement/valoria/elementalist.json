@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "valoria:elemental_charm"
-            ]
+            "items": "valoria:elemental_charm"
           }
         ]
       },
@@ -15,16 +13,14 @@
     }
   },
   "display": {
-    "announce_to_chat": true,
     "description": {
       "translate": "advancements.valoria.elementalist.description"
     },
     "frame": "goal",
-    "hidden": false,
     "icon": {
-      "item": "valoria:elemental_charm"
+      "count": 1,
+      "id": "valoria:elemental_charm"
     },
-    "show_toast": true,
     "title": {
       "translate": "advancements.valoria.elementalist.title"
     }

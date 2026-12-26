@@ -2,11 +2,21 @@
   "group": "tools",
   "type": "valoria:heavy_workbench",
   "ingredients": [
-    { "ingredient": { "item": "minecraft:diamond" }, "count": 6 },
-    { "ingredient": { "item": "minecraft:stick" }, "count": 2 }
+    {
+      "ingredient": {
+        "item": "minecraft:diamond"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:stick"
+      },
+      "count": 2
+    }
   ],
   "result": {
-    "item": "valoria:diamond_rapier",
+    "id": "valoria:diamond_rapier",
     "count": 1
   }
 }
