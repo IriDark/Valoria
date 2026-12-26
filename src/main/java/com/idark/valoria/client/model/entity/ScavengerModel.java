@@ -52,7 +52,7 @@ public class ScavengerModel extends GeoModel<Scavenger> {
     }
 
     private void setBoneHidden(String boneName, boolean hidden) {
-        CoreGeoBone bone = getAnimationProcessor().getBone(boneName);
+        GeoBone bone = getAnimationProcessor().getBone(boneName);
         if (bone != null) {
             bone.setHidden(hidden);
         }

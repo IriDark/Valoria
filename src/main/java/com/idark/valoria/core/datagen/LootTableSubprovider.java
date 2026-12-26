@@ -61,7 +61,7 @@ public class LootTableSubprovider extends BlockLootSubProvider {
         return LootTable.lootTable().withPool(
             LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1.0F))
-                .when(this.hasShearsOrSilkTouch())
+                .when(HAS_SHEARS.or(this.hasSilkTouch()))
                 .add(LootItem.lootTableItem(pItem))
         );
     }
@@ -181,7 +181,7 @@ public class LootTableSubprovider extends BlockLootSubProvider {
                 LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .when(ExplosionCondition.survivesExplosion())
                         .add(AlternativesEntry.alternatives(
-                                LootItem.lootTableItem(block).when(this.hasShears()),
+                                LootItem.lootTableItem(block).when(HAS_SHEARS),
                                 LootItem.lootTableItem(ItemsRegistry.aloePiece.get())
                         ))));
 
@@ -241,7 +241,7 @@ public class LootTableSubprovider extends BlockLootSubProvider {
                     this.add(plant, b -> LootTable.lootTable().withPool(
                         LootPool.lootPool()
                             .setRolls(ConstantValue.exactly(1.0F))
-                            .when(this.hasShearsOrSilkTouch())
+                            .when(HAS_SHEARS.or(this.hasSilkTouch()))
                             .add(LootItem.lootTableItem(b).when(
                                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(b)
                                     .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER))

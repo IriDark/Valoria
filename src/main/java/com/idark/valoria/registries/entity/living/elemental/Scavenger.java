@@ -288,7 +288,7 @@ public class Scavenger extends TamableAnimal implements NeutralMob, GeoEntity, A
             if(!this.level().isClientSide){
                 this.giveOrDropItem(pPlayer, this.getArmor().copy());
                 this.setArmorEquipment(ItemStack.EMPTY);
-                this.playSound(SoundEvents.ARMOR_EQUIP_GENERIC, 0.8F, 1.0F);
+                this.playSound(SoundEvents.ARMOR_EQUIP_GENERIC.value(), 0.8F, 1.0F);
             }
 
             return true;
