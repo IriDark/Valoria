@@ -165,7 +165,7 @@ public class ItemsRegistry{
     nihilityMonitor, respirator, gasMask,
 
     // pets
-    pixiePet,
+    //pixiePet,
 
     // runes
     lithicRune, lithicRuneVision, lithicRuneWealth, lithicRuneCurses, lithicRuneStrength, lithicRuneAccuracy, lithicRuneDeep,

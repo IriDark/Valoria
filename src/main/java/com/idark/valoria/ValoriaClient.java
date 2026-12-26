@@ -24,7 +24,6 @@ import com.idark.valoria.registries.item.component.*;
 import com.idark.valoria.registries.item.component.client.*;
 import com.idark.valoria.registries.item.types.*;
 import com.idark.valoria.registries.item.types.consumables.*;
-import com.idark.valoria.registries.item.types.curio.pet.*;
 import com.idark.valoria.registries.level.*;
 import com.idark.valoria.util.*;
 import com.mojang.blaze3d.platform.*;
@@ -169,7 +168,7 @@ public class ValoriaClient{
             CuriosRendererRegistry.register(ItemsRegistry.leatherBelt.get(), BeltRenderer::new);
             CuriosRendererRegistry.register(ItemsRegistry.jewelryBag.get(), JewelryBagRenderer::new);
 
-            CuriosRendererRegistry.register(ItemsRegistry.pixiePet.get(), () -> new PetRenderer((PetItem)ItemsRegistry.pixiePet.get().asItem()));
+            //CuriosRendererRegistry.register(ItemsRegistry.pixiePet.get(), () -> new PetRenderer((PetItem)ItemsRegistry.pixiePet.get().asItem()));
         });
     }
 
