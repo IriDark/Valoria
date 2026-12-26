@@ -27,6 +27,7 @@ public class CorruptedGar extends AbstractSchoolingFish implements VariantHolder
    private static final EntityDataAccessor<Integer> DATA_ID_TYPE_VARIANT = SynchedEntityData.defineId(CorruptedGar.class, EntityDataSerializers.INT);
    private static final EntityDataAccessor<Boolean> DATA_HUNTING = SynchedEntityData.defineId(CorruptedGar.class, EntityDataSerializers.BOOLEAN);
    private int attackAnimationTick;
+   private boolean hasVariant;
 
    public CorruptedGar(EntityType<? extends CorruptedGar> pEntityType, Level pLevel) {
       super(pEntityType, pLevel);
@@ -70,14 +71,13 @@ public class CorruptedGar extends AbstractSchoolingFish implements VariantHolder
    @Override
    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData) {
       pSpawnData = super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData);
-      if (pReason == MobSpawnType.BUCKET) {
-         return pSpawnData;
+      if (!this.hasVariant) {
+         RandomSource random = pLevel.getRandom();
+         Pattern pattern = Util.getRandom(Pattern.values(), random);
+         DyeColor color = Util.getRandom(DyeColor.values(), random);
+         this.setPackedVariant(packVariant(pattern, color));
       }
 
-      RandomSource random = pLevel.getRandom();
-      Pattern pattern = Util.getRandom(Pattern.values(), random);
-      DyeColor color = Util.getRandom(DyeColor.values(), random);
-      this.setPackedVariant(packVariant(pattern, color));
       return pSpawnData;
    }
 
@@ -99,6 +99,7 @@ public class CorruptedGar extends AbstractSchoolingFish implements VariantHolder
 
    private void setPackedVariant(int pPackedVariant) {
       this.entityData.set(DATA_ID_TYPE_VARIANT, pPackedVariant);
+      this.hasVariant = true;
    }
 
    @Override
