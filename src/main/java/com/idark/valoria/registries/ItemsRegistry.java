@@ -23,6 +23,7 @@ import com.idark.valoria.util.*;
 import net.minecraft.*;
 import net.minecraft.client.resources.language.*;
 import net.minecraft.core.*;
+import net.minecraft.core.component.*;
 import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.Component;
@@ -40,6 +41,7 @@ import net.minecraft.world.inventory.tooltip.*;
 import net.minecraft.world.item.ArmorItem.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.Item.Properties;
+import net.minecraft.world.item.component.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.material.*;
 import net.minecraft.world.phys.*;
@@ -1093,7 +1095,7 @@ public class ItemsRegistry{
         necromancerMusicDisc = registerItem("music_disc_necromancer", () -> new Item((new Properties()).stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, Valoria.loc("necromancer")))));
 
         // spawn eggs
-        corruptedGarBucket = registerItem("corrupted_gar_bucket", () -> new MobBucketItem(EntityTypeRegistry.CORRUPTED_GAR.get(), Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, (new Item.Properties()).stacksTo(1)));
+        corruptedGarBucket = registerItem("corrupted_gar_bucket", () -> new MobBucketItem(EntityTypeRegistry.CORRUPTED_GAR.get(), Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, (new Item.Properties()).stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY)));
 
         pumpkinContract = registerItem("pumpkin_contract", () -> new TexturedSpawnEggItem(EntityTypeRegistry.HAUNTED_MERCHANT, new Item.Properties()));
         mannequin = registerItem("mannequin_spawn_egg", () -> new MannequinSpawnItem(new Item.Properties()));

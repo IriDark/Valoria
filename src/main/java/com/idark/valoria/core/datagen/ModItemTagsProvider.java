@@ -12,6 +12,7 @@ import net.minecraft.data.tags.*;
 import net.minecraft.tags.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
+import net.neoforged.neoforge.common.*;
 import net.neoforged.neoforge.common.data.*;
 import org.jetbrains.annotations.*;
 
@@ -90,6 +91,12 @@ public class ModItemTagsProvider extends ItemTagsProvider{
             }
             if(entry instanceof Equipable || entry instanceof ElytraItem){
                 tag(ItemTags.EQUIPPABLE_ENCHANTABLE).add(entry);
+            }
+            if(entry instanceof BucketItem){
+                tag(Tags.Items.BUCKETS).add(entry);
+                if(entry instanceof MobBucketItem){
+                    tag(Tags.Items.BUCKETS_ENTITY_WATER).add(entry);
+                }
             }
             if(entry.components().has(DataComponents.MAX_DAMAGE)){
                 tag(ItemTags.DURABILITY_ENCHANTABLE).add(entry);
