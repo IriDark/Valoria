@@ -29,6 +29,7 @@ import net.mehvahdjukaar.dummmmmmy.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.GameRules.*;
 import net.minecraft.world.level.block.*;
@@ -201,6 +202,7 @@ public class Valoria{
             event.register(EntityTypeRegistry.WICKED_SCORPION.get(), SpawnPlacementTypes.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, WickedScorpion::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.OR);
             event.register(EntityTypeRegistry.SCAVENGER.get(), SpawnPlacementTypes.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, Scavenger::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.OR);
             event.register(EntityTypeRegistry.FLESH_SENTINEL.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Types.MOTION_BLOCKING_NO_LEAVES, (type, level, spawnType, pos, random) -> true, RegisterSpawnPlacementsEvent.Operation.OR);
+            event.register(EntityTypeRegistry.CORRUPTED_GAR.get(), SpawnPlacementTypes.IN_WATER, Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.OR);
         }
 
         @SubscribeEvent
@@ -239,6 +241,7 @@ public class Valoria{
 
             event.put(EntityTypeRegistry.HAUNTED_MERCHANT.get(), HAUNTED_MERCHANT);
             event.put(EntityTypeRegistry.FLESH_SENTINEL.get(), FLESH_SENTINEL);
+            event.put(EntityTypeRegistry.CORRUPTED_GAR.get(), CORRUPTED_GAR);
         }
 
         @SubscribeEvent

@@ -8,6 +8,7 @@ import com.idark.valoria.registries.entity.living.boss.dryador.*;
 import com.idark.valoria.registries.entity.living.boss.firron.*;
 import com.idark.valoria.registries.entity.living.decoration.*;
 import com.idark.valoria.registries.entity.living.elemental.*;
+import com.idark.valoria.registries.entity.living.fish.*;
 import com.idark.valoria.registries.entity.living.minions.*;
 import com.idark.valoria.registries.entity.projectile.*;
 import net.minecraft.core.registries.*;
@@ -43,6 +44,9 @@ public class EntityTypeRegistry{
     public static final DeferredHolder<EntityType<?>, EntityType<Scavenger>> SCAVENGER = register("scavenger", EntityType.Builder.of(Scavenger::new, MobCategory.CREATURE).sized(1.5f, 2f).passengerAttachments(1.5f).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Scorchling>> SCORCHLING = register("scorchling", EntityType.Builder.of(Scorchling::new, MobCategory.MONSTER).fireImmune().sized(0.5f, 0.6f).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Scorcher>> SCORCHER = register("scorcher", EntityType.Builder.of(Scorcher::new, MobCategory.MONSTER).fireImmune().sized(1.0f, 2.75f).clientTrackingRange(8));
+
+    // Fish
+    public static final DeferredHolder<EntityType<?>, EntityType<CorruptedGar>> CORRUPTED_GAR = register("corrupted_gar", EntityType.Builder.of(CorruptedGar::new, MobCategory.WATER_AMBIENT).sized(0.75f, 0.3f).clientTrackingRange(4));
 
     // Minions
     public static final DeferredHolder<EntityType<?>, EntityType<UndeadEntity>> UNDEAD = register("undead", EntityType.Builder.of(UndeadEntity::new, MobCategory.MONSTER).sized(0.4f, 0.8f).eyeHeight(0.51875f).ridingOffset(0.4f).clientTrackingRange(8));

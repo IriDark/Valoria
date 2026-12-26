@@ -72,7 +72,15 @@
     "creature": [],
     "misc": [],
     "monster": [],
-    "underground_water_creature": []
+    "underground_water_creature": [],
+    "water_ambient": [
+      {
+        "type": "valoria:corrupted_gar",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 5
+      }
+    ]
   },
   "temperature": 0.5
 }

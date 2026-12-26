@@ -57,6 +57,9 @@
 - Added Warmonger Spawn Egg
 - Added Warper
 - Added Warper Spawn Egg
+- Added Corrupted Gar (`valoria:corrupted_gar`), a predatory Valoria fish that hunts other fish, featuring 5 glowing pattern variants × 16 colors (80 variations) and spawning in `ocean_wastes`, `river`, `coast`, and `void_shore`
+- Added Bucket of Corrupted Gar (`valoria:corrupted_gar_bucket`), preserving pattern and color variants
+- Added Corrupted gar food items
 
 # **Changed**
 - Nerfed Dryador Movement speed...
@@ -121,6 +124,7 @@
 - Fixed Laser projectile losing its damage value on chunk unload or world reload
 - Fixed Spell projectile losing its ignite state, fire duration, and client-synced color on chunk unload or world reload
 - Fixed Hammer texture preventing mipmap generation
+- Fixed Valoria plants dropping unconditionally without Shears or Silk Touch
 
 ## 1.21.1 Specific
 # **Fixed**
