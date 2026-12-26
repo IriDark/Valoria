@@ -60,6 +60,14 @@
 - Added Corrupted Gar (`valoria:corrupted_gar`), a predatory Valoria fish that hunts other fish, featuring 5 glowing pattern variants × 16 colors (80 variations) and spawning in `ocean_wastes`, `river`, `coast`, and `void_shore`
 - Added Bucket of Corrupted Gar (`valoria:corrupted_gar_bucket`), preserving pattern and color variants
 - Added Corrupted gar food items
+- Added Leather scavenger armor
+- Added Iron scavenger armor
+- Added Golden scavenger armor
+- Added Diamond scavenger armor
+- Added Netherite scavenger armor
+- Added Scavenger taming & riding (2 players, can float)
+- Added Ash lantern
+- Added Imps
 
 # **Changed**
 - Nerfed Dryador Movement speed...
@@ -93,14 +101,7 @@
 - Nerfed Firron movement speed
 - Buffed Firron health from 1250 to 1500
 - Adjusted Scourge hitbox
-- Added Leather scavenger armor
-- Added Iron scavenger armor
-- Added Golden scavenger armor
-- Added Diamond scavenger armor
-- Added Netherite scavenger armor
-- Added Scavenger taming & riding (2 players, can float)
-- Added Ash lantern
-- Added Imps
+- Updated GeckoLib version and min required version since it's way better
 
 # **Fixed**
 - Fixed Nether plants can be set on fire
@@ -129,10 +130,6 @@
 - Fixed Spell projectile losing its ignite state, fire duration, and client-synced color on chunk unload or world reload
 - Fixed Hammer texture preventing mipmap generation
 - Fixed Valoria plants dropping unconditionally without Shears or Silk Touch
-
-## 1.21.1 Specific
-# **Fixed**
-- Fixed accessories crashing on break
 
 # 1.1.3
 **Requires Tridot 1.1.3 - 1.1.5**
@@ -295,8 +292,6 @@
 - Added Hammers to `#minecraft:tools` tag
 
 # **Fixed**
-- Fixed Custom Arrow spawning [#84]
-- Fixed Item attribute creation [#82]
 - Fixed incorrect model rotation for Quantum Reaper
 - Fixed incorrect model rotation for Corpsecleaver
 - Fixed incorrect model rotation for Silken Blade
@@ -318,16 +313,20 @@
 - Fixed Suspicious Ice generation
 - Fixed Suspicious Ice Blockstate
 - Fixed Suspicious Tombstone Blockstate
-- Fixed Config loading (Client, Common)
 - Fixed Bow incorrect draw time
 - Fixed Vanilla archaeology loot was generated inside Crypt in some of sus blocks
+
+# 1.1.0.4.1
+**Requires Tridot 1.0.174**
+
+# **Fixed**
+- Fixed Mod loading, now refmap SHOULD be applied 
 
 # 1.1.0.4
 **Requires Tridot 1.0.174**
 
 # **Fixed**
 - Fixed Server crash on API side
-- Fixed Armor durability and stacking
 - Fixed Pot Generation
 
 # 1.1.0.3
@@ -337,14 +336,7 @@
 - Fixed Pillar rotations
 - Fixed Jewelry Bag, now it's works as intended
 - Fixed Jade recipes duplication
-- Fixed Armor being stackable, thanks mojang...
-- Fixed crash related to Dryador and Devils when amplyfing stats
-
-# 1.1.0.2
-
-# **Fixed**
-- Fixed Server crashing caused by incorrect plant generation, this issue was ignored in 1.20.1 because of older chunk generation system
-- Fixed Double nether plant generation, they should generate properly now 
+- Fixed Tall nether plants placement (backport from 1.21)
 
 # 1.1.0.1
 
