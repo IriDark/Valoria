@@ -99,8 +99,12 @@
 - Added Diamond scavenger armor
 - Added Netherite scavenger armor
 - Added Scavenger taming & riding (2 players, can float)
+- Added Ash lantern
+- Added Imps
 
 # **Fixed**
+- Fixed Nether plants can be set on fire
+- Fixed Item icon of Crypt lantern
 - Fixed Scourge can be spawned as a jockey riding a Chicken
 - Fixed Scourge crashing the game when damaged
 - Fixed Double Nether Plants generation

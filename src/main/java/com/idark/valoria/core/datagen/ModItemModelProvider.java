@@ -53,6 +53,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         this.add(ItemsRegistry.pixie.get(), gen -> simpleItem(gen, modLoc("item/pixie_spawn_egg")));
         this.add(ItemsRegistry.pearliumMultiTool.get(), gen -> withExistingParent(name(gen), ResourceLocation.parse("item/handheld")).texture("layer0", modLoc("item/pearlium_multitool")));
         this.add(BlockRegistry.bloodVine.get().asItem(), item -> simpleItem(item, modLoc("block/blood_vine")));
+        this.add(BlockRegistry.ashLantern.get().asItem(), item -> simpleItem(item, modLoc("item/ash_lantern")));
+        this.add(BlockRegistry.cryptLantern.get().asItem(), item -> simpleItem(item, modLoc("item/crypt_lantern")));
 
         this.skip(ItemsRegistry.spectralBlade.get());
         this.skip(ItemsRegistry.spectralBladeThrown.get());

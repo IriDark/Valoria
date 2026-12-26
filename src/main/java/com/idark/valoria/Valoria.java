@@ -236,6 +236,7 @@ public class Valoria{
             event.put(EntityTypeRegistry.SCORCHLING.get(), SCORCHLING);
             event.put(EntityTypeRegistry.SCORCHER.get(), SCORCHER);
             event.put(EntityTypeRegistry.FIRRON.get(), FIRRON);
+            event.put(EntityTypeRegistry.IMP.get(), IMP);
             event.put(EntityTypeRegistry.WARMONGER.get(), WARMONGER);
             event.put(EntityTypeRegistry.WARPER.get(), WARPER);
 
@@ -276,6 +277,9 @@ public class Valoria{
             event.add(EntityTypeRegistry.DEVIL.get(), AttributeReg.DEPTH_RESISTANCE, -15);
             event.add(EntityTypeRegistry.DEVIL.get(), AttributeReg.INFERNAL_RESISTANCE, 25);
             event.add(EntityTypeRegistry.DEVIL.get(), AttributeReg.INFERNAL_DAMAGE, 2);
+            event.add(EntityTypeRegistry.IMP.get(), AttributeReg.DEPTH_RESISTANCE, -15);
+            event.add(EntityTypeRegistry.IMP.get(), AttributeReg.INFERNAL_RESISTANCE, 20);
+            event.add(EntityTypeRegistry.IMP.get(), AttributeReg.INFERNAL_DAMAGE, 2);
             event.add(EntityTypeRegistry.WARMONGER.get(), AttributeReg.DEPTH_RESISTANCE, -5);
             event.add(EntityTypeRegistry.WARMONGER.get(), AttributeReg.INFERNAL_RESISTANCE, 10);
             event.add(EntityTypeRegistry.SCORCHER.get(), AttributeReg.DEPTH_RESISTANCE, -45);

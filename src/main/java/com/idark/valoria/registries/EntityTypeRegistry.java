@@ -23,6 +23,7 @@ public class EntityTypeRegistry{
     public static final DeferredHolder<EntityType<?>, EntityType<SwampWandererEntity>> SWAMP_WANDERER = register("swamp_wanderer", EntityType.Builder.of(SwampWandererEntity::new, MobCategory.MONSTER).sized(0.6f, 1.95f).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Goblin>> GOBLIN = register("goblin", EntityType.Builder.of(Goblin::new, MobCategory.CREATURE).sized(0.6f, 1.25f).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Devil>> DEVIL = register("devil", EntityType.Builder.of(Devil::new, MobCategory.MONSTER).fireImmune().sized(0.6f, 2.0f).clientTrackingRange(8));
+    public static final DeferredHolder<EntityType<?>, EntityType<Imp>> IMP = register("imp", EntityType.Builder.of(Imp::new, MobCategory.MONSTER).fireImmune().sized(0.75f, 2.0f).eyeHeight(1.75F).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Warmonger>> WARMONGER = register("warmonger", EntityType.Builder.of(Warmonger::new, MobCategory.MONSTER).fireImmune().sized(0.8f, 2.0f).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Warper>> WARPER = register("warper", EntityType.Builder.of(Warper::new, MobCategory.MONSTER).sized(0.6f, 2.9f).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Troll>> TROLL = register("troll", EntityType.Builder.of(Troll::new, MobCategory.MONSTER).sized(0.6f, 2.0f).clientTrackingRange(8));
@@ -80,6 +81,7 @@ public class EntityTypeRegistry{
 
     public static final DeferredHolder<EntityType<?>, EntityType<LaserEntity>> LASER = register("laser", EntityType.Builder.<LaserEntity>of(LaserEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20));
     public static final DeferredHolder<EntityType<?>, EntityType<SparkProjectile>> SPARK = register("spark", EntityType.Builder.<SparkProjectile>of(SparkProjectile::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(2));
+    public static final DeferredHolder<EntityType<?>, EntityType<ImpFireball>> IMP_FIREBALL = register("imp_fireball", EntityType.Builder.<ImpFireball>of(ImpFireball::new, MobCategory.MISC).sized(0.6F, 0.6F).clientTrackingRange(8).updateInterval(1));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Devourer>> DEVOURER = register("devourer", EntityType.Builder.<Devourer>of(Devourer::new, MobCategory.MISC).sized(1, 1f).clientTrackingRange(6).updateInterval(2));
     public static final DeferredHolder<EntityType<?>, EntityType<CrystalSpikes>> CRYSTAL_SPIKES = register("crystal_spikes", EntityType.Builder.<CrystalSpikes>of(CrystalSpikes::new, MobCategory.MISC).sized(1, 1f).clientTrackingRange(6).updateInterval(2));
