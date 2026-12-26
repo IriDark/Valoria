@@ -23,6 +23,58 @@
           "input_predicate": {
             "predicate_type": "minecraft:random_block_match",
             "block": "valoria:tombstone",
+            "probability": 0.2
+          },
+          "output_state": {
+            "Name": "valoria:mossy_tombstone"
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_block_match",
+            "block": "valoria:tombstone_bricks",
+            "probability": 0.25
+          },
+          "output_state": {
+            "Name": "valoria:mossy_tombstone_bricks"
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_block_match",
+            "block": "valoria:tombstone_bricks_slab",
+            "probability": 0.25
+          },
+          "output_state": {
+            "Name": "valoria:mossy_tombstone_bricks_slab"
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_block_match",
+            "block": "valoria:tombstone_bricks_stairs",
+            "probability": 0.25
+          },
+          "output_state": {
+            "Name": "valoria:mossy_tombstone_bricks_stairs"
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_block_match",
+            "block": "valoria:tombstone",
             "probability": 0.1
           },
           "output_state": {

@@ -895,7 +895,7 @@
 			}
 		},
 		"ATTACK": {
-			"loop": true,
+			"loop": false,
 			"animation_length": 2,
 			"bones": {
 				"tail": {
@@ -1420,7 +1420,7 @@
 			}
 		},
 		"ATTACK2": {
-			"loop": true,
+			"loop": false,
 			"animation_length": 2.5,
 			"bones": {
 				"tail": {
@@ -2160,7 +2160,7 @@
 			}
 		},
 		"ATTACK3": {
-			"loop": true,
+			"loop": false,
 			"animation_length": 2,
 			"bones": {
 				"tail": {
