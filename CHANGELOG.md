@@ -104,7 +104,8 @@
 - Adjusted Scourge hitbox
 - Updated GeckoLib version and min required version since it's way better
 - Assigned Valoria music tracks (`Hope`, `Humming`, `Arriving`, `Rising`) across the remaining Valoria biomes (`ocean_wastes`, `river`, `coast`, `void_shore`, `void_barren`, `void_desert`, `void_hills`, `void_peaks`), replacing vanilla music placeholders
-
+- Mossy tombstone blocks will appear in the Crypts
+- 
 # **Fixed**
 - Fixed Nether plants can be set on fire
 - Fixed Item icon of Crypt lantern
