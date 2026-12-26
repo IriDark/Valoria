@@ -93,7 +93,8 @@ public class ModSoundProvider extends SoundDefinitionsProvider {
                 .with(sound(ResourceLocation.parse("valoria:music/arriving")).stream())
                 .with(sound(ResourceLocation.parse("valoria:music/singing_skies")).stream())
                 .with(sound(ResourceLocation.parse("valoria:music/explore")).stream())
-                .with(sound(ResourceLocation.parse("valoria:music/old_times")).stream()));
+                .with(sound(ResourceLocation.parse("valoria:music/old_times")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/hope")).stream()));
 
         add("music.valoria.blood_pole", SoundDefinition.definition()
                 .with(sound(ResourceLocation.parse("valoria:music/carrion")).stream())
@@ -107,7 +108,8 @@ public class ModSoundProvider extends SoundDefinitionsProvider {
                 .with(sound(ResourceLocation.parse("valoria:music/arriving")).stream())
                 .with(sound(ResourceLocation.parse("valoria:music/explore")).stream())
                 .with(sound(ResourceLocation.parse("valoria:music/old_times")).stream())
-                .with(sound(ResourceLocation.parse("valoria:music/singing_skies")).stream()));
+                .with(sound(ResourceLocation.parse("valoria:music/singing_skies")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/humming")).stream()));
 
         add("music.valoria.enduring", SoundDefinition.definition()
                 .with(sound(ResourceLocation.parse("valoria:music/enduring")).stream())
@@ -115,7 +117,8 @@ public class ModSoundProvider extends SoundDefinitionsProvider {
                 .with(sound(ResourceLocation.parse("valoria:music/rising")).stream())
                 .with(sound(ResourceLocation.parse("valoria:music/arriving")).stream())
                 .with(sound(ResourceLocation.parse("valoria:music/explore")).stream())
-                .with(sound(ResourceLocation.parse("valoria:music/singing_skies")).stream()));
+                .with(sound(ResourceLocation.parse("valoria:music/singing_skies")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/hope")).stream()));
 
         add("music.valoria.shaded_lands", SoundDefinition.definition()
                 .with(sound(ResourceLocation.parse("valoria:music/singing_skies")).stream())
@@ -123,7 +126,24 @@ public class ModSoundProvider extends SoundDefinitionsProvider {
                 .with(sound(ResourceLocation.parse("valoria:music/rising")).stream())
                 .with(sound(ResourceLocation.parse("valoria:music/arriving")).stream())
                 .with(sound(ResourceLocation.parse("valoria:music/explore")).stream())
-                .with(sound(ResourceLocation.parse("valoria:music/old_times")).stream()));
+                .with(sound(ResourceLocation.parse("valoria:music/old_times")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/humming")).stream()));
+
+        add("music.valoria.hope", SoundDefinition.definition()
+                .with(sound(ResourceLocation.parse("valoria:music/hope")).stream().weight(2))
+                .with(sound(ResourceLocation.parse("valoria:music/singing_skies")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/arriving")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/old_times")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/explore")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/rising")).stream()));
+
+        add("music.valoria.humming", SoundDefinition.definition()
+                .with(sound(ResourceLocation.parse("valoria:music/humming")).stream().weight(2))
+                .with(sound(ResourceLocation.parse("valoria:music/old_times")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/enduring")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/shaded_lands")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/explore")).stream())
+                .with(sound(ResourceLocation.parse("valoria:music/arriving")).stream()));
 
         add("ui.codex_click", SoundDefinition.definition()
                 .with(sound(ResourceLocation.parse("valoria:ui/codex_button_click"))));

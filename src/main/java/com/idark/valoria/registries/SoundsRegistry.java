@@ -18,6 +18,8 @@ public class SoundsRegistry{
     public static final DeferredHolder<SoundEvent, SoundEvent> ARRIVING = registerSound("music.valoria.arriving");
     public static final DeferredHolder<SoundEvent, SoundEvent> BLOOD_POLE = registerSound("music.valoria.blood_pole");
     public static final DeferredHolder<SoundEvent, SoundEvent> CARRION = registerSound("music.valoria.carrion");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HOPE = registerSound("music.valoria.hope");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HUMMING = registerSound("music.valoria.humming");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> VALORIA_ADDITIONS = registerSound("ambient.valoria.additions");
     public static final DeferredHolder<SoundEvent, SoundEvent> VALORIA_MOOD = registerSound("ambient.valoria.mood");

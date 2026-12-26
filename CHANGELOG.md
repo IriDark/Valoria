@@ -68,6 +68,7 @@
 - Added Scavenger taming & riding (2 players, can float)
 - Added Ash lantern
 - Added Imps
+- Added 2 new Valoria music tracks (`Hope` and `Humming`)
 
 # **Changed**
 - Nerfed Dryador Movement speed...
@@ -102,6 +103,7 @@
 - Buffed Firron health from 1250 to 1500
 - Adjusted Scourge hitbox
 - Updated GeckoLib version and min required version since it's way better
+- Assigned Valoria music tracks (`Hope`, `Humming`, `Arriving`, `Rising`) across the remaining Valoria biomes (`ocean_wastes`, `river`, `coast`, `void_shore`, `void_barren`, `void_desert`, `void_hills`, `void_peaks`), replacing vanilla music placeholders
 
 # **Fixed**
 - Fixed Nether plants can be set on fire
