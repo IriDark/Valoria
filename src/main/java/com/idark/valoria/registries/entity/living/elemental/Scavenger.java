@@ -167,10 +167,6 @@ public class Scavenger extends TamableAnimal implements NeutralMob, GeoEntity, A
     @Override
     public InteractionResult mobInteract(Player pPlayer, InteractionHand pHand){
         ItemStack stack = pPlayer.getItemInHand(pHand);
-        if(this.isBaby()){
-            return super.mobInteract(pPlayer, pHand);
-        }
-
         if(!this.isTame()){
             if(this.isFood(stack)){
                 if(!pPlayer.getAbilities().instabuild){
@@ -193,6 +189,10 @@ public class Scavenger extends TamableAnimal implements NeutralMob, GeoEntity, A
             }
 
             return super.mobInteract(pPlayer, pHand);
+        } else {
+            if(this.isBaby()){
+                return super.mobInteract(pPlayer, pHand);
+            }
         }
 
         if(this.isFood(stack)){
