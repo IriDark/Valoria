@@ -594,7 +594,7 @@ public class BlockRegistry{
         abyssalGlowfern = registerBlock("abyssal_glowfern", () -> new AbyssalGlowFernBlock(BlockBehaviour.Properties.copy(Blocks.KELP).mapColor(MapColor.COLOR_MAGENTA).lightLevel(Utils.Blocks.plantLight())), () -> new TaintTransformBlockItem(BlockRegistry.abyssalGlowfern.get(), new Item.Properties()));
 
         aloe = registerBlock("aloe", () -> new TallAloeBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
-        aloeSmall = registerBlock("aloe_small", () -> new DeadBushBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
+        aloeSmall = registerBlock("aloe_small", () -> new AloePlantBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
         pottedAloeSmall = BLOCK.register("potted_aloe_small", () -> new FlowerPotBlock(BlockRegistry.aloeSmall.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));
         driedPlant = registerBlock("dried_plant", () -> new DriedBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
         pottedDriedPlant = BLOCK.register("potted_dried_plant", () -> new FlowerPotBlock(BlockRegistry.driedPlant.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).instabreak().noOcclusion()));

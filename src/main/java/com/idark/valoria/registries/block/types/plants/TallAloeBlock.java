@@ -4,8 +4,10 @@ import com.idark.valoria.registries.*;
 import net.minecraft.core.*;
 import net.minecraft.server.level.*;
 import net.minecraft.util.*;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.state.*;
 
+// TODO: Aloe seeds should be added and staged plant growing instead of dropping aloe pieces / small aloe plant, this is weird decision
 public class TallAloeBlock extends TallSandFlowerBlock{
     public TallAloeBlock(Properties properties){
         super(properties.randomTicks());
@@ -40,6 +42,10 @@ public class TallAloeBlock extends TallSandFlowerBlock{
                 pLevel.setBlock(blockpos1, aloeSmall, 2);
             }
         }
+    }
 
+    @Override
+    public ItemStack poppedItem(){
+        return new ItemStack(ItemsRegistry.aloePiece.get());
     }
 }

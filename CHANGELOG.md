@@ -71,6 +71,7 @@
 - Added 2 new Valoria music tracks (`Hope` and `Humming`)
 
 # **Changed**
+- Aloe plants now drop aloe pieces, this will be changed in future
 - Nerfed Dryador Movement speed...
 - Removed Damage indicators, all have been moved into separate **Indicate** mod
 - Restored old damage display on Mannequin

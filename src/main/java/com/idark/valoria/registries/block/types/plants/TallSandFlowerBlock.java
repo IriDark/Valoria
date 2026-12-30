@@ -32,7 +32,10 @@ public class TallSandFlowerBlock extends DoublePlantBlock implements Bonemealabl
     }
 
     public void performBonemeal(ServerLevel p_222568_, RandomSource p_222569_, BlockPos p_222570_, BlockState p_222571_) {
-        popResource(p_222568_, p_222570_, new ItemStack(this));
+        popResource(p_222568_, p_222570_, this.poppedItem());
     }
 
+    public ItemStack poppedItem() {
+        return new ItemStack(this);
+    }
 }
