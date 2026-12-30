@@ -1108,9 +1108,9 @@ public class ItemsRegistry{
         sorcerer = registerItem("sorcerer_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.SORCERER, Col.hexToDecimal("6e4e3f"), Col.hexToDecimal("e09f59"), new Item.Properties()));
         undead = registerItem("undead_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.UNDEAD, Col.hexToDecimal("7d7266"), Col.hexToDecimal("d6d0c9"), new Item.Properties()));
         necromancer = registerItem("necromancer_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.NECROMANCER, Col.hexToDecimal("4b4857"), Col.hexToDecimal("958fb7"), new Item.Properties()));
-        entMob = registerItem("ent_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.ENT, Col.hexToDecimal("52392e"), Col.colorToDecimal(Pal.nature.toJava()), new Item.Properties()));
-        natureGolem = registerItem("nature_golem_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.NATURE_GOLEM, Col.hexToDecimal("4a4e56"), Col.colorToDecimal(Pal.nature.toJava()), new Item.Properties()));
-        riverGolem = registerItem("river_golem_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.RIVER_GOLEM, Col.hexToDecimal("4a4e56"), Col.colorToDecimal(Pal.oceanic.toJava()), new Item.Properties()));
+        entMob = registerItem("ent_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.ENT, Col.hexToDecimal("52392e"), Pal.nature.argb8888() & 0xFFFFFF, new Item.Properties()));
+        natureGolem = registerItem("nature_golem_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.NATURE_GOLEM, Col.hexToDecimal("4a4e56"), Pal.nature.argb8888() & 0xFFFFFF, new Item.Properties()));
+        riverGolem = registerItem("river_golem_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.RIVER_GOLEM, Col.hexToDecimal("4a4e56"), Pal.oceanic.argb8888() & 0xFFFFFF, new Item.Properties()));
         pixie = registerItem("pixie_spawn_egg", () -> new TexturedSpawnEggItem(EntityTypeRegistry.PIXIE, new Item.Properties()));
         dryador = registerItem("dryador_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.DRYADOR, Col.hexToDecimal("5f4a2b"), Col.hexToDecimal("7ede3d"), new Item.Properties()));
         kingCrab = registerItem("king_crab_spawn_egg", () -> new DeferredSpawnEggItem(EntityTypeRegistry.KING_CRAB, Col.hexToDecimal("c82613"), Col.hexToDecimal("7a464b"), new Item.Properties()));
